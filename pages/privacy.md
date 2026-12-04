@@ -51,29 +51,29 @@ Die Webseite [https://forschung.stadtgeschichtebasel.ch](https://forschung.stadt
 
 Wir binden Dienste von Dritten ein, achten dabei auf die Grundsätze des Datenschutzes (insbesondere Zweckbindung, Datenminimierung und nach Möglichkeit ohne Datentransfer in unsichere Drittländer).
 
-### ArcGIS Storymaps
-
-- Zweck: Einbindung von Multimediainhalten
-- URL: [https://www.esri.com/en-us/arcgis/products/arcgis-storymaps/overview](https://www.esri.com/en-us/arcgis/products/arcgis-storymaps/overview)
-- Datenschutzerklärung: [https://www.esri.com/de-de/privacy/privacy-statements/privacy-statement](https://www.esri.com/de-de/privacy/privacy-statements/privacy-statement) und [https://www.esri.com/de-de/privacy/privacy-statements/privacy-supplement](https://www.esri.com/de-de/privacy/privacy-statements/privacy-supplement)
-
 ### Cloudflare
 
 - Zweck: DNS (Namensauflösung der Domain)
 - URL: [https://www.cloudflare.com/](https://www.cloudflare.com/)
 - Datenschutzerklärung: [https://www.cloudflare.com/en-gb/privacypolicy/](https://www.cloudflare.com/en-gb/privacypolicy/)
 
-### Geovistory
-
-- Zweck: Einbindung von Multimediainhalten
-- URL: [https://www.geovistory.org/](https://www.geovistory.org/)
-- Datenschutzerklärung: [https://docs.geovistory.com/pricing-and-administration/terms-of-service-and-data-privacy](https://docs.geovistory.com/pricing-and-administration/terms-of-service-and-data-privacy)
-
 ### GitHub
 
 - Zweck: Hosting (GitHub Pages) und Versionsverwaltung
 - URL: [https://github.com](https://github.com/)
 - Datenschutzerklärung: [https://docs.github.com/en/github/site-policy/github-privacy-statement](https://docs.github.com/en/github/site-policy/github-privacy-statement)
+
+### Esri (ArcGIS Online)
+
+- Zweck: Darstellung von Kartenkacheln (Standard-Hintergrundkarte der Karten)
+- URL: [https://www.esri.com/](https://www.esri.com/)
+- Datenschutzerklärung: [https://www.esri.com/de-de/privacy/privacy-statements/privacy-statement](https://www.esri.com/de-de/privacy/privacy-statements/privacy-statement)
+
+### OpenStreetMap
+
+- Zweck: Darstellung von Kartenkacheln (alternative Hintergrundkarte)
+- URL: [https://www.openstreetmap.org/](https://www.openstreetmap.org/)
+- Datenschutzerklärung: [https://wiki.osmfoundation.org/wiki/Privacy_Policy](https://wiki.osmfoundation.org/wiki/Privacy_Policy)
 
 ### SwissTopo
 
@@ -87,11 +87,21 @@ Wir binden Dienste von Dritten ein, achten dabei auf die Grundsätze des Datensc
 - Zweck: Laden von Bibliotheken für Bildbetrachter, Karten, 3D-Modelle und Zeitleisten beim Aufruf der entsprechenden Seiten
 - Anbieter: jsDelivr ([Datenschutz](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net)), Google ([Datenschutz](https://policies.google.com/privacy)), Knight Lab ([Datenschutz](https://knightlab.northwestern.edu/privacy/))
 
+### YouTube
+
+- Zweck: Einbindung von Videodateien (Domain youtube-nocookie.com)
+- URL: [https://www.youtube.com/](https://www.youtube.com/)
+- Datenschutzerklärung: [https://policies.google.com/privacy](https://policies.google.com/privacy)
+
 ### Vimeo
 
 - Zweck: Einbindung von Multimediainhalten (Videodateien)
 - URL: [https://vimeo.com/](https://vimeo.com/)
 - Datenschutzerklärung: [https://vimeo.com/privacy](https://vimeo.com/privacy)
+
+## Verwendet die Website Cookies oder lokalen Speicher?
+
+Die Website setzt keine Cookies. Der Hinweis auf sensible Inhalte speichert im Browser (localStorage) nur, dass Sie ihn geschlossen haben. Dieser Eintrag verlässt Ihr Gerät nicht.
 
 ## Sind Ihre Daten sicher?
 
