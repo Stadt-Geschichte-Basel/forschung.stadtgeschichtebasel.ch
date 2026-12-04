@@ -61,6 +61,12 @@ Wir binden Dienste von Dritten ein, achten dabei auf die Grundsätze des Datensc
 - URL: [https://www.cloudflare.com/](https://www.cloudflare.com/)
 - Datenschutzerklärung: [https://www.cloudflare.com/en-gb/privacypolicy/](https://www.cloudflare.com/en-gb/privacypolicy/)
 
+### Esri (Kartenkacheln)
+
+- Zweck: Darstellung von Karten (Esri-Kartenkacheln als Standard-Basiskarte)
+- URL: [https://www.esri.com/](https://www.esri.com/)
+- Datenschutzerklärung: [https://www.esri.com/de-de/privacy/privacy-statements/privacy-statement](https://www.esri.com/de-de/privacy/privacy-statements/privacy-statement)
+
 ### Geovistory
 
 - Zweck: Einbindung von Multimediainhalten
@@ -72,6 +78,30 @@ Wir binden Dienste von Dritten ein, achten dabei auf die Grundsätze des Datensc
 - Zweck: Hosting und Versionsverwaltung
 - URL: [https://github.com](https://github.com/)
 - Datenschutzerklärung: [https://docs.github.com/en/github/site-policy/github-privacy-statement](https://docs.github.com/en/github/site-policy/github-privacy-statement)
+
+### Google (Bibliotheken über CDN)
+
+- Zweck: Laden von Programmbibliotheken über das Content Delivery Network (CDN) von Google
+- URL: [https://www.google.com/](https://www.google.com/)
+- Datenschutzerklärung: [https://policies.google.com/privacy](https://policies.google.com/privacy)
+
+### jsDelivr
+
+- Zweck: Laden von Programmbibliotheken über das Content Delivery Network (CDN) jsDelivr
+- URL: [https://www.jsdelivr.com/](https://www.jsdelivr.com/)
+- Datenschutzerklärung: [https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net)
+
+### Knight Lab (Bibliotheken über CDN)
+
+- Zweck: Laden von Programmbibliotheken über das CDN des Knight Lab (Northwestern University)
+- URL: [https://knightlab.northwestern.edu/](https://knightlab.northwestern.edu/)
+- Datenschutzerklärung: [https://knightlab.northwestern.edu/privacy/](https://knightlab.northwestern.edu/privacy/)
+
+### OpenStreetMap
+
+- Zweck: Darstellung von Karten (OpenStreetMap-Kartenkacheln)
+- URL: [https://www.openstreetmap.org/](https://www.openstreetmap.org/)
+- Datenschutzerklärung: [https://osmfoundation.org/wiki/Privacy_Policy](https://osmfoundation.org/wiki/Privacy_Policy)
 
 ### SwissTopo
 
@@ -85,6 +115,12 @@ Wir binden Dienste von Dritten ein, achten dabei auf die Grundsätze des Datensc
 - Zweck: Einbindung von Multimediainhalten (Videodateien)
 - URL: [https://vimeo.com/](https://vimeo.com/)
 - Datenschutzerklärung: [https://vimeo.com/privacy](https://vimeo.com/privacy)
+
+### YouTube (youtube-nocookie.com)
+
+- Zweck: Einbindung von Multimediainhalten (Videodateien) über den erweiterten Datenschutzmodus (youtube-nocookie.com)
+- URL: [https://www.youtube.com/](https://www.youtube.com/)
+- Datenschutzerklärung: [https://policies.google.com/privacy](https://policies.google.com/privacy)
 
 ## Sind Ihre Daten sicher?
 
