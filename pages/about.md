@@ -20,7 +20,7 @@ Die [Stiftung Stadt.Geschichte.Basel](https://stiftungen.stiftungschweiz.ch/orga
 - **Andreas Burckhardt**, Dr., ehemaliger Verwaltungsratspräsident Bâloise Group
 - **Christoph Lanz**, Jurist, ehemaliger Leiter Abteilung Recht und Sekretär des Verwaltungsrates MCH Group AG (vormals Schweizer Mustermesse)
 - **Antonia Schmidlin**, Dr., Historikerin, mit Erfahrung im Gymnasialunterricht und im Vorstand des Vereins Basler Geschichte
-- **Barbara Schneider**, Altregierungsrätin Basel-Stadt
+- **Barbara Schneider**, alt Regierungsrätin Basel-Stadt
 - **Marie-Louise Stamm**, Dr., ehemalige Vorsitzende des Appellationsgerichts
 - **Regina Wecker**, Prof. em. Dr., Historikerin, Präsidentin des Stiftungsrates während des Projekts
 - **Benedikt Wyss**, Historiker, Kurator
