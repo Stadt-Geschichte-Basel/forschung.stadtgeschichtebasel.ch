@@ -19,9 +19,3 @@ Die Stadt.Geschichte.Basel ist als Buchreihe im Christoph Merian Verlag erschien
 Für Forschende und Studierende hat Stadt.Geschichte.Basel in Zusammenarbeit mit der Universitätsbibliothek Basel eine [Open-Access-Ausgabe](https://emono.unibas.ch/stadtgeschichtebasel/){:target="\_blank"} auf der emono-Plattform der Universitätsbibliothek Basel erstellt. Diese Ausgabe ist unter der Creative-Commons-Lizenz [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.de){:target="\_blank"} veröffentlicht, die eine Nutzung zu nicht-kommerziellen Zwecken erlaubt.
 
 [![Open-Access-Ausgabe auf der emono-Plattform der Universitätsbibliothek Basel.](assets/img/screenshots/emono.png){:style="max-width: 50%; display: block; margin: auto;"}](https://emono.unibas.ch/stadtgeschichtebasel/){:target="\_blank"}
-
-## Bibliographie
-
-Die [Bibliographie](https://www.zotero.org/groups/5004193/stadt.geschichte.basel/library){:target="\_blank"} umfasst alle Publikationen, die im Rahmen des Projekts Stadt.Geschichte.Basel entstanden sind. Sie ist in verschiedene Kategorien unterteilt, darunter Bücher, Artikel, Konferenzbeiträge und weitere wissenschaftliche Arbeiten. Die Bibliographie wird laufend aktualisiert und ergänzt.
-
-[![Online-Bibliographie auf Zotero.](assets/img/screenshots/zotero.png){:style="max-width: 50%; display: block; margin: auto;"}](https://www.zotero.org/groups/5004193/stadt.geschichte.basel/library){:target="\_blank"}
