@@ -7,6 +7,8 @@ credits: true
 
 # Datenschutzerklärung
 
+Massgebend ist die [Datenschutzerklärung der Stiftung auf stadtgeschichtebasel.ch](https://stadtgeschichtebasel.ch/datenschutzerklaerung){:target="_blank"}. Diese Seite ergänzt sie um die Angaben zu dieser Forschungsplattform.
+
 ## Präambel
 
 Die Stiftung Stadt.Geschichte.Basel legt grössten Wert auf den Schutz personenbezogener Daten. Personenbezogene Daten sind alle Daten, die auf Sie persönlich beziehbar sind, zum Beispiel Name, Adresse, E-Mail, Telefonnummer, Foto, Nutzerverhalten, IP-Adresse, etc.
@@ -39,11 +41,11 @@ Cookies sind kleine Textdateien, die von unserem Server oder dem Server Dritter 
 
 ## Welche Zugriffsdaten bearbeitet (erhebt, sammelt, speichert, etc.) die Stiftung Stadt.Geschichte.Basel, wenn Sie die Websiten nutzen und zu welchem Zweck?
 
-Aus Sicherheitsgründen, um z. B. Missbrauchsfälle aufklären zu können und unsere Netzinfrastruktur sicherzustellen, werden sog. Zugriffsdaten, die beim Aufrufen der Webseiten [https://stadtgeschichtebasel.ch](https://stadtgeschichtebasel.ch/), [https://forschung.stadtgeschichtebasel.ch](https://forschung.stadtgeschichtebasel.ch/) und [https://dokumentation.stadtgeschichtebasel.ch](https://dokumentation.stadtgeschichtebasel.ch/) automatisch erhoben werden, gespeichert. Details entnehmen Sie den Datenschutzbestimmungen von Cloudflare wie sie unter [https://www.cloudflare.com/en-gb/privacypolicy/](https://www.cloudflare.com/en-gb/privacypolicy/) angegeben sind.
+Aus Sicherheitsgründen und für den technischen Betrieb können beim Aufrufen von [https://forschung.stadtgeschichtebasel.ch](https://forschung.stadtgeschichtebasel.ch/) Zugriffsdaten (z. B. IP-Adresse, Zeitpunkt, abgerufene Seite) bei GitHub (Hosting über GitHub Pages) anfallen. Details entnehmen Sie den Datenschutzbestimmungen von GitHub. Die Namensauflösung (DNS) der Domain erfolgt über Cloudflare. Cloudflare leitet den Webverkehr dieser Website nicht über seine Server.
 
 ## Verwendet die Website Web-Analyse-Tools?
 
-Auf den Webseiten [https://stadtgeschichtebasel.ch](https://stadtgeschichtebasel.ch/), [https://forschung.stadtgeschichtebasel.ch](https://forschung.stadtgeschichtebasel.ch/) und [https://dokumentation.stadtgeschichtebasel.ch](https://dokumentation.stadtgeschichtebasel.ch/) ist die DSGVO-konforme und Cookie-freie Web-Analyse-Komponente Umami integriert. Details entnehmen Sie den Datenschutzbestimmungen von Umami wie sie unter [https://umami.is/privacy](https://umami.is/privacy) einsehbar sind.
+Die Webseite [https://forschung.stadtgeschichtebasel.ch](https://forschung.stadtgeschichtebasel.ch/) verwendet keine Web-Analyse-Tools.
 
 ## Welche Dienste von Dritten verwendet die Website?
 
@@ -57,7 +59,7 @@ Wir binden Dienste von Dritten ein, achten dabei auf die Grundsätze des Datensc
 
 ### Cloudflare
 
-- Zweck: Hosting und Sicherheit
+- Zweck: DNS (Namensauflösung der Domain)
 - URL: [https://www.cloudflare.com/](https://www.cloudflare.com/)
 - Datenschutzerklärung: [https://www.cloudflare.com/en-gb/privacypolicy/](https://www.cloudflare.com/en-gb/privacypolicy/)
 
@@ -69,15 +71,9 @@ Wir binden Dienste von Dritten ein, achten dabei auf die Grundsätze des Datensc
 
 ### GitHub
 
-- Zweck: Hosting und Versionsverwaltung
+- Zweck: Hosting (GitHub Pages) und Versionsverwaltung
 - URL: [https://github.com](https://github.com/)
 - Datenschutzerklärung: [https://docs.github.com/en/github/site-policy/github-privacy-statement](https://docs.github.com/en/github/site-policy/github-privacy-statement)
-
-### Umami
-
-- Zweck: Web-Analyse
-- URL: [https://umami.is/](https://umami.is/)
-- Datenschutzerklärung: [https://umami.is/privacy](https://umami.is/privacy)
 
 ### SwissTopo
 
@@ -85,6 +81,11 @@ Wir binden Dienste von Dritten ein, achten dabei auf die Grundsätze des Datensc
 - URL: [https://www.swisstopo.admin.ch/](https://www.swisstopo.admin.ch/)
 - Datenschutzerklärung: [https://www.swisstopo.admin.ch/de/rechtliches](https://www.swisstopo.admin.ch/de/rechtliches)
 - Allgemeine Nutzungsbedingungen: [https://www.geo.admin.ch/de/allgemeine-nutzungsbedingungen-bgdi/](https://www.geo.admin.ch/de/allgemeine-nutzungsbedingungen-bgdi/)
+
+### Auslieferung von Software-Bibliotheken
+
+- Zweck: Laden von Bibliotheken für Bildbetrachter, Karten, 3D-Modelle und Zeitleisten beim Aufruf der entsprechenden Seiten
+- Anbieter: jsDelivr ([Datenschutz](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net)), Google ([Datenschutz](https://policies.google.com/privacy)), Knight Lab ([Datenschutz](https://knightlab.northwestern.edu/privacy/))
 
 ### Vimeo
 
@@ -125,7 +126,7 @@ Diesbezüglich können Sie sich jederzeit an unsere Kontaktadresse wenden: Morit
 
 ## Kann sich die Datenschutzerklärung ändern?
 
-Die Stiftung Stadt.Geschichte.Basel behält sich vor, diese Datenschutzerklärung jederzeit bei Bedarf anzupassen. Aktueller Stand der vorliegenden Datenschutzerklärung ist der 31. August 2023.
+Die Stiftung Stadt.Geschichte.Basel behält sich vor, diese Datenschutzerklärung jederzeit bei Bedarf anzupassen. Aktueller Stand der vorliegenden Datenschutzerklärung ist der 4. Dezember 2026.
 
 ## Verantwortlich
 
