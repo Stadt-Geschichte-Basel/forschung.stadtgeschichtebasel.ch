@@ -116,9 +116,9 @@ Wir binden Dienste von Dritten ein, achten dabei auf die Grundsätze des Datensc
 - URL: [https://vimeo.com/](https://vimeo.com/)
 - Datenschutzerklärung: [https://vimeo.com/privacy](https://vimeo.com/privacy)
 
-### YouTube (youtube-nocookie.com)
+### YouTube
 
-- Zweck: Einbindung von Multimediainhalten (Videodateien) über den erweiterten Datenschutzmodus (youtube-nocookie.com)
+- Zweck: Einbindung von Multimediainhalten (Videodateien) über YouTube (www.youtube.com/embed)
 - URL: [https://www.youtube.com/](https://www.youtube.com/)
 - Datenschutzerklärung: [https://policies.google.com/privacy](https://policies.google.com/privacy)
 
