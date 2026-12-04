@@ -31,7 +31,7 @@ Sofern und soweit die Europäische Datenschutzgrundverordnung (DSGVO) zur Anwend
 
 Allfällige Einwilligungen, die Sie uns zu bestimmten Dienstleistungen gegeben haben, können Sie jederzeit mit Wirkung für die Zukunft widerrufen. Bereits angefallene personenbezogene Daten werden gelöscht, wenn sie für die Zwecke, für die die Daten erhoben wurden, nicht mehr erforderlich sind. An Stelle der Löschung tritt die Sperrung der Daten, sofern einer Löschung gesetzliche oder vertragliche Gründe entgegenstehen.
 
-Wenn wir Ihre persönlichen Daten vollständig löschen sollen, kontaktieren Sie bitte: Moritz Mähr, [moritz.maehr@unibas.ch](mailto:moritz.maehr@unibas.ch)
+Wenn wir Ihre persönlichen Daten vollständig löschen sollen, kontaktieren Sie bitte: Moritz Mähr, [moritz.maehr@gmail.com](mailto:moritz.maehr@gmail.com)
 
 ## Warum werden Cookies gesetzt?
 
@@ -39,11 +39,11 @@ Cookies sind kleine Textdateien, die von unserem Server oder dem Server Dritter 
 
 ## Welche Zugriffsdaten bearbeitet (erhebt, sammelt, speichert, etc.) die Stiftung Stadt.Geschichte.Basel, wenn Sie die Websiten nutzen und zu welchem Zweck?
 
-Aus Sicherheitsgründen, um z. B. Missbrauchsfälle aufklären zu können und unsere Netzinfrastruktur sicherzustellen, werden sog. Zugriffsdaten, die beim Aufrufen der Webseiten [https://stadtgeschichtebasel.ch](https://stadtgeschichtebasel.ch/), [https://forschung.stadtgeschichtebasel.ch](https://forschung.stadtgeschichtebasel.ch/) und [https://dokumentation.stadtgeschichtebasel.ch](https://dokumentation.stadtgeschichtebasel.ch/) automatisch erhoben werden, gespeichert. Details entnehmen Sie den Datenschutzbestimmungen von Cloudflare wie sie unter [https://www.cloudflare.com/en-gb/privacypolicy/](https://www.cloudflare.com/en-gb/privacypolicy/) angegeben sind.
+Aus Sicherheitsgründen, um z. B. Missbrauchsfälle aufklären zu können und unsere Netzinfrastruktur sicherzustellen, werden sog. Zugriffsdaten, die beim Aufrufen der Webseiten [https://stadtgeschichtebasel.ch](https://stadtgeschichtebasel.ch/), [https://forschung.stadtgeschichtebasel.ch](https://forschung.stadtgeschichtebasel.ch/) und [https://dokumentation.stadtgeschichtebasel.ch](https://dokumentation.stadtgeschichtebasel.ch/) automatisch erhoben werden, gespeichert. Die Webseiten werden bei GitHub Pages gehostet. Details entnehmen Sie der Datenschutzerklärung von GitHub unter [https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Wir erstellen aus diesen Zugriffsdaten keine Nutzungsstatistik.
 
 ## Verwendet die Website Web-Analyse-Tools?
 
-Auf den Webseiten [https://stadtgeschichtebasel.ch](https://stadtgeschichtebasel.ch/), [https://forschung.stadtgeschichtebasel.ch](https://forschung.stadtgeschichtebasel.ch/) und [https://dokumentation.stadtgeschichtebasel.ch](https://dokumentation.stadtgeschichtebasel.ch/) ist die DSGVO-konforme und Cookie-freie Web-Analyse-Komponente Umami integriert. Details entnehmen Sie den Datenschutzbestimmungen von Umami wie sie unter [https://umami.is/privacy](https://umami.is/privacy) einsehbar sind.
+Auf den Webseiten [https://stadtgeschichtebasel.ch](https://stadtgeschichtebasel.ch/), [https://forschung.stadtgeschichtebasel.ch](https://forschung.stadtgeschichtebasel.ch/) und [https://dokumentation.stadtgeschichtebasel.ch](https://dokumentation.stadtgeschichtebasel.ch/) werden keine Web-Analyse-Tools eingesetzt.
 
 ## Welche Dienste von Dritten verwendet die Website?
 
@@ -57,9 +57,15 @@ Wir binden Dienste von Dritten ein, achten dabei auf die Grundsätze des Datensc
 
 ### Cloudflare
 
-- Zweck: Hosting und Sicherheit
+- Zweck: Domain-Namensdienst (DNS)
 - URL: [https://www.cloudflare.com/](https://www.cloudflare.com/)
 - Datenschutzerklärung: [https://www.cloudflare.com/en-gb/privacypolicy/](https://www.cloudflare.com/en-gb/privacypolicy/)
+
+### Esri (Kartenkacheln)
+
+- Zweck: Darstellung von Karten (Esri-Kartenkacheln als Standard-Basiskarte)
+- URL: [https://www.esri.com/](https://www.esri.com/)
+- Datenschutzerklärung: [https://www.esri.com/de-de/privacy/privacy-statements/privacy-statement](https://www.esri.com/de-de/privacy/privacy-statements/privacy-statement)
 
 ### Geovistory
 
@@ -73,11 +79,29 @@ Wir binden Dienste von Dritten ein, achten dabei auf die Grundsätze des Datensc
 - URL: [https://github.com](https://github.com/)
 - Datenschutzerklärung: [https://docs.github.com/en/github/site-policy/github-privacy-statement](https://docs.github.com/en/github/site-policy/github-privacy-statement)
 
-### Umami
+### Google (Bibliotheken über CDN)
 
-- Zweck: Web-Analyse
-- URL: [https://umami.is/](https://umami.is/)
-- Datenschutzerklärung: [https://umami.is/privacy](https://umami.is/privacy)
+- Zweck: Laden von Programmbibliotheken über das Content Delivery Network (CDN) von Google
+- URL: [https://www.google.com/](https://www.google.com/)
+- Datenschutzerklärung: [https://policies.google.com/privacy](https://policies.google.com/privacy)
+
+### jsDelivr
+
+- Zweck: Laden von Programmbibliotheken über das Content Delivery Network (CDN) jsDelivr
+- URL: [https://www.jsdelivr.com/](https://www.jsdelivr.com/)
+- Datenschutzerklärung: [https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net](https://www.jsdelivr.com/terms/privacy-policy-jsdelivr-net)
+
+### Knight Lab (Bibliotheken über CDN)
+
+- Zweck: Laden von Programmbibliotheken über das CDN des Knight Lab (Northwestern University)
+- URL: [https://knightlab.northwestern.edu/](https://knightlab.northwestern.edu/)
+- Datenschutzerklärung: [https://knightlab.northwestern.edu/privacy/](https://knightlab.northwestern.edu/privacy/)
+
+### OpenStreetMap
+
+- Zweck: Darstellung von Karten (OpenStreetMap-Kartenkacheln)
+- URL: [https://www.openstreetmap.org/](https://www.openstreetmap.org/)
+- Datenschutzerklärung: [https://osmfoundation.org/wiki/Privacy_Policy](https://osmfoundation.org/wiki/Privacy_Policy)
 
 ### SwissTopo
 
@@ -91,6 +115,12 @@ Wir binden Dienste von Dritten ein, achten dabei auf die Grundsätze des Datensc
 - Zweck: Einbindung von Multimediainhalten (Videodateien)
 - URL: [https://vimeo.com/](https://vimeo.com/)
 - Datenschutzerklärung: [https://vimeo.com/privacy](https://vimeo.com/privacy)
+
+### YouTube
+
+- Zweck: Einbindung von Multimediainhalten (Videodateien) über YouTube (www.youtube.com/embed)
+- URL: [https://www.youtube.com/](https://www.youtube.com/)
+- Datenschutzerklärung: [https://policies.google.com/privacy](https://policies.google.com/privacy)
 
 ## Sind Ihre Daten sicher?
 
@@ -121,26 +151,26 @@ Nutzerinnen und Nutzer der Webseiten [https://stadtgeschichtebasel.ch](https://s
 - auf Widerruf einer allfällig erteilten Einwilligung,
 - auf Widerspruch gegen die Bearbeitung ihrer personenbezogenen Daten.
 
-Diesbezüglich können Sie sich jederzeit an unsere Kontaktadresse wenden: Moritz Mähr, [moritz.maehr@unibas.ch](mailto:moritz.maehr@unibas.ch)
+Diesbezüglich können Sie sich jederzeit an unsere Kontaktadresse wenden: Moritz Mähr, [moritz.maehr@gmail.com](mailto:moritz.maehr@gmail.com)
 
 ## Kann sich die Datenschutzerklärung ändern?
 
-Die Stiftung Stadt.Geschichte.Basel behält sich vor, diese Datenschutzerklärung jederzeit bei Bedarf anzupassen. Aktueller Stand der vorliegenden Datenschutzerklärung ist der 31. August 2023.
+Die Stiftung Stadt.Geschichte.Basel behält sich vor, diese Datenschutzerklärung jederzeit bei Bedarf anzupassen. Aktueller Stand der vorliegenden Datenschutzerklärung ist der 4. Dezember 2026.
 
 ## Verantwortlich
 
-Stiftung Stadt.Geschichte.Basel  
-Hirschgässlein 21  
-4051 Basel  
+Stiftung Stadt.Geschichte.Basel\
+Hirschgässlein 21\
+4051 Basel\
 Schweiz
 
-Wenn Sie Fragen zur Bearbeitung Ihrer persönlichen Daten auf den Webseiten [https://stadtgeschichtebasel.ch](https://stadtgeschichtebasel.ch/), [https://forschung.stadtgeschichtebasel.ch](https://forschung.stadtgeschichtebasel.ch/) und [https://dokumentation.stadtgeschichtebasel.ch](https://dokumentation.stadtgeschichtebasel.ch/) haben, können Sie sich an folgende Kontaktadresse wenden: Moritz Mähr, [moritz.maehr@unibas.ch](mailto:moritz.maehr@unibas.ch)
+Wenn Sie Fragen zur Bearbeitung Ihrer persönlichen Daten auf den Webseiten [https://stadtgeschichtebasel.ch](https://stadtgeschichtebasel.ch/), [https://forschung.stadtgeschichtebasel.ch](https://forschung.stadtgeschichtebasel.ch/) und [https://dokumentation.stadtgeschichtebasel.ch](https://dokumentation.stadtgeschichtebasel.ch/) haben, können Sie sich an folgende Kontaktadresse wenden: Moritz Mähr, [moritz.maehr@gmail.com](mailto:moritz.maehr@gmail.com)
 
 ### Datenschutzbeauftragter der Stiftung Stadt.Geschichte.Basel
 
-Moritz Mähr  
-Stiftung Stadt.Geschichte.Basel  
-Hirschgässlein 21  
-4051 Basel  
-Schweiz  
-[moritz.maehr@unibas.ch](mailto:moritz.maehr@unibas.ch)
+Moritz Mähr\
+Stiftung Stadt.Geschichte.Basel\
+Hirschgässlein 21\
+4051 Basel\
+Schweiz\
+[moritz.maehr@gmail.com](mailto:moritz.maehr@gmail.com)
