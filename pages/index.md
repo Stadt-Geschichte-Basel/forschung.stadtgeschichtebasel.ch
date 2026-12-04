@@ -6,13 +6,15 @@ permalink: /
 
 # Quellen und historische Forschungsdaten der Stadtgeschichte
 
-{% include feature/alert.html text="Die Forschungsdatenplattform befindet sich noch in der Testphase. Wir arbeiten daran, die Sammlung zu erweitern und die Plattform zu verbessern. Wir freuen uns über Ihr Feedback und Ihre Anregungen. Schreiben Sie uns eine <a href='mailto:info@stadtgeschichtebasel.ch'>E-Mail</a>." color="warning" %}
+{% include feature/alert.html text="Die Forschungsdatenplattform befindet sich noch im Testbetrieb. Der endgültige Datenstand und der dauerhafte Zugang werden im Rahmen der technischen Abnahme bestätigt." color="warning" %}
 
-Diese öffentlich zugängliche Plattform stellt Quellen und historische Forschungsdaten bereit. In Kürze wird sie eine umfangreiche Sammlung von Ressourcen zur Geschichte Basels enthalten. Sie ermöglicht direkten Zugang zu nachnutzbaren Quellen und Daten aus verschiedenen Bänden der [Stadtgeschichte](https://www.merianverlag.ch/buecher/stadt.geschichte.basel.html){:target="\_blank"}. Durch die sorgfältige Aufbereitung lassen sich Themen der Basler Geschichte aus verschiedenen Perspektiven erkunden – sei es über Karten, Zeitachsen oder Schlagwörter. Zudem werden wissenschaftliche Publikationen und eine Bibliographie der in den Bänden zitierten Literatur bereitgestellt.
+Die Forschungsdatenplattform von Stadt.Geschichte.Basel stellt Quellen und historische Forschungsdaten zur Geschichte Basels bereit. Sie erschliesst Materialien, die im Rahmen der Buchpublikationen des Projekts aufbereitet wurden, und ermöglicht die Recherche und Nachnutzung im Rahmen der jeweils ausgewiesenen Zugangs- und Nutzungsbedingungen. Die Plattform ergänzt die [Buchreihe](https://www.merianverlag.ch/buecher/stadt.geschichte.basel.html){:target="\_blank"}.
 
-Unser breites Verständnis von Forschungsdaten umfasst nicht nur klassische Daten wie Statistiken, sondern auch narrative Quellen, historische Texte, Bilder, Karten und audiovisuelle Medien. Diese Vielfalt ermöglicht eine tiefere Auseinandersetzung mit den historischen Themen und fördert interdisziplinäre Forschung.
+Die Forschungsdaten umfassen unter anderem statistische Daten, historische Texte, Bilder, Karten und audiovisuelle Medien. Die [Sammlung]({{ "/browse.html" | relative_url }}) lässt sich über die Suche, eine Tabelle und eine [Zeitachse]({{ "/timeline.html" | relative_url }}) erschliessen. Unter [Literatur]({{ "/literature.html" | relative_url }}) finden sich die Druckausgabe und die Open-Access-Ausgabe der Buchreihe.
 
-Da sich die Plattform noch im Testbetrieb befindet, werden laufend weitere Daten ergänzt, bis das Projekt Ende 2025 abgeschlossen ist. Wir laden Sie ein, die Plattform regelmässig zu besuchen, um Updates zu entdecken, und bitten Sie, etwaige Fehler oder Unstimmigkeiten zu melden. Die Daten werden auf der Grundlage des [Handbuchs zur Erstellung diskriminierungsfreier Metadaten für historische Quellen und Forschungsdaten](https://maehr.github.io/diskriminierungsfreie-metadaten/){:target="\_blank"} aufbereitet.
+Die Daten wurden auf der Grundlage des [Handbuchs zur Erstellung diskriminierungsfreier Metadaten für historische Quellen und Forschungsdaten](https://maehr.github.io/diskriminierungsfreie-metadaten/){:target="\_blank"} aufbereitet. Weitere Informationen zur Entstehung des Projekts und zu seinen digitalen Angeboten finden sich im [Portal](https://stadtgeschichtebasel.ch/){:target="\_blank"} und auf der [Dokumentationsplattform](https://dokumentation.stadtgeschichtebasel.ch/){:target="\_blank"}.
+
+Der offizielle Projektabschluss von Stadt.Geschichte.Basel ist auf den 31. Dezember 2026 festgelegt.
 
 {% include index/random-objects.html %}
 

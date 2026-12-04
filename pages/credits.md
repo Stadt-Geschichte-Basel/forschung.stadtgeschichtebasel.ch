@@ -16,13 +16,15 @@ permalink: /credits.html
 - Nico Görlich
 - Noëlle Schnegg
 
+Weitere Angaben zum Projektteam finden sich auf der [Teamseite der Dokumentationsplattform](https://dokumentation.stadtgeschichtebasel.ch/team.html){:target="\_blank"}.
+
 ## Daten
 
 Die Annotation der Forschungsdaten erfolgte durch das Team für Research Data Management und Public History auf der Grundlage des [Handbuchs zur Erstellung diskriminierungsfreier Metadaten für historische Quellen und Forschungsdaten von Moritz Mähr und Noëlle Schnegg](https://maehr.github.io/diskriminierungsfreie-metadaten/){:target="\_blank"}.
 
 ## Code
 
-Die Forschungsdatenplattform von Stadt.Geschichte.Basel wurde als statische Webseite auf der Grundlage von [CollectionBuilder-CSV](https://collectionbuilder.github.io/){:target="\_blank"} erstellt. CollectionBuilder ist ein Open-Source-Tool zur Erstellung digitaler Sammlungs- und Ausstellungswebseiten, die durch Metadaten gesteuert werden und basiert auf moderner statischer Web-Technologie. Das Tool wurde [von Evan Peter Williamson, Devin Becker und Olivia Wikle et al. an der University of Idaho](https://collectionbuilder.github.io/about.html#people){:target="\_blank"} entwickelt. [Moritz Mähr, Nico Görlich und Moritz Twente](https://github.com/orgs/Stadt-Geschichte-Basel/teams/rdm){:target="\_blank"} haben CollectionBuilder-CSV im Rahmen von Stadt.Geschichte.Basel mit zusätzlichen Features entlang der projektspezifischen Anforderungen [weiterentwickelt](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch){:target="\_blank"}.
+Die Forschungsdatenplattform von Stadt.Geschichte.Basel wurde als statische Webseite auf der Grundlage von [CollectionBuilder-CSV](https://collectionbuilder.github.io/){:target="\_blank"} erstellt. CollectionBuilder ist ein Open-Source-Tool zur Erstellung digitaler Sammlungs- und Ausstellungswebseiten, die durch Metadaten gesteuert werden und basiert auf moderner statischer Web-Technologie. Das Tool wurde [von Evan Peter Williamson, Devin Becker und Olivia Wikle et al. an der University of Idaho](https://collectionbuilder.github.io/about.html#people){:target="\_blank"} entwickelt. Moritz Mähr, Nico Görlich und Moritz Twente haben CollectionBuilder-CSV im Rahmen von Stadt.Geschichte.Basel mit zusätzlichen Features entlang der projektspezifischen Anforderungen [weiterentwickelt](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch){:target="\_blank"}.
 
 <div id="contributors"></div>
 <br />
