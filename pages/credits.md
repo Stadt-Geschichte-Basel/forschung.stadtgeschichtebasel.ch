@@ -20,7 +20,7 @@ Weitere Angaben zum Projektteam finden sich auf der [Teamseite der Dokumentation
 
 ## Daten
 
-Die Annotation der Forschungsdaten erfolgte durch das Team für Research Data Management und Public History auf der Grundlage des [Handbuchs zur Erstellung diskriminierungsfreier Metadaten für historische Quellen und Forschungsdaten von Moritz Mähr und Noëlle Schnegg](https://maehr.github.io/diskriminierungsfreie-metadaten/){:target="\_blank"}.
+Die Annotation der Forschungsdaten erfolgte durch das Team für Research Data Management und Public History auf der Grundlage der Publikation [Diskriminierungssensible Metadatenpraxis. Ein Handbuch zur ethischen Beschreibung historischer Quellen und Forschungsdaten](https://maehr.github.io/diskriminierungsfreie-metadaten/){:target="\_blank"} von Moritz Mähr und Noëlle Schnegg.
 
 ## Code
 
