@@ -75,7 +75,7 @@ Wir binden Dienste von Dritten ein, achten dabei auf die Grundsätze des Datensc
 
 ### GitHub
 
-- Zweck: Hosting und Versionsverwaltung
+- Zweck: Hosting, Versionsverwaltung sowie Abruf von Mitwirkenden-Daten und Profilbildern (api.github.com, avatars.githubusercontent.com) auf der Seite «Credits»
 - URL: [https://github.com](https://github.com/)
 - Datenschutzerklärung: [https://docs.github.com/en/github/site-policy/github-privacy-statement](https://docs.github.com/en/github/site-policy/github-privacy-statement)
 
@@ -96,6 +96,12 @@ Wir binden Dienste von Dritten ein, achten dabei auf die Grundsätze des Datensc
 - Zweck: Laden von Programmbibliotheken über das CDN des Knight Lab (Northwestern University)
 - URL: [https://knightlab.northwestern.edu/](https://knightlab.northwestern.edu/)
 - Datenschutzerklärung: [https://knightlab.northwestern.edu/privacy/](https://knightlab.northwestern.edu/privacy/)
+
+### Omeka (Universität Bern)
+
+- Zweck: Bereitstellung von Dateien (z. B. PDF, GeoJSON), die auf Objektseiten direkt im Browser geladen werden (omeka.unibe.ch)
+- URL: [https://omeka.unibe.ch/](https://omeka.unibe.ch/)
+- Datenschutzerklärung: Es gilt die Datenschutzerklärung der Universität Bern.
 
 ### OpenStreetMap
 
