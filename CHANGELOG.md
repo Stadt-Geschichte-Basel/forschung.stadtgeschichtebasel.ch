@@ -1,0 +1,52 @@
+# Changelog
+
+All notable changes to this project are documented here.
+
+## v0.9.0 (2026-12-09)
+
+This is the last Omeka-based version. It is not the final archive. Version 1.0.0 will use DaSCH as data source.
+This release contains source code only. It holds no research data. The tag cannot rebuild the site after the Omeka S instance closes.
+The project is a fork of [CollectionBuilder-CSV](https://github.com/CollectionBuilder/collectionbuilder-csv). This log lists only changes after the fork.
+
+### Bug Fixes
+
+- Lowercase on subjects (#34)
+- Better font support fix #27 (#35)
+- Fix #29 url config (#37)
+- Adapt link styles for dark bg
+- Amend imprint URL
+- Parsing creator field (#114)
+- #125 daily update (#127)
+- Fix #147 (#148)
+- Remove subject field from platform docs and export (#270)
+- Fix skip link and load focus, announce result count, exclude thumbnail path (#272)
+- Skip TIFF originals as card preview (#274)
+- Give no file link for private media and placeholders (#276)
+- Restore interactive GeoJSON maps (#281)
+- Remove Umami analytics and update privacy page (#286)
+
+### Documentation
+
+- Prepare pages for project closure (#288)
+- Update manual title (#289)
+- Disclose Omeka and GitHub requests, update project end (#290)
+
+### Feat
+
+- Language docs (#19)
+
+### Features
+
+- Font added fix #22 (#25)
+- Add analytics #38 (#39)
+- Simple report (#47)
+- Privacy statement added (#46)
+- EDTF Timeline (#52)
+- Trigger warning added (#48)
+- Add barrierefreiheitserklärung (#79)
+- Add links to footer
+- Add Impressum link
+- More accurate class name
+- Add robots.txt to fix #81 (#113)
+- Add page for CB workshops (#122)
+- Fix #95 (#128)

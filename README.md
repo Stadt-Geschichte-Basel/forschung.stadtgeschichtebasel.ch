@@ -16,6 +16,12 @@ Stadt.Geschichte.Basel seeks to bridge research gaps and present historical find
 This repository contains the **source code for the research data platform**, built with [CollectionBuilder-CSV](https://collectionbuilder.github.io/), a static site generator based on [Jekyll](https://jekyllrb.com/) and deployed via [GitHub Pages](https://pages.github.com/).  
 The collection data is maintained on the [University of Bern’s Omeka S instance](https://omeka.unibe.ch/s/stadtgeschichtebasel/page/sgb).
 
+## 📌 Status of this version
+
+Version 0.9.0 is the last Omeka-based version of this software. The platform currently reads its data from the Omeka S instance. The planned move to [DaSCH](https://www.dasch.swiss/) is not done. Version 1.0.0 will cover the DaSCH implementation.
+
+This release contains source code only. It holds no research data, media or credentials. The build needs access to the Omeka S API. After Omeka closes, the tag cannot rebuild the site.
+
 ## ⚙️ Features
 
 - **Static Site Generator**: Fast, scalable, minimal-maintenance architecture using Jekyll.
