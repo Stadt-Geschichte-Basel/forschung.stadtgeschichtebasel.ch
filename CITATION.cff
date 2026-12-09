@@ -10,6 +10,7 @@ type: software
 authors:
   - given-names: Moritz
     family-names: Mähr
+    email: moritz.maehr@gmail.com
     affiliation: University of Basel
     orcid: 'https://orcid.org/0000-0002-1367-1618'
   - given-names: Nico
