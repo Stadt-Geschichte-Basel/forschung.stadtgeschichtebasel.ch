@@ -6,7 +6,7 @@ All notable changes to this project are documented here.
 
 This is the last Omeka-based version. It is not the final archive. Version 1.0.0 will use DaSCH as data source.
 This release contains source code only. It holds no research data. The tag cannot rebuild the site after the Omeka S instance closes.
-The project is a fork of [CollectionBuilder-CSV](https://github.com/CollectionBuilder/collectionbuilder-csv). This log lists only changes after the fork.
+The project is a fork of [CollectionBuilder-CSV](https://github.com/CollectionBuilder/collectionbuilder-csv). This log lists notable changes after the fork. Commits without a Conventional Commit prefix appear under "Other".
 
 ### Bug Fixes
 
@@ -34,6 +34,11 @@ The project is a fork of [CollectionBuilder-CSV](https://github.com/CollectionBu
 ### Feat
 
 - Language docs (#19)
+
+### Other
+
+- Data export, data model docs, button groups (#237)
+- DataTables for multiple datasets (#232)
 
 ### Features
 
