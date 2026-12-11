@@ -1,0 +1,9 @@
+{% comment %}
+  Placeholder for records without media (private or in-copyright files).
+  The export leaves image_small empty on purpose. Do not write a placeholder path into the data.
+{% endcomment %}
+<img
+  src="{{ '/assets/img/no-image.svg' | relative_url }}"
+  alt="{{ site.data.translations._includes.item['no-image.html'].alt[site.lang] | default: 'No image available' }}"
+  class="img-fluid"
+>

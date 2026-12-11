@@ -4,7 +4,9 @@
 {% endcomment %}
 {% assign valid_formats = 'image/jpeg,image/jpg,image/png' | split: ',' %}
 {% comment %} Private media export an empty object_location. Show the thumbnail only: no lightbox, no download. {% endcomment %}
-{% if child.object_location and child.object_location != '' %}
+{% if child.image_small == null or child.image_small == '' %}
+  {% include item/no-image.html %}
+{% elsif child.object_location and child.object_location != '' %}
   <a
     class="spotlight gallery-img"
     data-download="true"
