@@ -9,7 +9,9 @@
     class="spotlight gallery-img"
     data-download="true"
     title="{{ child.title | escape }}"
-    {% if valid_formats contains child.format %}
+    {% if child.image_small contains 'iiif.dasch.swiss' %}
+      href="{{ child.image_small | replace: '!1200,1200', 'max' }}"
+    {% elsif valid_formats contains child.format %}
       href="{{ child.object_location | relative_url }}"
     {% else %}
       href="{{ child.image_small | relative_url }}"
