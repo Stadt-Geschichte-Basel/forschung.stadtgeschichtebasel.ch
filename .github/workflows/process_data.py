@@ -282,7 +282,7 @@ def iiif_base(value: JsonObject) -> str:
 
 
 def file_urls(resource: JsonObject, format_value: str) -> tuple[str, str, str]:
-    """Returns the original URL, the thumbnail and the small image of a resource.
+    """Returns the original URL, the small image and the thumbnail of a resource.
 
     Files that anonymous users may not see get no URL (fail closed).
     """
