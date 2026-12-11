@@ -10,7 +10,7 @@
     data-download="true"
     title="{{ child.title | escape }}"
     {% if child.image_small contains 'iiif.dasch.swiss' %}
-      href="{{ child.image_small | replace: '!1200,1200', 'max' }}"
+      href="{{ child.image_small | replace: '!1200,1200', '!4000,4000' }}"
     {% elsif valid_formats contains child.format %}
       href="{{ child.object_location | relative_url }}"
     {% else %}

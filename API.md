@@ -117,7 +117,7 @@ The browser of the visitor loads images and files directly from DaSCH. DaSCH mak
 - `object_location`: `https://ingest.dasch.swiss/projects/0856/assets/{assetId}/original`
 - PDF `image_thumb` and `image_small`: `objects/thumbs/{assetId}.jpg`
 
-The image lightbox opens the full-resolution IIIF JPEG (`/full/max/0/default.jpg`). The download button links the original file.
+The image lightbox opens a high-resolution IIIF JPEG (`/full/!4000,4000/0/default.jpg`). Full resolution (`max`) is too large for some scans (up to 37,000 px). The download button links the original file.
 
 The script writes a URL only when anonymous users have view permission. Otherwise it writes no URL (fail closed).
 
