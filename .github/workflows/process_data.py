@@ -287,6 +287,26 @@ def iiif_base(value: JsonObject) -> str:
     return re.sub(r"^(https://[^/:]+):443/", r"\1/", base)
 
 
+def iiif_size(value: JsonObject, limit: str) -> str:
+    """Returns a IIIF size that fits `limit` and never upscales.
+
+    The server answers 400 when `!N,N` is larger than the original. The size `max`
+    gives the original then. Without known dimensions, the size stays `limit`.
+    """
+    size = int(limit.split(",")[1])
+    longest = max(
+        (
+            int(value.get(key) or 0)
+            for key in (
+                "knora-api:stillImageFileValueHasDimX",
+                "knora-api:stillImageFileValueHasDimY",
+            )
+        ),
+        default=0,
+    )
+    return limit if not longest or longest >= size else "max"
+
+
 def file_urls(resource: JsonObject, format_value: str) -> tuple[str, str, str]:
     """Returns the original URL, the small image and the thumbnail of a resource.
 
@@ -318,8 +338,8 @@ def file_urls(resource: JsonObject, format_value: str) -> tuple[str, str, str]:
         base = iiif_base(value)
         return (
             original,
-            f"{base}/full/{SMALL_SIZE}/0/default.jpg",
-            f"{base}/full/{THUMB_SIZE}/0/default.jpg",
+            f"{base}/full/{iiif_size(value, SMALL_SIZE)}/0/default.jpg",
+            f"{base}/full/{iiif_size(value, THUMB_SIZE)}/0/default.jpg",
         )
     return original, "", ""
 

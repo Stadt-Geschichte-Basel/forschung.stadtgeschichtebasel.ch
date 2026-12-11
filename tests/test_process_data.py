@@ -121,6 +121,16 @@ def test_image_record_links_iiif_and_original() -> None:
     assert record["display_template"] == "image"
 
 
+def test_iiif_size_never_upscales() -> None:
+    dim_x = "knora-api:stillImageFileValueHasDimX"
+    dim_y = "knora-api:stillImageFileValueHasDimY"
+    assert p.iiif_size({dim_x: 5467, dim_y: 8200}, p.SMALL_SIZE) == "!1200,1200"
+    assert p.iiif_size({dim_x: 622, dim_y: 470}, p.SMALL_SIZE) == "max"
+    assert p.iiif_size({dim_x: 622, dim_y: 470}, p.THUMB_SIZE) == "!300,300"
+    assert p.iiif_size({dim_x: 200, dim_y: 100}, p.THUMB_SIZE) == "max"
+    assert p.iiif_size({}, p.SMALL_SIZE) == "!1200,1200"
+
+
 def test_csv_and_geojson_use_icons_and_keep_download() -> None:
     table = p.resource_to_record(resource("m76999_3"), LABELS, "abb76999")
     geo = p.resource_to_record(resource("m40589_3"), LABELS, "abb40589")
