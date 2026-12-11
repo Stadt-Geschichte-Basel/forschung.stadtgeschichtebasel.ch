@@ -6,6 +6,8 @@ requires-python = ">=3.13"
 dependencies = [
     "httpx2>=2.5.0",
     "pandas>=2.2.3",
+    "pillow>=13.0.0",
+    "pypdfium2>=5.15.2",
 ]
 
 [dependency-groups]

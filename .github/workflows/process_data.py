@@ -2,9 +2,11 @@
 
 The script reads all public resources of the SGB project anonymously. It writes
 the CollectionBuilder metadata to `_data/sgb-metadata-csv.csv` and
-`_data/sgb-metadata-json.json`. It does not download files: the site links
-IIIF derivatives and original files on DaSCH directly. Any API error or
+`_data/sgb-metadata-json.json`. The site links IIIF derivatives and original
+files on DaSCH directly. DaSCH makes no previews of PDFs, so the export renders
+the first page of each public PDF to `objects/thumbs/`. Any API error or
 inconsistent data stops the export, so a deploy never publishes partial data.
+A failed PDF thumbnail only logs a warning: the record keeps the PDF icon.
 """
 
 import json
@@ -14,12 +16,14 @@ import re
 import time
 import unicodedata
 import xml.etree.ElementTree as ET
-from pathlib import PurePosixPath
+from collections.abc import Callable
+from pathlib import Path, PurePosixPath
 from typing import Any, TypeAlias
 from urllib.parse import quote
 
 import httpx2
 import pandas as pd
+import pypdfium2 as pdfium
 
 JsonObject: TypeAlias = dict[str, Any]
 Record: TypeAlias = dict[str, Any]
@@ -31,6 +35,8 @@ DSP_ONTOLOGY_NAME = os.getenv("DSP_ONTOLOGY_NAME", "SGB")
 DSP_INGEST_URL = os.getenv("DSP_INGEST_URL", "https://ingest.dasch.swiss").rstrip("/")
 CSV_PATH = os.getenv("CSV_PATH", "_data/sgb-metadata-csv.csv")
 JSON_PATH = os.getenv("JSON_PATH", "_data/sgb-metadata-json.json")
+THUMBS_DIR = os.getenv("THUMBS_DIR", "objects/thumbs")
+PDF_THUMB_SIZE = 800
 
 PARENT_CLASS = "Parent"
 CHILD_CLASSES = ("Image", "Document", "Text", "ResourceWithoutMedia")
@@ -318,6 +324,36 @@ def file_urls(resource: JsonObject, format_value: str) -> tuple[str, str, str]:
     return original, "", ""
 
 
+# --- PDF thumbnails ---
+def pdf_thumbnail(client: httpx2.Client, record: Record, directory: str) -> str:
+    """Renders page 1 of a public PDF to a JPEG and returns its site path.
+
+    The file name is the DaSCH asset ID, so a cached file is used again until
+    the PDF changes. Returns an empty string on any failure.
+    """
+    url = record.get("object_location", "")
+    if not url:
+        return ""
+    asset_id = url.rstrip("/").split("/")[-2]
+    path = Path(directory) / f"{asset_id}.jpg"
+    if path.exists():
+        return path.as_posix()
+    try:
+        response = client.get(url, timeout=120, follow_redirects=True)
+        response.raise_for_status()
+        pdf = pdfium.PdfDocument(response.content)
+        page = pdf[0]
+        scale = PDF_THUMB_SIZE / max(page.get_size())
+        image = page.render(scale=scale).to_pil().convert("RGB")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        image.save(path, "JPEG", quality=80)
+        pdf.close()
+    except Exception as error:  # noqa: BLE001 - a thumbnail is cosmetic
+        logging.warning("No thumbnail for %s: %s", record.get("objectid"), error)
+        return ""
+    return path.as_posix()
+
+
 # --- Records ---
 def identifier(resource: JsonObject) -> str:
     """Returns the single SGB identifier of a resource. Rejects missing ones."""
@@ -436,10 +472,14 @@ def apply_media_preview(item_record: Record, media_records: list[Record]) -> Rec
 
 
 def build_records(
-    parents: list[JsonObject], children: list[JsonObject], labels: dict[str, str]
+    parents: list[JsonObject],
+    children: list[JsonObject],
+    labels: dict[str, str],
+    pdf_thumb: Callable[[Record], str] | None = None,
 ) -> list[Record]:
     """Returns each parent record, followed by the records of its children.
 
+    `pdf_thumb` returns a preview path for a PDF record, or an empty string.
     Rejects duplicate identifiers and children without a known parent.
     """
     if not parents:
@@ -451,7 +491,12 @@ def build_records(
         if target not in parent_ids:
             raise ValueError(f"{resource.get('@id')} has no known parent: {target!r}")
         parentid = parent_ids[target]
-        child_records[parentid].append(resource_to_record(resource, labels, parentid))
+        record = resource_to_record(resource, labels, parentid)
+        if pdf_thumb and record["display_template"] == "pdf":
+            thumb = pdf_thumb(record)
+            if thumb:
+                record["image_thumb"] = record["image_small"] = thumb
+        child_records[parentid].append(record)
 
     records: list[Record] = []
     for resource in sorted(parents, key=lambda r: natural_key(parent_ids[r["@id"]])):
@@ -496,8 +541,13 @@ def main() -> None:
             if not resources[class_name]:
                 raise ValueError(f"No {class_name} resources received")
 
-    children = [r for name in CHILD_CLASSES for r in resources[name]]
-    records = build_records(resources[PARENT_CLASS], children, labels)
+        children = [r for name in CHILD_CLASSES for r in resources[name]]
+        records = build_records(
+            resources[PARENT_CLASS],
+            children,
+            labels,
+            lambda record: pdf_thumbnail(client, record, THUMBS_DIR),
+        )
     save_to_files([normalize_record(record) for record in records], CSV_PATH, JSON_PATH)
 
 

@@ -5,6 +5,7 @@ SGB project (shortcode 0856). The tests use no network.
 """
 
 import csv
+import io
 import json
 import sys
 from pathlib import Path
@@ -344,3 +345,71 @@ def test_save_to_files_keeps_columns_and_joins_lists(tmp_path: Path) -> None:
     assert rows[0]["creator"] == "x;y&#59 z"
     data = json.loads((tmp_path / "m.json").read_text(encoding="utf-8"))
     assert data[0]["creator"] == ["x", "y&#59 z"]
+
+
+# --- PDF thumbnails ---
+def tiny_pdf() -> bytes:
+    pdf = p.pdfium.PdfDocument.new()
+    pdf.new_page(200, 300)
+    buffer = io.BytesIO()
+    pdf.save(buffer)
+    return buffer.getvalue()
+
+
+class BytesResponse:
+    def __init__(self, content: bytes, status: int = 200) -> None:
+        self.content = content
+        self.status = status
+
+    def raise_for_status(self) -> None:
+        if self.status >= 400:
+            raise p.httpx2.HTTPError(f"status {self.status}")
+
+
+class BytesClient:
+    def __init__(self, response: BytesResponse) -> None:
+        self.response = response
+        self.calls = 0
+
+    def get(self, url: str, **kwargs: Any) -> BytesResponse:
+        self.calls += 1
+        return self.response
+
+
+PDF_RECORD = {
+    "objectid": "m1_2",
+    "object_location": "https://ingest.dasch.swiss/projects/0856/assets/abc/original",
+}
+
+
+def test_pdf_thumbnail_renders_jpeg(tmp_path: Path) -> None:
+    client = BytesClient(BytesResponse(tiny_pdf()))
+    path = p.pdf_thumbnail(client, PDF_RECORD, str(tmp_path))  # type: ignore[arg-type]
+    assert path == (tmp_path / "abc.jpg").as_posix()
+    assert (tmp_path / "abc.jpg").read_bytes()[:2] == b"\xff\xd8"
+
+
+def test_pdf_thumbnail_uses_cached_file(tmp_path: Path) -> None:
+    (tmp_path / "abc.jpg").write_bytes(b"cached")
+    client = BytesClient(BytesResponse(b""))
+    path = p.pdf_thumbnail(client, PDF_RECORD, str(tmp_path))  # type: ignore[arg-type]
+    assert path.endswith("abc.jpg")
+    assert client.calls == 0
+
+
+def test_pdf_thumbnail_failure_returns_empty(tmp_path: Path) -> None:
+    client = BytesClient(BytesResponse(b"", 503))
+    assert p.pdf_thumbnail(client, PDF_RECORD, str(tmp_path)) == ""  # type: ignore[arg-type]
+    bad = BytesClient(BytesResponse(b"not a pdf"))
+    assert p.pdf_thumbnail(bad, PDF_RECORD, str(tmp_path)) == ""  # type: ignore[arg-type]
+
+
+def test_pdf_thumbnail_becomes_parent_preview() -> None:
+    parents = [resource("abb21535")]
+    children = [resource("m21535_2")]
+    records = p.build_records(
+        parents, children, LABELS, lambda record: "objects/thumbs/x.jpg"
+    )
+    parent, child = records
+    assert child["image_thumb"] == child["image_small"] == "objects/thumbs/x.jpg"
+    assert parent["image_thumb"] == "objects/thumbs/x.jpg"
