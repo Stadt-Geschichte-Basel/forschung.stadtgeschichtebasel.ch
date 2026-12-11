@@ -117,7 +117,7 @@ The browser of the visitor loads images and files directly from DaSCH. DaSCH mak
 - `object_location`: `https://ingest.dasch.swiss/projects/0856/assets/{assetId}/original`
 - PDF `image_thumb` and `image_small`: `objects/thumbs/{assetId}.jpg`
 
-The image lightbox opens a high-resolution IIIF JPEG (`/full/!4000,4000/0/default.jpg`). Full resolution (`max`) is too large for some scans (up to 37,000 px). The download button links the original file.
+DaSCH answers HTTP 400 when a size is larger than the original. For originals smaller than the size, the export uses `/full/max/` instead of `!1200,1200` or `!300,300`. The image lightbox opens a high-resolution IIIF JPEG (`/full/!4000,4000/0/default.jpg`, or `max` for originals below 4000 px). The browse page and the home page request `^!400`, `^!800` and `^!1200` sizes through `srcset`, so Retina screens get sharp thumbnails. Full resolution (`max`) is too large for some scans (up to 37,000 px). The download button links the original file.
 
 The script writes a URL only when anonymous users have view permission. Otherwise it writes no URL (fail closed).
 

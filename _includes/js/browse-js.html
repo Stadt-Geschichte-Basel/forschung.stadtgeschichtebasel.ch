@@ -20,6 +20,7 @@ var items = [
 ];
 
 {% include helpers/get-icon.js %}
+{% include helpers/iiif-srcset.js %}
 
 /* function to create cards for each item */ 
 function makeCard(obj) {
@@ -42,7 +43,9 @@ function makeCard(obj) {
     var card = '<div class="item col-lg-4 col-md-6 mb-2"><div class="card">';
     // top image for items with image
     if(imgSrc) {
-        card += '<a href="' + itemHref + '"> <img class="card-img-top lazyload" src="' + placeholder + '" data-src="' + imgSrc + '" alt="' + imgAlt + '"></a>';
+        var srcset = iiifSrcset(imgSrc);
+        card += '<a href="' + itemHref + '"> <img class="card-img-top lazyload" src="' + placeholder + '" data-src="' + imgSrc + '"' +
+            (srcset ? ' data-srcset="' + srcset + '" data-sizes="auto"' : '') + ' alt="' + imgAlt + '"></a>';
     }
     // title
     card += '<div class="card-body text-center"> <h3 class="card-title h4"><a href="' + itemHref + '" class="text-dark">' + obj.title + '</a></h3>';

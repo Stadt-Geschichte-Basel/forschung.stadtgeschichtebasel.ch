@@ -20,6 +20,8 @@
         {% endfor %}
     ];
 
+    {% include helpers/iiif-srcset.js %}
+
     function getRandomItems(array, num) {
         let shuffled = array.sort(() => 0.5 - Math.random());
         return shuffled.slice(0, num);
@@ -42,7 +44,7 @@
                 : `{{ '/items/' | relative_url }}` + item.objectid + ".html";
 
             let imageTag = item.image_url
-                ? `<a href="${itemLink}"><img src="${item.image_url}" class="random-card-img-top" alt="${item.image_alt_text}"></a>`
+                ? `<a href="${itemLink}"><img src="${item.image_url}"${iiifSrcset(item.image_url) ? ` srcset="${iiifSrcset(item.image_url)}" sizes="(min-width: 768px) 33vw, 100vw"` : ""} class="random-card-img-top" alt="${item.image_alt_text}"></a>`
                 : `<a href="${itemLink}"><img src="assets/img/no-image.svg" class="random-card-img-top" alt="{{ site.data.translations['_includes']['index']['random-objects.html']['placeholder'][site.lang] | default: 'Placeholder Image' }}"></a>`;
 
             let card = `
