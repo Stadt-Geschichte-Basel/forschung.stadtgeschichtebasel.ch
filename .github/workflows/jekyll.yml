@@ -33,6 +33,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
+      - name: Restore PDF thumbnails
+        uses: actions/cache@v4
+        with:
+          path: objects/thumbs
+          key: pdf-thumbs-${{ github.run_id }}
+          restore-keys: pdf-thumbs-
       - run: uv run .github/workflows/process_data.py
       - name: Upload sgb-metadata-csv.csv
         uses: actions/upload-artifact@v5
@@ -44,6 +50,11 @@ jobs:
         with:
           name: sgb-metadata-json
           path: _data/sgb-metadata-json.json
+      - name: Upload objects folder
+        uses: actions/upload-artifact@v5
+        with:
+          name: objects
+          path: objects
 
   build:
     needs: data-processing
@@ -61,6 +72,11 @@ jobs:
         with:
           name: sgb-metadata-json
           path: _data
+      - name: Download objects folder
+        uses: actions/download-artifact@v6
+        with:
+          name: objects
+          path: objects
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1.343.0
         with:
