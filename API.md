@@ -110,11 +110,14 @@ Links in formatted text become Markdown links, `[label](url)`. In multi-value fi
 
 ### Media URLs
 
-The script does not download files. The `objects/` folder stays empty. The browser of the visitor loads media directly from DaSCH.
+The browser of the visitor loads images and files directly from DaSCH. DaSCH makes no previews of PDFs. The script downloads each public PDF once and renders page 1 to `objects/thumbs/{assetId}.jpg` (800 px). The deploy workflow caches this folder, so later runs download only new PDFs. A failed PDF thumbnail logs a warning, and the record keeps the PDF icon.
 
 - `image_thumb`: `https://iiif.dasch.swiss/0856/{file}/full/!300,300/0/default.jpg`
 - `image_small`: `https://iiif.dasch.swiss/0856/{file}/full/!1200,1200/0/default.jpg`
 - `object_location`: `https://ingest.dasch.swiss/projects/0856/assets/{assetId}/original`
+- PDF `image_thumb` and `image_small`: `objects/thumbs/{assetId}.jpg`
+
+The image lightbox opens the full-resolution IIIF JPEG (`/full/max/0/default.jpg`). The download button links the original file.
 
 The script writes a URL only when anonymous users have view permission. Otherwise it writes no URL (fail closed).
 

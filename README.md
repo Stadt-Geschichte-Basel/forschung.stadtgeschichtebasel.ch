@@ -22,7 +22,7 @@ The collection data is maintained in the project [Stadt.Geschichte.Basel at DaSC
 
 Version 0.9.0 is the last Omeka-based version of this software. The platform now reads its data from [DaSCH](https://www.dasch.swiss/) (issue #240). The site keeps its test-phase notice.
 
-This release contains source code only. It holds no research data, collection media or credentials. It includes only site assets, such as logos and screenshots. The build needs access to the public DaSCH DSP-API. Visitors load images and files directly from DaSCH servers.
+This release contains source code only. It holds no research data, collection media or credentials. It includes only site assets, such as logos and screenshots. The build needs access to the public DaSCH DSP-API. Visitors load images and files directly from DaSCH servers. The export renders PDF thumbnails into `objects/thumbs/`.
 
 ## ⚙️ Features
 

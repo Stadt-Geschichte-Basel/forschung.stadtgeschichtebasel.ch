@@ -21,6 +21,7 @@ runtime.
 
 - **[HTTPX2](https://github.com/pydantic/httpx2)** — Pydantic-maintained HTTP client (package/import `httpx2`).
 - **[pandas](https://pandas.pydata.org/docs/)** — tabular data / CSV export.
+- **[pypdfium2](https://pypdfium2.readthedocs.io/)** + **[Pillow](https://pillow.readthedocs.io/)** — render PDF thumbnails.
 
 ## Standards
 
@@ -32,6 +33,7 @@ runtime.
 - Type hints everywhere; check with `ty`.
 - Prefer pure functions for core logic; test them (`tests/test_process_data.py`).
 - Network I/O fails closed: any API error stops the export, so a deploy never publishes partial data.
+  Exception: a failed PDF thumbnail only logs a warning; the record keeps the PDF icon.
 - Enforce Conventional Commits with `cz` via the `prek` `commit-msg` hook.
 - Generate changelogs with `git-cliff`.
 
