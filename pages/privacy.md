@@ -97,11 +97,12 @@ Wir binden Dienste von Dritten ein, achten dabei auf die Grundsätze des Datensc
 - URL: [https://knightlab.northwestern.edu/](https://knightlab.northwestern.edu/)
 - Datenschutzerklärung: [https://knightlab.northwestern.edu/privacy/](https://knightlab.northwestern.edu/privacy/)
 
-### Omeka (Universität Bern)
+### DaSCH (Swiss National Data and Service Center for the Humanities, Universität Basel)
 
-- Zweck: Bereitstellung von Dateien (z. B. PDF, GeoJSON), die auf Objektseiten direkt im Browser geladen werden (omeka.unibe.ch)
-- URL: [https://omeka.unibe.ch/](https://omeka.unibe.ch/)
-- Datenschutzerklärung: Es gilt die Datenschutzerklärung der Universität Bern.
+- Zweck: Bereitstellung von Vorschaubildern, Bildern, PDF-, CSV- und GeoJSON-Dateien. Ihr Browser lädt diese Dateien auf Objekt-, Übersichts-, Such-, Karten- und Zeitleistenseiten direkt von den Servern von DaSCH (iiif.dasch.swiss und ingest.dasch.swiss).
+- Übermittelte Daten: Ihre IP-Adresse, Browserdaten (z. B. Browsertyp und Betriebssystem) und die aufgerufene URL werden an DaSCH übermittelt.
+- URL: [https://www.dasch.swiss/](https://www.dasch.swiss/)
+- Datenschutzerklärung: [https://dasch.swiss/privacy-policy](https://dasch.swiss/privacy-policy)
 
 ### OpenStreetMap
 
@@ -161,7 +162,7 @@ Diesbezüglich können Sie sich jederzeit an unsere Kontaktadresse wenden: Morit
 
 ## Kann sich die Datenschutzerklärung ändern?
 
-Die Stiftung Stadt.Geschichte.Basel behält sich vor, diese Datenschutzerklärung jederzeit bei Bedarf anzupassen. Aktueller Stand der vorliegenden Datenschutzerklärung ist der 4. Dezember 2026.
+Die Stiftung Stadt.Geschichte.Basel behält sich vor, diese Datenschutzerklärung jederzeit bei Bedarf anzupassen. Aktueller Stand der vorliegenden Datenschutzerklärung ist der 11. Dezember 2026.
 
 ## Verantwortlich
 
