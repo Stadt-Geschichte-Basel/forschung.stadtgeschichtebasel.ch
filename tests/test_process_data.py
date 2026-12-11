@@ -413,3 +413,12 @@ def test_pdf_thumbnail_becomes_parent_preview() -> None:
     parent, child = records
     assert child["image_thumb"] == child["image_small"] == "objects/thumbs/x.jpg"
     assert parent["image_thumb"] == "objects/thumbs/x.jpg"
+
+
+def test_prune_thumbnails_deletes_unused_files(tmp_path: Path) -> None:
+    (tmp_path / "keep.jpg").write_bytes(b"x")
+    (tmp_path / "old.jpg").write_bytes(b"x")
+    p.prune_thumbnails(
+        [{"image_thumb": f"{tmp_path}/keep.jpg"}, {"image_thumb": ""}], str(tmp_path)
+    )
+    assert sorted(f.name for f in tmp_path.iterdir()) == ["keep.jpg"]

@@ -354,6 +354,14 @@ def pdf_thumbnail(client: httpx2.Client, record: Record, directory: str) -> str:
     return path.as_posix()
 
 
+def prune_thumbnails(records: list[Record], directory: str) -> None:
+    """Deletes cached thumbnails that no record uses, e.g. of withdrawn PDFs."""
+    used = {Path(r["image_thumb"]).name for r in records if r.get("image_thumb")}
+    for path in Path(directory).glob("*.jpg"):
+        if path.name not in used:
+            path.unlink()
+
+
 # --- Records ---
 def identifier(resource: JsonObject) -> str:
     """Returns the single SGB identifier of a resource. Rejects missing ones."""
@@ -548,6 +556,7 @@ def main() -> None:
             labels,
             lambda record: pdf_thumbnail(client, record, THUMBS_DIR),
         )
+    prune_thumbnails(records, THUMBS_DIR)
     save_to_files([normalize_record(record) for record in records], CSV_PATH, JSON_PATH)
 
 
