@@ -1,327 +1,450 @@
+"""Export the SGB collection from the DaSCH DSP-API for the Jekyll site.
+
+The script reads all public resources of the SGB project anonymously. It writes
+the CollectionBuilder metadata to `_data/sgb-metadata-csv.csv` and
+`_data/sgb-metadata-json.json`. The site links IIIF derivatives and original
+files on DaSCH directly. DaSCH makes no previews of PDFs, so the export renders
+the first page of each public PDF to `objects/thumbs/`. Any API error or
+inconsistent data stops the export, so a deploy never publishes partial data.
+A failed PDF thumbnail only logs a warning: the record keeps the PDF icon.
+"""
+
 import json
 import logging
 import os
 import re
+import time
 import unicodedata
-from typing import Any, TypeAlias, cast
-from urllib.parse import parse_qsl, urlencode, urljoin, urlparse, urlunparse
+import xml.etree.ElementTree as ET
+from collections.abc import Callable
+from pathlib import Path, PurePosixPath
+from typing import Any, TypeAlias
+from urllib.parse import quote
 
 import httpx2
 import pandas as pd
+import pypdfium2 as pdfium
 
 JsonObject: TypeAlias = dict[str, Any]
 Record: TypeAlias = dict[str, Any]
-RequestParamValue: TypeAlias = str | bytes | int | float | None
-RequestParams: TypeAlias = dict[str, RequestParamValue]
 
-
-def require_env(name: str) -> str:
-    """Return a required environment variable or fail before processing starts."""
-    value = os.getenv(name)
-    if not value:
-        raise ValueError(f"{name} environment variable must be set")
-    return value
-
-
-# Configuration
-OMEKA_API_URL = f"{require_env('OMEKA_API_URL').rstrip('/')}/"
-KEY_IDENTITY = require_env("KEY_IDENTITY")
-KEY_CREDENTIAL = require_env("KEY_CREDENTIAL")
-ITEM_SET_ID_RAW = require_env("ITEM_SET_ID")
-try:
-    ITEM_SET_ID = int(ITEM_SET_ID_RAW)
-except ValueError:
-    raise ValueError("ITEM_SET_ID must be a valid integer") from None
+# Configuration. All values are public; the export needs no credentials.
+DSP_API_URL = os.getenv("DSP_API_URL", "https://api.dasch.swiss").rstrip("/")
+DSP_PROJECT_SHORTCODE = os.getenv("DSP_PROJECT_SHORTCODE", "0856")
+DSP_ONTOLOGY_NAME = os.getenv("DSP_ONTOLOGY_NAME", "SGB")
+DSP_INGEST_URL = os.getenv("DSP_INGEST_URL", "https://ingest.dasch.swiss").rstrip("/")
 CSV_PATH = os.getenv("CSV_PATH", "_data/sgb-metadata-csv.csv")
 JSON_PATH = os.getenv("JSON_PATH", "_data/sgb-metadata-json.json")
-VALIDATION_REPORT_PATH = os.getenv("VALIDATION_REPORT_PATH")
-FAIL_ON_LITERAL_URLS = os.getenv("FAIL_ON_LITERAL_URLS", "").lower() in {
-    "1",
-    "true",
-    "yes",
-}
+THUMBS_DIR = os.getenv("THUMBS_DIR", "objects/thumbs")
+PDF_THUMB_SIZE = 800
+
+PARENT_CLASS = "Parent"
+CHILD_CLASSES = ("Image", "Document", "Text", "ResourceWithoutMedia")
+FILE_VALUE_PROPERTIES = (
+    "knora-api:hasStillImageFileValue",
+    "knora-api:hasDocumentFileValue",
+    "knora-api:hasTextFileValue",
+)
+COLUMNS = (
+    "objectid",
+    "parentid",
+    "title",
+    "description",
+    "coverage",
+    "isPartOf",
+    "creator",
+    "publisher",
+    "source",
+    "date",
+    "type",
+    "format",
+    "extent",
+    "language",
+    "relation",
+    "rights",
+    "license",
+    "display_template",
+    "object_location",
+    "image_small",
+    "image_thumb",
+    "image_alt_text",
+)
 PLACEHOLDER_IMAGE_PATHS = {
     "assets/img/no-image.svg",
     "assets/img/placeholder.svg",
 }
-PLACEHOLDER_SOURCE_MARKER = "platzhalter"
-# The one image Omeka holds for sources that SGB may not publish. Same value as
-# PLACEHOLDER_SHA256 in omeka2dsp (src/omeka2dsp/media.py).
-PLACEHOLDER_SHA256 = frozenset(
-    {"2c07e74c08e23923b89470509d095b329e7d77d6bd2e9212b2a773c97ab4c16e"}
-)
-# Browsers cannot render TIFF, and originals can be gigabytes. Only these
-# original files may serve as a preview when Omeka made no thumbnail.
-BROWSER_IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".gif", ".webp"}
-URL_IN_LITERAL_PATTERN = re.compile(r"\b(?:https?://|www\.)\S+", re.IGNORECASE)
+GEODATA_ICON = "assets/lib/icons/sgb-globe.svg"
+TABLE_ICON = "assets/lib/icons/table.svg"
+NO_FILE_IMAGE = "assets/img/placeholder.svg"
+THUMB_SIZE = "!300,300"
+SMALL_SIZE = "!1200,1200"
+# DSP permission codes, weakest first.
+PERMISSION_LEVELS = {"RV": 1, "V": 2, "M": 3, "D": 4, "CR": 5}
+ANONYMOUS_GROUP = "knora-admin:UnknownUser"
+MAX_TRIES = 3
 
-# Set up logging
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
 )
+logging.getLogger("httpx2").setLevel(logging.WARNING)
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
-# --- Helper Functions for Data Extraction ---
-def is_valid_url(url: str) -> bool:
-    """Checks if a URL is valid."""
-    try:
-        result = urlparse(url)
-        return all([result.scheme, result.netloc])
-    except ValueError:
-        return False
-
-
-def redact_url(url: str) -> str:
-    """Redacts Omeka API credentials from URLs before logging or raising errors."""
-    parsed_url = urlparse(url)
-    query = urlencode(
-        [
-            (
-                key,
-                "[redacted]" if key in {"key_identity", "key_credential"} else value,
-            )
-            for key, value in parse_qsl(parsed_url.query, keep_blank_values=True)
-        ]
-    )
-    return urlunparse(parsed_url._replace(query=query))
-
-
-def download_file(url: str, dest_path: str, retries: int = 3) -> None:
-    """Downloads a file from a URL to dest_path, retrying transient errors."""
-    os.makedirs(os.path.dirname(dest_path), exist_ok=True)
-    for attempt in range(1, retries + 1):
+# --- Retrieval ---
+def get_json(
+    client: httpx2.Client,
+    path: str,
+    params: dict[str, str | int] | None = None,
+    headers: dict[str, str] | None = None,
+) -> JsonObject:
+    """Returns the JSON body of a GET request. Retries transient failures."""
+    url = f"{DSP_API_URL}{path}"
+    for attempt in range(1, MAX_TRIES + 1):
         try:
-            with httpx2.stream("GET", url, timeout=30, follow_redirects=True) as r:
-                r.raise_for_status()
-                with open(dest_path, "wb") as f:
-                    for chunk in r.iter_bytes(8192):
-                        f.write(chunk)
-            return
-        except httpx2.HTTPError as err:
-            # ponytail: small fixed retry loop for transient errors, no backoff lib
-            logging.error(
-                "File download error (attempt %d/%d): %s", attempt, retries, err
-            )
-            if os.path.exists(dest_path):
-                os.remove(dest_path)  # drop any partial write before retry/skip
-            if attempt == retries:
-                raise
-
-
-def get_paginated_items(
-    url: str | None, params: RequestParams | None
-) -> list[JsonObject]:
-    """Fetches all items from a paginated API endpoint."""
-    items = []
-    while url:
-        try:
-            # Add timeout to prevent hanging on slow/unresponsive servers
-            response = httpx2.get(url, params=params, timeout=30, follow_redirects=True)
+            response = client.get(url, params=params, headers=headers, timeout=60)
             response.raise_for_status()
-            items.extend(cast(list[JsonObject], response.json()))
-        except (httpx2.HTTPError, json.JSONDecodeError):
-            safe_url = redact_url(url)
-            logging.exception("Error fetching items from %s", safe_url)
-            raise RuntimeError(f"Error fetching items from {safe_url}") from None
-        next_url = response.links.get("next", {}).get("url")
-        url = next_url if isinstance(next_url, str) else None
-        params = None
-
-    return items
+            return response.json()
+        except (httpx2.HTTPError, ValueError) as error:
+            if attempt == MAX_TRIES:
+                raise RuntimeError(f"GET {url} failed: {error}") from error
+            logging.warning("GET %s failed (try %d): %s", url, attempt, error)
+            time.sleep(2**attempt)
+    raise AssertionError("unreachable")
 
 
-def get_items_from_collection(collection_id: int) -> list[JsonObject]:
-    """Fetches all items from a specified collection."""
-    params = {
-        "item_set_id": collection_id,
-        "key_identity": KEY_IDENTITY,
-        "key_credential": KEY_CREDENTIAL,
-        "per_page": 100,
+def resolve_project(client: httpx2.Client) -> tuple[str, str]:
+    """Returns the project IRI and the IRI of the configured ontology."""
+    project = get_json(client, f"/admin/projects/shortcode/{DSP_PROJECT_SHORTCODE}")[
+        "project"
+    ]
+    suffix = f"/{DSP_ONTOLOGY_NAME}/v2"
+    ontologies = [iri for iri in project["ontologies"] if iri.endswith(suffix)]
+    if len(ontologies) != 1:
+        raise ValueError(f"Ontology {DSP_ONTOLOGY_NAME} not found in project")
+    return project["id"], ontologies[0]
+
+
+def fetch_class(
+    client: httpx2.Client, class_iri: str, project_iri: str
+) -> list[JsonObject]:
+    """Returns all resources of a class. Follows `mayHaveMoreResults`."""
+    resources: list[JsonObject] = []
+    page = 0
+    while True:
+        body = get_json(
+            client,
+            "/v2/resources",
+            params={"resourceClass": class_iri, "page": page},
+            headers={"X-Knora-Accept-Project": project_iri},
+        )
+        if "@graph" in body:
+            resources.extend(body["@graph"])
+        elif "@id" in body:
+            resources.append(body)
+        if not body.get("knora-api:mayHaveMoreResults"):
+            return resources
+        page += 1
+
+
+def fetch_list_labels(client: httpx2.Client, project_iri: str) -> dict[str, str]:
+    """Returns the label of every list node of the project, by node IRI."""
+    labels: dict[str, str] = {}
+    lists = get_json(client, "/admin/lists", params={"projectIri": project_iri})
+    for list_info in lists["lists"]:
+        root = get_json(client, f"/v2/lists/{quote(list_info['id'], safe='')}")
+        labels.update(collect_list_labels(root))
+    return labels
+
+
+def collect_list_labels(node: JsonObject) -> dict[str, str]:
+    """Indexes the labels of all sub-nodes of a list node, recursively."""
+    labels: dict[str, str] = {}
+    for child in as_list(node.get("knora-api:hasSubListNode")):
+        labels[child["@id"]] = label_text(child.get("rdfs:label"))
+        labels.update(collect_list_labels(child))
+    return labels
+
+
+def label_text(label: object) -> str:
+    """Returns a plain label. Prefers German, then English, for tagged labels."""
+    if isinstance(label, str):
+        return label
+    tagged = {
+        item.get("@language"): item.get("@value", "")
+        for item in as_list(label)
+        if isinstance(item, dict)
     }
-    return get_paginated_items(urljoin(OMEKA_API_URL, "items"), params)
+    return tagged.get("de") or tagged.get("en") or next(iter(tagged.values()), "")
 
 
-def get_media(item_id: int | str) -> list[JsonObject]:
-    """Fetches media associated with a specific item ID."""
-    # item_id must go in params, not the URL query: httpx2 replaces an existing
-    # query string when params is passed (requests merged it), which would drop
-    # the filter and fetch every media object on the server.
-    params = {
-        "item_id": item_id,
-        "key_identity": KEY_IDENTITY,
-        "key_credential": KEY_CREDENTIAL,
-    }
-    return get_paginated_items(urljoin(OMEKA_API_URL, "media"), params)
+# --- Value parsing ---
+def as_list(value: object) -> list[Any]:
+    """Returns a JSON-LD value as a list. DSP sends one value as an object."""
+    if value is None:
+        return []
+    return value if isinstance(value, list) else [value]
 
 
-# --- Data Extraction and Transformation Functions ---
-def extract_property(
-    props: list[JsonObject], prop_id: int, as_label: bool = False
-) -> str:
-    """Extracts a property value or label from properties based on property ID."""
-    for prop in props:
-        if prop.get("property_id") == prop_id:
-            if as_label:
-                return prop.get("o:label", "")
-            return prop.get("@value", "")
+def values(resource: JsonObject, prop: str) -> list[JsonObject]:
+    """Returns the values of an ontology property of a resource."""
+    return as_list(resource.get(f"{DSP_ONTOLOGY_NAME}:{prop}"))
+
+
+def standoff_to_markdown(xml: str) -> str:
+    """Converts DSP standard-mapping XML to text. Links become Markdown links."""
+
+    def render(element: ET.Element) -> str:
+        inner = (element.text or "") + "".join(
+            render(child) + (child.tail or "") for child in element
+        )
+        if element.tag == "a" and element.get("href"):
+            return f"[{inner}]({element.get('href')})"
+        if element.tag == "br":
+            return "\n"
+        if element.tag == "p":
+            return inner + "\n"
+        return inner
+
+    return render(ET.fromstring(xml)).strip()
+
+
+def text_value(value: JsonObject) -> str:
+    """Returns the text of a DSP text value, plain or formatted."""
+    if "knora-api:textValueAsXml" in value:
+        return standoff_to_markdown(value["knora-api:textValueAsXml"])
+    return str(value.get("knora-api:valueAsString", "")).strip()
+
+
+def first_text(resource: JsonObject, prop: str) -> str:
+    """Returns the first text value of a property, or an empty string."""
+    texts = [text_value(value) for value in values(resource, prop)]
+    return next((text for text in texts if text), "")
+
+
+def multi_text(resource: JsonObject, prop: str) -> list[str]:
+    """Returns all text values of a property. Escapes the CSV separator `;`.
+
+    Plain texts come before links, as in the former Omeka export.
+    """
+    texts = [text_value(value) for value in values(resource, prop)]
+    texts = sorted((text for text in texts if text), key=is_markdown_link)
+    return [text.replace(";", "&#59") for text in texts]
+
+
+def is_markdown_link(text: str) -> bool:
+    """Returns whether a text is one Markdown link."""
+    return bool(re.fullmatch(r"\[[^\]]*\]\(\S*\)", text))
+
+
+def list_label(resource: JsonObject, prop: str, labels: dict[str, str]) -> str:
+    """Returns the label of the first list value of a property."""
+    for value in values(resource, prop):
+        node = value.get("knora-api:listValueAsListNode", {})
+        node_iri = node.get("@id") if isinstance(node, dict) else node
+        if node_iri not in labels:
+            raise ValueError(f"Unknown list node {node_iri}")
+        return labels[node_iri]
     return ""
 
 
-def extract_property_by_term(
-    props: list[JsonObject], term: str, as_uri: bool = False
-) -> str:
-    """Extracts a property value or URI from properties list."""
-    # Since props is already a list of values for dcterms:abstract,
-    # we just need to extract the first available value
-    for prop in props:
-        if as_uri:
-            return f"[{prop.get('o:label', '')}]({prop.get('@id', '')})"
-        return prop.get("@value", "")
+def link_target(resource: JsonObject) -> str:
+    """Returns the IRI of the parent that a child links to, or an empty string."""
+    for value in values(resource, "linkToParentObjectValue"):
+        target = value.get("knora-api:linkValueHasTarget") or value.get(
+            "knora-api:linkValueHasTargetIri"
+        )
+        if isinstance(target, dict) and target.get("@id"):
+            return target["@id"]
     return ""
 
 
-def extract_combined_values(props: list[JsonObject]) -> list[str]:
-    """Combines text values and URIs from properties into a single list."""
-    values = [
-        prop.get("@value", "").replace(";", "&#59")
-        for prop in props
-        if "@value" in prop
-    ]
-    uris = [
-        f"[{prop.get('o:label', '').replace(';', '&#59')}]({prop.get('@id', '').replace(';', '&#59')})"
-        for prop in props
-        if "@id" in prop
-    ]
-    return values + uris
+def anonymous_level(permissions: object) -> int:
+    """Returns the permission level of anonymous users, 0 if they have none."""
+    if not isinstance(permissions, str):
+        return 0
+    level = 0
+    for grant in permissions.split("|"):
+        code, _, groups = grant.strip().partition(" ")
+        if ANONYMOUS_GROUP in groups.split(","):
+            level = max(level, PERMISSION_LEVELS.get(code, 0))
+    return level
 
 
-def extract_alt_text(item_or_media: JsonObject) -> str:
-    """Extracts alt text from dcterms:abstract field, with fallback to o:alt_text."""
-    # First try to get dcterms:abstract (the new alt attribute field)
-    abstract_props = item_or_media.get("dcterms:abstract", [])
-    if abstract_props:
-        alt_text = extract_property_by_term(abstract_props, "abstract")
-        if alt_text:
-            return alt_text
-
-    # Fallback to the old o:alt_text field for backward compatibility
-    return item_or_media.get("o:alt_text", "")
+def file_value(resource: JsonObject) -> JsonObject | None:
+    """Returns the file value of a resource, if it has one."""
+    for prop in FILE_VALUE_PROPERTIES:
+        found = as_list(resource.get(prop))
+        if found:
+            return found[0]
+    return None
 
 
-def extract_combined_values_csv(props: list[JsonObject]) -> str:
-    """Combines text values and URIs into a semicolon-separated string."""
-    combined = extract_combined_values(props)
-    return ";".join(combined)
+def iiif_base(value: JsonObject) -> str:
+    """Returns the IIIF image URL without region and size parts."""
+    url = value.get("knora-api:fileValueAsUrl", {})
+    url = url.get("@value", "") if isinstance(url, dict) else str(url)
+    base = url.split("/full/", 1)[0]
+    return re.sub(r"^(https://[^/:]+):443/", r"\1/", base)
 
 
-def truncate_for_report(value: str, max_length: int = 90) -> str:
-    """Normalizes and truncates a value for concise validation logs."""
-    value = " ".join(value.split())
-    if len(value) <= max_length:
-        return value
-    return f"{value[: max_length - 3]}..."
+def iiif_size(value: JsonObject, limit: str) -> str:
+    """Returns a IIIF size that fits `limit` and never upscales.
 
-
-def find_literal_url_issues(resource: JsonObject, resource_type: str) -> list[str]:
-    """Finds Omeka literal values that contain URLs and should be URI values."""
-    issues = []
-    resource_id = resource.get("o:id", "unknown")
-    for term, props in resource.items():
-        if not isinstance(props, list):
-            continue
-        for index, prop in enumerate(props):
-            # Skip private values, but keep the source index for the report.
-            if not isinstance(prop, dict) or prop.get("is_public") is False:
-                continue
-            value = prop.get("@value")
-            if isinstance(value, str) and URL_IN_LITERAL_PATTERN.search(value):
-                issues.append(
-                    f"[{resource_type} {resource_id}] {term}[{index}]: "
-                    f"Literal field contains URL: {truncate_for_report(value)}"
-                )
-    return issues
-
-
-def report_literal_url_issues(issues: list[str]) -> None:
-    """Logs literal URL validation issues and optionally writes a report file."""
-    if not issues:
-        # Clear a stale report from a previous run so downstream cleanup doesn't
-        # act on outdated data.
-        if VALIDATION_REPORT_PATH and os.path.exists(VALIDATION_REPORT_PATH):
-            os.remove(VALIDATION_REPORT_PATH)
-        return
-
-    logging.warning(
-        "%s literal metadata value(s) contain URLs. "
-        "Move URLs into Omeka URI values with labels to avoid broken rendering.",
-        len(issues),
+    The server answers 400 when `!N,N` is larger than the original. The size `max`
+    gives the original then. Without known dimensions, the size stays `limit`.
+    """
+    size = int(limit.split(",")[1])
+    longest = max(
+        (
+            int(value.get(key) or 0)
+            for key in (
+                "knora-api:stillImageFileValueHasDimX",
+                "knora-api:stillImageFileValueHasDimY",
+            )
+        ),
+        default=0,
     )
-    for issue in issues:
-        logging.warning(issue)
+    return limit if not longest or longest >= size else "max"
 
-    if VALIDATION_REPORT_PATH:
-        report_dir = os.path.dirname(VALIDATION_REPORT_PATH)
-        if report_dir:
-            os.makedirs(report_dir, exist_ok=True)
-        with open(VALIDATION_REPORT_PATH, "w", encoding="utf-8") as f:
-            f.write("\n".join(issues))
-            f.write("\n")
-        logging.warning("Validation report saved to %s", VALIDATION_REPORT_PATH)
 
-    if FAIL_ON_LITERAL_URLS:
-        raise ValueError(
-            f"Found {len(issues)} literal metadata value(s) containing URLs"
+def file_urls(resource: JsonObject, format_value: str) -> tuple[str, str, str]:
+    """Returns the original URL, the small image and the thumbnail of a resource.
+
+    Files that anonymous users may not see get no URL (fail closed).
+    """
+    value = file_value(resource)
+    is_image_class = "knora-api:hasStillImageFileValue" in resource
+    if value is None:
+        placeholder = NO_FILE_IMAGE if resource["@type"].endswith(":Image") else ""
+        return "", placeholder, placeholder
+
+    level = anonymous_level(value.get("knora-api:hasPermissions"))
+    original = ""
+    if level >= PERMISSION_LEVELS["V"]:
+        asset_id = PurePosixPath(value["knora-api:fileValueHasFilename"]).stem
+        original = (
+            f"{DSP_INGEST_URL}/projects/{DSP_PROJECT_SHORTCODE}"
+            f"/assets/{asset_id}/original"
         )
 
-
-def download_thumbnail(image_url: str) -> str:
-    """Downloads the thumbnail image if the URL is valid."""
-    if image_url and is_valid_url(image_url):
-        filename = os.path.basename(image_url)
-        local_image_path = f"objects/{filename}"
-        if not os.path.exists(local_image_path):
-            try:
-                download_file(image_url, local_image_path)
-            except httpx2.HTTPError as err:
-                # A single unreachable file must not abort the whole export.
-                logging.warning("Skipping thumbnail %s: %s", redact_url(image_url), err)
-                return ""
-        return local_image_path
-    return ""
-
-
-def is_placeholder(media: JsonObject) -> bool:
-    """Returns whether a media holds the placeholder image instead of a source."""
-    names = f"{media.get('o:source') or ''} {media.get('o:filename') or ''}".lower()
-    return (
-        media.get("o:sha256") in PLACEHOLDER_SHA256
-        or PLACEHOLDER_SOURCE_MARKER in names
-    )
+    fmt = format_value.lower()
+    if "geo+json" in fmt:
+        return original, GEODATA_ICON, GEODATA_ICON
+    if fmt == "text/csv":
+        return original, TABLE_ICON, TABLE_ICON
+    if is_image_class:
+        if level < PERMISSION_LEVELS["RV"]:
+            return original, NO_FILE_IMAGE, NO_FILE_IMAGE
+        base = iiif_base(value)
+        return (
+            original,
+            f"{base}/full/{iiif_size(value, SMALL_SIZE)}/0/default.jpg",
+            f"{base}/full/{iiif_size(value, THUMB_SIZE)}/0/default.jpg",
+        )
+    return original, "", ""
 
 
-def offers_original(media: JsonObject) -> bool:
-    """Returns whether the site may link the original file of a media.
+# --- PDF thumbnails ---
+def pdf_thumbnail(client: httpx2.Client, record: Record, directory: str) -> str:
+    """Renders page 1 of a public PDF to a JPEG and returns its site path.
 
-    Private media show their thumbnail only. Placeholders have no original.
+    The file name is the DaSCH asset ID, so a cached file is used again until
+    the PDF changes. Returns an empty string on any failure.
     """
-    return media.get("o:is_public", False) is True and not is_placeholder(media)
+    url = record.get("object_location", "")
+    if not url:
+        return ""
+    asset_id = url.rstrip("/").split("/")[-2]
+    path = Path(directory) / f"{asset_id}.jpg"
+    if path.exists():
+        return path.as_posix()
+    try:
+        response = client.get(url, timeout=120, follow_redirects=True)
+        response.raise_for_status()
+        pdf = pdfium.PdfDocument(response.content)
+        page = pdf[0]
+        scale = PDF_THUMB_SIZE / max(page.get_size())
+        image = page.render(scale=scale).to_pil().convert("RGB")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        image.save(path, "JPEG", quality=80)
+        pdf.close()
+    except Exception as error:  # noqa: BLE001 - a thumbnail is cosmetic
+        logging.warning("No thumbnail for %s: %s", record.get("objectid"), error)
+        return ""
+    return path.as_posix()
 
 
-def drop_private_values(resource: JsonObject) -> JsonObject:
-    """Removes metadata values that Omeka marks private.
+def prune_thumbnails(records: list[Record], directory: str) -> None:
+    """Deletes cached thumbnails that no record uses, e.g. of withdrawn PDFs."""
+    used = {Path(r["image_thumb"]).name for r in records if r.get("image_thumb")}
+    for path in Path(directory).glob("*.jpg"):
+        if path.name not in used:
+            path.unlink()
 
-    The export reads Omeka with an API key, so the API also returns private values.
-    """
-    return {
-        term: [
-            value
-            for value in values
-            if not (isinstance(value, dict) and value.get("is_public") is False)
-        ]
-        if isinstance(values, list)
-        else values
-        for term, values in resource.items()
+
+# --- Records ---
+def identifier(resource: JsonObject) -> str:
+    """Returns the single SGB identifier of a resource. Rejects missing ones."""
+    found = [text_value(value) for value in values(resource, "hasIdentifier")]
+    found = [text for text in found if text]
+    if len(found) != 1:
+        raise ValueError(f"{resource.get('@id')} has {len(found)} identifiers")
+    return found[0]
+
+
+def infer_display_template(format_value: str) -> str:
+    """Infers the display template type based on the format value."""
+    if "image" in format_value.lower():
+        return "image"
+    elif "pdf" in format_value.lower():
+        return "pdf"
+    elif "geo+json" in format_value.lower():
+        return "geodata"
+    else:
+        return "record"
+
+
+def resource_to_record(
+    resource: JsonObject, labels: dict[str, str], parentid: str = ""
+) -> Record:
+    """Maps a DSP resource to a CollectionBuilder record."""
+    format_value = list_label(resource, "hasFormatList", labels)
+    if parentid:
+        display_template = infer_display_template(format_value)
+        object_location, image_small, image_thumb = file_urls(resource, format_value)
+    else:
+        display_template = "compound_object"
+        object_location, image_small, image_thumb = "", "", ""
+    record = {
+        "objectid": identifier(resource),
+        "parentid": parentid,
+        "title": first_text(resource, "hasTitle"),
+        "description": first_text(resource, "hasDescription"),
+        "coverage": list_label(resource, "hasTemporalList", labels),
+        "isPartOf": multi_text(resource, "isPartOf"),
+        "creator": multi_text(resource, "hasCreator"),
+        "publisher": multi_text(resource, "hasPublisher"),
+        "source": multi_text(resource, "hasSource"),
+        "date": first_text(resource, "hasDate"),
+        "type": list_label(resource, "hasTypeList", labels).title(),
+        "format": format_value,
+        "extent": first_text(resource, "hasExtent"),
+        "language": list_label(resource, "hasLanguageList", labels),
+        "relation": multi_text(resource, "hasRelation"),
+        "rights": first_text(resource, "hasRights"),
+        "license": list_label(resource, "hasLicenseList", labels),
+        "display_template": display_template,
+        "object_location": object_location,
+        "image_small": image_small,
+        "image_thumb": image_thumb,
+        "image_alt_text": first_text(resource, "hasAbstract"),
     }
+    return {column: record[column] for column in COLUMNS}
+
+
+def natural_key(text: str) -> list[int | str]:
+    """Sorts `m1_2` before `m1_10`."""
+    return [int(part) if part.isdigit() else part for part in re.split(r"(\d+)", text)]
 
 
 def has_meaningful_preview(image_path: object) -> bool:
@@ -331,35 +454,6 @@ def has_meaningful_preview(image_path: object) -> bool:
         and bool(image_path)
         and image_path not in PLACEHOLDER_IMAGE_PATHS
     )
-
-
-def normalize_objectid(objectid: object, prefix: str, source_id: object) -> str:
-    """Returns a stable object identifier with a fallback for missing values."""
-    normalized_objectid = str(objectid or "").strip()
-    return normalized_objectid or f"{prefix}{source_id}"
-
-
-def ensure_unique_objectid(
-    objectid: str, used_objectids: set[str], suffix: object
-) -> str:
-    """Ensures that each exported record has a unique object identifier."""
-    if objectid not in used_objectids:
-        used_objectids.add(objectid)
-        return objectid
-
-    candidate = f"{objectid}_{suffix}"
-    counter = 2
-    while candidate in used_objectids:
-        candidate = f"{objectid}_{suffix}_{counter}"
-        counter += 1
-
-    logging.warning(
-        "Duplicate objectid '%s' detected. Exporting record as '%s'.",
-        objectid,
-        candidate,
-    )
-    used_objectids.add(candidate)
-    return candidate
 
 
 def apply_media_preview(item_record: Record, media_records: list[Record]) -> Record:
@@ -405,125 +499,51 @@ def apply_media_preview(item_record: Record, media_records: list[Record]) -> Rec
     return item_record
 
 
-def infer_display_template(format_value: str) -> str:
-    """Infers the display template type based on the format value."""
-    if "image" in format_value.lower():
-        return "image"
-    elif "pdf" in format_value.lower():
-        return "pdf"
-    elif "geo+json" in format_value.lower():
-        return "geodata"
-    else:
-        return "record"
+def build_records(
+    parents: list[JsonObject],
+    children: list[JsonObject],
+    labels: dict[str, str],
+    pdf_thumb: Callable[[Record], str] | None = None,
+) -> list[Record]:
+    """Returns each parent record, followed by the records of its children.
 
-
-def extract_item_data(item: JsonObject) -> Record:
-    """Extracts relevant data from an item and downloads its thumbnail if available.
-
-    SGB does not assign subject terms. Omeka `dcterms:subject` values are not exported.
-    Private metadata values are not exported.
+    `pdf_thumb` returns a preview path for a PDF record, or an empty string.
+    Rejects duplicate identifiers and children without a known parent.
     """
-    item = drop_private_values(item)
-    local_image_path = (
-        download_thumbnail(item.get("thumbnail_display_urls", {}).get("large", ""))
-        if item.get("o:is_public", False)
-        else "assets/img/placeholder.svg"
-    )
+    if not parents:
+        raise ValueError("No parent resources received")
+    parent_ids = {resource["@id"]: identifier(resource) for resource in parents}
+    child_records: dict[str, list[Record]] = {pid: [] for pid in parent_ids.values()}
+    for resource in children:
+        target = link_target(resource)
+        if target not in parent_ids:
+            raise ValueError(f"{resource.get('@id')} has no known parent: {target!r}")
+        parentid = parent_ids[target]
+        record = resource_to_record(resource, labels, parentid)
+        if pdf_thumb and record["display_template"] == "pdf":
+            thumb = pdf_thumb(record)
+            if thumb:
+                record["image_thumb"] = record["image_small"] = thumb
+        child_records[parentid].append(record)
 
-    return {
-        "objectid": extract_property(item.get("dcterms:identifier", []), 10),
-        "parentid": "",
-        "title": extract_property(item.get("dcterms:title", []), 1),
-        "description": extract_property(item.get("dcterms:description", []), 4),
-        "coverage": extract_property(item.get("dcterms:temporal", []), 41),
-        "isPartOf": extract_combined_values(item.get("dcterms:isPartOf", [])),
-        "creator": extract_combined_values(item.get("dcterms:creator", [])),
-        "publisher": extract_combined_values(item.get("dcterms:publisher", [])),
-        "source": extract_combined_values(item.get("dcterms:source", [])),
-        "date": extract_property(item.get("dcterms:date", []), 7),
-        "type": extract_property(item.get("dcterms:type", []), 8, as_label=True),
-        "format": extract_property(item.get("dcterms:format", []), 9),
-        "extent": extract_property(item.get("dcterms:extent", []), 25),
-        "language": extract_property(item.get("dcterms:language", []), 12),
-        "relation": extract_combined_values(item.get("dcterms:relation", [])),
-        "rights": extract_property(item.get("dcterms:rights", []), 15),
-        "license": extract_property(item.get("dcterms:license", []), 49),
-        "display_template": "compound_object",
-        "object_location": "",
-        "image_small": local_image_path,
-        "image_thumb": local_image_path,
-        "image_alt_text": extract_alt_text(item),
-    }
-
-
-def extract_media_data(media: JsonObject, item_dc_identifier: str) -> Record:
-    """Extracts relevant data from a media item associated with a specific item.
-
-    Omeka `dcterms:subject` values are not exported. Private metadata values are not
-    exported. Private media and placeholders export no original file location, and
-    their original never serves as a preview.
-    """
-    media = drop_private_values(media)
-    format_value = extract_property(media.get("dcterms:format", []), 9)
-    display_template = infer_display_template(format_value)
-
-    # Download the thumbnail image if available and valid
-    if "application/geo+json" in format_value:
-        local_image_path = "assets/lib/icons/sgb-globe.svg"
-    elif "text/csv" in format_value:
-        local_image_path = "assets/lib/icons/table.svg"
-    else:
-        local_image_path = download_thumbnail(
-            media.get("thumbnail_display_urls", {}).get("large", "")
+    records: list[Record] = []
+    for resource in sorted(parents, key=lambda r: natural_key(parent_ids[r["@id"]])):
+        parent = resource_to_record(resource, labels)
+        kids = sorted(
+            child_records[parent["objectid"]], key=lambda r: natural_key(r["objectid"])
         )
-        original_url = media.get("o:original_url", "")
-        if (
-            not local_image_path
-            and offers_original(media)
-            and isinstance(original_url, str)
-            and format_value.lower().startswith("image/")
-            and is_valid_url(original_url)
-            and os.path.splitext(urlparse(original_url).path)[1].lower()
-            in BROWSER_IMAGE_EXTENSIONS
-        ):
-            local_image_path = original_url
-        if not local_image_path:
-            local_image_path = (
-                "assets/img/placeholder.svg"
-                if is_placeholder(media)
-                else "assets/img/no-image.svg"
-            )
+        records.append(apply_media_preview(parent, kids))
+        records.extend(kids)
 
-    # Extract media data
-    object_location = media.get("o:original_url", "") if offers_original(media) else ""
-
-    logging.info(f"Media ID: {media['o:id']}")
-    logging.info(f"is_public: {media.get('o:is_public')}")
-
-    return {
-        "objectid": extract_property(media.get("dcterms:identifier", []), 10),
-        "parentid": item_dc_identifier,
-        "title": extract_property(media.get("dcterms:title", []), 1),
-        "description": extract_property(media.get("dcterms:description", []), 4),
-        "coverage": extract_property(media.get("dcterms:temporal", []), 41),
-        "isPartOf": extract_combined_values(media.get("dcterms:isPartOf", [])),
-        "creator": extract_combined_values(media.get("dcterms:creator", [])),
-        "publisher": extract_combined_values(media.get("dcterms:publisher", [])),
-        "source": extract_combined_values(media.get("dcterms:source", [])),
-        "date": extract_property(media.get("dcterms:date", []), 7),
-        "type": extract_property(media.get("dcterms:type", []), 8, as_label=True),
-        "format": format_value,
-        "extent": extract_property(media.get("dcterms:extent", []), 25),
-        "language": extract_property(media.get("dcterms:language", []), 12),
-        "relation": extract_combined_values(media.get("dcterms:relation", [])),
-        "rights": extract_property(media.get("dcterms:rights", []), 15),
-        "license": extract_property(media.get("dcterms:license", []), 49),
-        "display_template": display_template,
-        "object_location": object_location,
-        "image_small": local_image_path,
-        "image_thumb": local_image_path,
-        "image_alt_text": extract_alt_text(media),
+    seen: set[str] = set()
+    duplicates = {
+        r["objectid"]
+        for r in records
+        if r["objectid"] in seen or seen.add(r["objectid"])
     }
+    if duplicates:
+        raise ValueError(f"Duplicate identifiers: {sorted(duplicates)}")
+    return records
 
 
 def normalize_record(record: Record) -> Record:
@@ -536,75 +556,28 @@ def normalize_record(record: Record) -> Record:
 
 # --- Main Processing Function ---
 def main() -> None:
-    # Fetch item data
-    logging.info(f"Fetching items from collection {ITEM_SET_ID} at {OMEKA_API_URL}")
-    items_data = get_items_from_collection(ITEM_SET_ID)
-
-    # Validate that we received some data
-    if not items_data:
-        logging.error(
-            "No items received from Omeka API. This could indicate a timeout or API unavailability."
-        )
-        logging.error("Canceling deployment to prevent deploying empty site.")
-        raise ValueError("No items received from Omeka API")
-
-    logging.info(f"Successfully retrieved {len(items_data)} items from collection")
-
-    # Process each item and associated media
-    items_processed = []
-    literal_url_issues = []
-    seen_parent_objectids: set[str] = set()
-    used_objectids: set[str] = set()
-    for item in items_data:
-        item_record = extract_item_data(item)
-        item_record["objectid"] = normalize_objectid(
-            item_record.get("objectid"), "item-", item.get("o:id", "unknown")
-        )
-        item_objectid = item_record["objectid"]
-        if item_objectid in seen_parent_objectids:
-            logging.warning(
-                "Skipping duplicate parent objectid '%s' from Omeka item %s.",
-                item_objectid,
-                item.get("o:id", "unknown"),
+    with httpx2.Client() as client:
+        project_iri, ontology_iri = resolve_project(client)
+        logging.info("Reading project %s from %s", project_iri, DSP_API_URL)
+        labels = fetch_list_labels(client, project_iri)
+        resources: dict[str, list[JsonObject]] = {}
+        for class_name in (PARENT_CLASS, *CHILD_CLASSES):
+            resources[class_name] = fetch_class(
+                client, f"{ontology_iri}#{class_name}", project_iri
             )
-            continue
+            logging.info("%s: %d resources", class_name, len(resources[class_name]))
+            if not resources[class_name]:
+                raise ValueError(f"No {class_name} resources received")
 
-        literal_url_issues.extend(find_literal_url_issues(item, "Item"))
-        seen_parent_objectids.add(item_objectid)
-        used_objectids.add(item_objectid)
-        media_data = get_media(item.get("o:id", ""))
-        media_records = []
-        if media_data:
-            for media in media_data:
-                literal_url_issues.extend(find_literal_url_issues(media, "Media"))
-                media_record = extract_media_data(media, item_objectid)
-                media_record["objectid"] = ensure_unique_objectid(
-                    normalize_objectid(
-                        media_record.get("objectid"),
-                        "media-",
-                        media.get("o:id", "unknown"),
-                    ),
-                    used_objectids,
-                    media.get("o:id", "unknown"),
-                )
-                media_records.append(media_record)
-
-        item_record = apply_media_preview(item_record, media_records)
-        items_processed.append(item_record)
-        items_processed.extend(media_records)
-
-    report_literal_url_issues(literal_url_issues)
-
-    # Normalize all string fields in the records to avoid decomposed Unicode form Umlaute ¨ + o -> ö
-    items_normalized = [normalize_record(record) for record in items_processed]
-
-    # Final validation - ensure we have processed records
-    if not items_normalized:
-        logging.error("No records were processed successfully. Canceling deployment.")
-        raise ValueError("No records were processed successfully")
-
-    # Save data to CSV and JSON formats
-    save_to_files(items_normalized, CSV_PATH, JSON_PATH)
+        children = [r for name in CHILD_CLASSES for r in resources[name]]
+        records = build_records(
+            resources[PARENT_CLASS],
+            children,
+            labels,
+            lambda record: pdf_thumbnail(client, record, THUMBS_DIR),
+        )
+    prune_thumbnails(records, THUMBS_DIR)
+    save_to_files([normalize_record(record) for record in records], CSV_PATH, JSON_PATH)
 
 
 def save_to_files(records: list[Record], csv_path: str, json_path: str) -> None:
@@ -621,7 +594,7 @@ def save_to_files(records: list[Record], csv_path: str, json_path: str) -> None:
         }
         for record in records
     ]
-    df = pd.DataFrame(records)
+    df = pd.DataFrame(records, columns=list(COLUMNS))
     df.to_csv(csv_path, index=False)
     logging.info(f"CSV file has been saved to {csv_path}")
 

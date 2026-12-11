@@ -400,6 +400,11 @@ _includes:
         en: "Click to view full screen"
         es: "Haga clic para ver a pantalla completa"
         de: "Klicken Sie, um den Vollbildmodus anzuzeigen"
+    no-image.html:
+      alt:
+        en: "No image available"
+        es: "No hay imagen disponible"
+        de: "Kein Bild verfügbar"
     item-thumb.html:
     metadata.html:
     mini-map.html:

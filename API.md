@@ -5,7 +5,7 @@ This document describes the APIs and data interfaces used in the forschung.stadt
 ## Table of Contents
 
 - [Overview](#overview)
-- [Omeka S API](#omeka-s-api)
+- [DaSCH DSP-API](#dasch-dsp-api)
 - [Data Processing Pipeline](#data-processing-pipeline)
 - [Internal APIs](#internal-apis)
 - [JSON Data Feeds](#json-data-feeds)
@@ -18,7 +18,7 @@ The Stadt.Geschichte.Basel research data platform integrates several APIs and da
 
 ```mermaid
 graph TB
-    A[Omeka S API] -->|Fetch Metadata| B[Data Processing Pipeline]
+    A[DaSCH DSP-API] -->|Fetch Metadata| B[Data Processing Pipeline]
     B -->|Generate| C[Jekyll Data Files]
     C -->|CSV/JSON| D[Static Site Generator]
     D -->|Build| E[Web Platform]
@@ -33,137 +33,109 @@ graph TB
 
 **Key Components**:
 
-- **Omeka S API**: Primary source for collection metadata
-- **Jekyll Data Files**: Static JSON/CSV files generated from Omeka
+- **DaSCH DSP-API**: Primary source for collection metadata
+- **Jekyll Data Files**: Static JSON/CSV files generated from the DSP-API
 - **JavaScript APIs**: Client-side data access through Lunr.js and custom scripts
 - **OAI-PMH**: Metadata harvesting endpoint for external systems
 
-## Omeka S API
+## DaSCH DSP-API
 
-The platform fetches collection data from the [University of Bern's Omeka S instance](https://omeka.unibe.ch/s/stadtgeschichtebasel/page/sgb).
+The platform reads the collection from the project "Stadt.Geschichte.Basel" (shortname `sgb`, shortcode `0856`) at [DaSCH](https://www.dasch.swiss/), the Swiss National Data and Service Center for the Humanities.
+
+- Project page: [app.dasch.swiss](https://app.dasch.swiss/project/OVf9fHCnT5qRzQc0ZRW_TQ/data)
+- Project IRI: `http://rdfh.ch/projects/OVf9fHCnT5qRzQc0ZRW_TQ`
+- Ontology: `SGB` with the classes `Parent`, `Image`, `Document`, `Text` and `ResourceWithoutMedia`
+- Each resource has an ARK, for example `https://ark.dasch.swiss/ark:/72163/1/0856/...`
 
 ### Authentication
 
-API access requires authentication via key credentials:
+The export reads public data anonymously. It needs no API key and no secret.
+
+### Configuration
+
+All environment variables are optional. The defaults are:
 
 ```bash
-# Environment variables (.env file)
-OMEKA_API_URL=https://omeka.unibe.ch/api
-KEY_IDENTITY=your_key_identity
-KEY_CREDENTIAL=your_key_credential
-ITEM_SET_ID=10780
+DSP_API_URL=https://api.dasch.swiss
+DSP_PROJECT_SHORTCODE=0856
+DSP_ONTOLOGY_NAME=SGB
+DSP_INGEST_URL=https://ingest.dasch.swiss
+# CSV_PATH and JSON_PATH change the output files.
 ```
-
-### Getting API Keys
-
-```mermaid
-flowchart TD
-    A[Log in to Omeka S] --> B[Navigate to User Profile]
-    B --> C[Go to API Keys Section]
-    C --> D[Generate New Key Pair]
-    D --> E[Copy Key Identity]
-    D --> F[Copy Key Credential]
-    E --> G[Add to .env File]
-    F --> G
-
-    style A fill:#e8b4b8,stroke:#3a1e3e
-    style G fill:#d4edda,stroke:#3a1e3e
-```
-
-**Steps**:
-
-1. Log in to [Omeka S](https://omeka.unibe.ch)
-2. Navigate to your user profile
-3. Go to "API Keys" section
-4. Generate a new key pair
-5. Copy `Key Identity` and `Key Credential`
-6. Add to your `.env` file
 
 ### API Endpoints Used
 
-#### List Items in Item Set
-
 ```http
-GET /api/items?item_set_id={ITEM_SET_ID}&per_page=100
+GET /admin/projects/shortcode/0856
+GET /admin/lists?projectIri={projectIri}
+GET /v2/lists/{listIri}
+GET /v2/resources?resourceClass={classIri}&page={N}
 ```
 
-**Parameters**:
-
-- `item_set_id`: The ID of the collection (default: 10780)
-- `per_page`: Number of items per page (max: 100)
-- `page`: Page number for pagination
-
-**Headers**:
-
-```http
-key_identity: YOUR_KEY_IDENTITY
-key_credential: YOUR_KEY_CREDENTIAL
-```
-
-**Response**: Array of item objects with metadata
-
-#### Get Single Item
-
-```http
-GET /api/items/{item_id}
-```
-
-**Response**: Single item object with full metadata
-
-#### Get Media for Item
-
-```http
-GET /api/media?item_id={item_id}
-```
-
-**Response**: Array of media objects associated with the item
+- The resource request sends the header `X-Knora-Accept-Project`.
+- The API returns 25 resources per page.
+- The script follows `knora-api:mayHaveMoreResults` until the last page.
+- The script retries each request 3 times.
 
 ### Example Request
 
 ```bash
-curl -X GET "https://omeka.unibe.ch/api/items?item_set_id=10780&per_page=10" \
-  -H "key_identity: YOUR_KEY_IDENTITY" \
-  -H "key_credential: YOUR_KEY_CREDENTIAL"
+curl "https://api.dasch.swiss/admin/projects/shortcode/0856"
 ```
 
-### Example Response
+### Field Mapping
 
-```json
-[
-  {
-    "@context": "http://omeka.org/s/jsonld",
-    "@type": ["o:Item"],
-    "o:id": 12345,
-    "dcterms:title": [
-      {
-        "type": "literal",
-        "property_label": "Title",
-        "@value": "Example Item"
-      }
-    ],
-    "dcterms:description": [
-      {
-        "type": "literal",
-        "@value": "Description of the item"
-      }
-    ],
-    "o:media": [
-      {
-        "@id": "https://omeka.unibe.ch/api/media/67890"
-      }
-    ]
-  }
-]
-```
+| CSV field        | DSP-API property                              |
+| ---------------- | --------------------------------------------- |
+| `objectid`       | `hasIdentifier`                               |
+| `parentid`       | Identifier of the `linkToParentObject` target |
+| `title`          | `hasTitle`                                    |
+| `description`    | `hasDescription`                              |
+| `coverage`       | `hasTemporalList`                             |
+| `isPartOf`       | `isPartOf`                                    |
+| `creator`        | `hasCreator`                                  |
+| `publisher`      | `hasPublisher`                                |
+| `source`         | `hasSource`                                   |
+| `date`           | `hasDate` (EDTF text)                         |
+| `type`           | `hasTypeList` (title case)                    |
+| `format`         | `hasFormatList`                               |
+| `extent`         | `hasExtent`                                   |
+| `language`       | `hasLanguageList`                             |
+| `relation`       | `hasRelation`                                 |
+| `rights`         | `hasRights`                                   |
+| `license`        | `hasLicenseList`                              |
+| `image_alt_text` | `hasAbstract`                                 |
+
+Links in formatted text become Markdown links, `[label](url)`. In multi-value fields, plain values come before links.
+
+### Media URLs
+
+The browser of the visitor loads images and files directly from DaSCH. DaSCH makes no previews of PDFs. The script downloads each public PDF once and renders page 1 to `objects/thumbs/{assetId}.jpg` (800 px). The deploy workflow caches this folder, so later runs download only new PDFs. A failed PDF thumbnail logs a warning, and the record keeps the PDF icon.
+
+- `image_thumb`: `https://iiif.dasch.swiss/0856/{file}/full/!300,300/0/default.jpg`
+- `image_small`: `https://iiif.dasch.swiss/0856/{file}/full/!1200,1200/0/default.jpg`
+- `object_location`: `https://ingest.dasch.swiss/projects/0856/assets/{assetId}/original`
+- PDF `image_thumb` and `image_small`: `objects/thumbs/{assetId}.jpg`
+
+DaSCH answers HTTP 400 when a size is larger than the original. For originals smaller than the size, the export uses `/full/max/` instead of `!1200,1200` or `!300,300`. The image lightbox opens a high-resolution IIIF JPEG (`/full/!4000,4000/0/default.jpg`, or `max` for originals below 4000 px). The browse page and the home page request `^!400`, `^!800` and `^!1200` sizes through `srcset`, so Retina screens get sharp thumbnails. Full resolution (`max`) is too large for some scans (up to 37,000 px). The download button links the original file.
+
+The script writes a URL only when anonymous users have view permission. Otherwise it writes no URL (fail closed).
+
+Fallback images:
+
+- CSV children: `assets/lib/icons/table.svg`
+- GeoJSON children: `assets/lib/icons/sgb-globe.svg`
+- Images without a public file: `assets/img/placeholder.svg`
+- Parents use the preview image of the first child.
 
 ## Data Processing Pipeline
 
-The data processing script (`process_data.py`) transforms Omeka S data into Jekyll-compatible formats.
+The data processing script (`process_data.py`) transforms DSP-API data into Jekyll-compatible formats.
 
 ### Running the Pipeline
 
 ```bash
-# Process all data from Omeka S
+# Process all data from the DSP-API (anonymous, no variables needed)
 npm run populate
 
 # Or run directly
@@ -172,33 +144,38 @@ uv run .github/workflows/process_data.py
 
 ### Processing Steps
 
-The data processing pipeline transforms Omeka S data into Jekyll-compatible formats through these steps:
+The data processing pipeline transforms DSP-API data into Jekyll-compatible formats through these steps:
 
 ```mermaid
 flowchart LR
-    A[Omeka S API] -->|1. Fetch Data| B[Retrieve Items]
+    A[DaSCH DSP-API] -->|1. Fetch Data| B[Retrieve Resources]
     B -->|2. Transform| C[Convert Metadata]
-    C -->|3. Download| D[Save Media Files]
-    D -->|4. Generate| E[CSV File]
-    D -->|5. Generate| F[JSON File]
+    C -->|3. Generate| D[CSV File]
+    C -->|3. Generate| E[JSON File]
 
-    E --> G[_data/sgb-metadata-csv.csv]
-    F --> H[_data/sgb-metadata-json.json]
-    D --> I[objects/]
+    D --> F[_data/sgb-metadata-csv.csv]
+    E --> G[_data/sgb-metadata-json.json]
 
     style A fill:#e8b4b8,stroke:#3a1e3e
+    style F fill:#d4edda,stroke:#3a1e3e
     style G fill:#d4edda,stroke:#3a1e3e
-    style H fill:#d4edda,stroke:#3a1e3e
-    style I fill:#d4edda,stroke:#3a1e3e
 ```
 
 **Steps**:
 
-1. **Fetch Data**: Retrieve items from Omeka S API
-2. **Transform Metadata**: Convert Omeka fields to CollectionBuilder schema
-3. **Download Media**: Fetch and save media files to `objects/`
-4. **Generate CSV**: Create `_data/sgb-metadata-csv.csv`
-5. **Generate JSON**: Create `_data/sgb-metadata-json.json`
+1. **Fetch Data**: Read parents first, then their children, from the DSP-API. Sort naturally by identifier.
+2. **Transform Metadata**: Convert DSP-API properties to the CollectionBuilder schema.
+3. **Generate CSV**: Create `_data/sgb-metadata-csv.csv`.
+4. **Generate JSON**: Create `_data/sgb-metadata-json.json`.
+
+The export fails closed. It stops on any of these errors:
+
+- an HTTP error after 3 tries
+- a missing or duplicate identifier
+- a child without a known parent
+- an empty resource class
+
+A stopped export never deploys partial data.
 
 ### Output Files
 
@@ -465,31 +442,13 @@ See [docs/oai-pmh.md](docs/oai-pmh.md) for more details.
 
 ## Rate Limiting and Best Practices
 
-### Omeka S API
+### DaSCH DSP-API
 
-- **Rate Limit**: Not explicitly documented; use responsibly
-- **Pagination**: Process in batches of 100 items
-- **Caching**: Cache responses locally when possible
-- **Error Handling**: Implement retry logic with exponential backoff
-
-**Example with retry logic**:
-
-```python
-import time
-import requests
-
-def fetch_with_retry(url, headers, max_retries=3):
-    for attempt in range(max_retries):
-        try:
-            response = requests.get(url, headers=headers, timeout=30)
-            response.raise_for_status()
-            return response.json()
-        except requests.RequestException as e:
-            if attempt == max_retries - 1:
-                raise
-            wait_time = 2 ** attempt  # Exponential backoff
-            time.sleep(wait_time)
-```
+- **Authentication**: The export reads public data anonymously.
+- **Pagination**: The API returns 25 resources per page. The script follows `knora-api:mayHaveMoreResults`.
+- **Retries**: The script retries each request 3 times.
+- **Error Handling**: Any error after the last retry stops the export.
+- **Load**: Run the export only when needed. Do not run it in a loop.
 
 ### Client-Side APIs
 
@@ -591,8 +550,8 @@ end
 
 ## Additional Resources
 
-- [Omeka S Documentation](https://omeka.org/s/docs/)
-- [Omeka S API Reference](https://omeka.org/s/docs/developer/api/)
+- [DaSCH](https://www.dasch.swiss/)
+- [DSP-API Documentation](https://docs.dasch.swiss/latest/DSP-API/)
 - [CollectionBuilder Documentation](https://collectionbuilder.github.io/cb-docs/)
 - [Schema.org Vocabulary](https://schema.org/)
 - [OAI-PMH Protocol](http://www.openarchives.org/OAI/openarchivesprotocol.html)

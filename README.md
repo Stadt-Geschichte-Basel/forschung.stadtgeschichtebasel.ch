@@ -16,13 +16,13 @@ Welcome to [Stadt.Geschichte.Basel](https://stadtgeschichtebasel.ch/), a histori
 Stadt.Geschichte.Basel seeks to bridge research gaps and present historical findings in accessible formats. Our project encompasses an [extensive nine-volume book series](https://www.merianverlag.ch/buecher/stadt.geschichte.basel.html), an overview volume, a digital portal, and a digital platform for research data. Hosted at the University of Basel, this project aims to make historical research and insights accessible to scholars and the public like never before.
 
 This repository contains the **source code for the research data platform**, built with [CollectionBuilder-CSV](https://collectionbuilder.github.io/), a static site generator based on [Jekyll](https://jekyllrb.com/) and deployed via [GitHub Pages](https://pages.github.com/).  
-The collection data is maintained on the [University of Bern’s Omeka S instance](https://omeka.unibe.ch/s/stadtgeschichtebasel/page/sgb).
+The collection data is maintained in the project [Stadt.Geschichte.Basel at DaSCH](https://app.dasch.swiss/project/OVf9fHCnT5qRzQc0ZRW_TQ/data), the Swiss National Data and Service Center for the Humanities.
 
 ## 📌 Status of this version
 
-Version 0.9.0 is the last Omeka-based version of this software. The platform currently reads its data from the Omeka S instance. The planned move to [DaSCH](https://www.dasch.swiss/) is not done. Version 1.0.0 will cover the DaSCH implementation.
+Version 0.9.0 is the last Omeka-based version of this software. The platform now reads its data from [DaSCH](https://www.dasch.swiss/) (issue #240). The site keeps its test-phase notice.
 
-This release contains source code only. It holds no research data, collection media or credentials. It includes only site assets, such as logos and screenshots. The build needs access to the Omeka S API. After Omeka closes, the tag cannot rebuild the site.
+This release contains source code only. It holds no research data, collection media or credentials. It includes only site assets, such as logos and screenshots. The build needs access to the public DaSCH DSP-API. Visitors load images and files directly from DaSCH servers. The export renders PDF thumbnails into `objects/thumbs/`.
 
 ## ⚙️ Features
 
@@ -52,7 +52,7 @@ Stadt.Geschichte.Basel has extended CollectionBuilder with some features that ar
 - **Trigger Warning**: To draw attention to possibly sensitive contents of the collection, a trigger warning has been added, which appears once when the page is visited.
 - **Report Button**: A button has been added to the item view that allows the user to report incorrect data.
 - **Website Layout**: The different collection display options were reorganized and are now accessible on a central collection page, with buttons to switch views. Webdesign adjustments and were incorporated with the [Neurodiversity Design System](https://neurodiversity.design/) in mind to provide a coherent visual appearance.
-- **GitHub Actions**: GitHub actions have been added to check code for correct formatting and to automatically build the site, including processing the data from [Omeka S](https://omeka.unibe.ch/s/stadtgeschichtebasel/page/sgb).
+- **GitHub Actions**: GitHub actions have been added to check code for correct formatting and to automatically build the site, including processing the data from [DaSCH](https://app.dasch.swiss/project/OVf9fHCnT5qRzQc0ZRW_TQ/data).
 - **Use of prettier**: All files were formatted using [prettier](https://prettier.io/).
 
 ## 🧱 Data Model
@@ -103,7 +103,7 @@ The data model has no subject field. Stadt.Geschichte.Basel decided not to assig
 ```
 
 > [!WARNING]
-> In Omeka, `temporal` refers to the period (e.g. “19th century”), while CollectionBuilder uses `coverage` for this purpose. Allowed values:
+> In the source data, `temporal` refers to the period (e.g. “19th century”), while CollectionBuilder uses `coverage` for this purpose. Allowed values:
 > `Frühgeschichte`, `Antike`, `Mittelalter`, `Frühe Neuzeit`, `19. Jahrhundert`, `20. Jahrhundert`, `21. Jahrhundert`.
 
 ## 🚀 Getting Started
@@ -147,21 +147,27 @@ npm run install:python
 
 ### ⚙️ Configuration
 
-Create a `.env` file in the root directory to configure API access:
+The export reads the DaSCH DSP-API anonymously. It needs no secrets and no `.env` file. To change a default, copy `.env.example` to `.env`. All variables are optional:
 
 ```bash
-OMEKA_API_URL=https://omeka.unibe.ch/api
-KEY_IDENTITY=YOUR_KEY_IDENTITY
-KEY_CREDENTIAL=YOUR_KEY_CREDENTIAL
-ITEM_SET_ID=10780
+DSP_API_URL=https://api.dasch.swiss
+DSP_PROJECT_SHORTCODE=0856
+DSP_ONTOLOGY_NAME=SGB
+DSP_INGEST_URL=https://ingest.dasch.swiss
+```
+
+`npm run populate` does not read `.env`. To use your overrides, run:
+
+```bash
+uv run --env-file .env .github/workflows/process_data.py
 ```
 
 > [!NOTE]
-> Replace `YOUR_KEY_IDENTITY` and `YOUR_KEY_CREDENTIAL` with your actual credentials for the Omeka S API. You can find these in the Omeka S instance under "Settings" > "API Keys". The `ITEM_SET_ID` is the ID of the collection you want to process, which can be found in the URL of the collection page.
+> The defaults point to the public DaSCH project with shortcode `0856`. The export fails when the API returns an error.
 
 ### 📊 Data Processing
 
-Process the collection data from Omeka S:
+Process the collection data from DaSCH:
 
 ```bash
 npm run populate
@@ -207,7 +213,7 @@ npm run build
 | `npm run serve`            | Alias for `dev`                           |
 | `npm run build`            | Build Jekyll site                         |
 | `npm run build:production` | Build site with production settings       |
-| `npm run populate`         | Process data from Omeka S API             |
+| `npm run populate`         | Process data from the DaSCH DSP-API       |
 | `npm run clean`            | Remove generated data and objects         |
 | `npm run format`           | Format code with Prettier                 |
 | `npm run check`            | Check formatting, Python linting, types   |
@@ -249,7 +255,7 @@ npm run dev
 #### 3. Working with Data
 
 ```bash
-# Fetch latest data from Omeka S
+# Fetch latest data from DaSCH
 npm run populate
 
 # Clean old data before fetching new
@@ -335,9 +341,9 @@ rm -rf _site .jekyll-cache
 bundle exec jekyll build
 ```
 
-#### Working Without Omeka API Access
+#### Working Without Network Access
 
-If you don't have Omeka API credentials:
+The export needs no credentials. If you have no network access to DaSCH:
 
 ```bash
 # Use existing sample data (if available)

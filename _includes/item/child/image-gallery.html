@@ -4,12 +4,30 @@
 {% endcomment %}
 {% assign valid_formats = 'image/jpeg,image/jpg,image/png' | split: ',' %}
 {% comment %} Private media export an empty object_location. Show the thumbnail only: no lightbox, no download. {% endcomment %}
-{% if child.object_location and child.object_location != '' %}
+{% if child.image_small == null or child.image_small == '' %}
+  {% include item/no-image.html %}
+{% elsif child.object_location and child.object_location != '' %}
   <a
     class="spotlight gallery-img"
     data-download="true"
     title="{{ child.title | escape }}"
-    {% if valid_formats contains child.format %}
+    {% if child.image_small contains 'iiif.dasch.swiss' %}
+      {%- comment -%}
+        The IIIF server rejects sizes above the original. Use the original size below 4000 px.
+        The extent has the form "622 × 470 px". Without an extent, keep image_small.
+      {%- endcomment -%}
+      {%- assign extent_parts = child.extent | split: ' ' -%}
+      {%- assign extent_x = extent_parts[0] | plus: 0 -%}
+      {%- assign extent_y = extent_parts[2] | plus: 0 -%}
+      {%- if extent_x == 0 -%}
+        {%- assign lightbox_size = '!1200,1200' -%}
+      {%- elsif extent_x < 4000 and extent_y < 4000 -%}
+        {%- assign lightbox_size = 'max' -%}
+      {%- else -%}
+        {%- assign lightbox_size = '!4000,4000' -%}
+      {%- endif %}
+      href="{{ child.image_small | replace: '!1200,1200', lightbox_size }}"
+    {% elsif valid_formats contains child.format %}
       href="{{ child.object_location | relative_url }}"
     {% else %}
       href="{{ child.image_small | relative_url }}"

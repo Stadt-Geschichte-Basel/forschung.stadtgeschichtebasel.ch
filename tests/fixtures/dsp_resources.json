@@ -1,0 +1,1242 @@
+[
+ {
+  "@id": "http://rdfh.ch/0856/DdIFZ7C_T-qegrrLwZs7XA",
+  "@type": "SGB:Parent",
+  "rdfs:label": "Zirkular von Falkeisen & Comp., Bursa, an Forcart-Weiss & Söhne, Basel, 1. Juni 1836",
+  "SGB:isPartOf": {
+   "@type": "knora-api:TextValue",
+   "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://doi.org/10.5281/zenodo.15260738\">Verbriefte Märkte – Seidene Beziehungen</a></text>",
+   "knora-api:textValueHasMapping": {
+    "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTitle": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Zirkular von Falkeisen & Comp., Bursa, an Forcart-Weiss & Söhne, Basel, 1. Juni 1836",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDescription": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Teilweise gedrucktes Rundschreiben, mit dem das Handelshaus Falkeisen & Comp. in Bursa (Brousse) seine Gründung anzeigt und Kommissionsgeschäfte im Seidenhandel und im allgemeinen Warenhandel anbietet. In den 1830er- und 1840er-Jahren korrespondierte Emanuel Falkeisen mit den Basler Band- und Schappefabrikanten Forcart-Weiss & Söhne, Burckhardt-Wildt & Sohn und J. S. Alioth & Cie.\n\n(Metadaten mit KI-Unterstützung erstellt.)",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLanguageList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/HAPTukbRT2STnaugCFUyZA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTemporalList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/w1NwglVSQoaeK8o4CKDaYg"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasIdentifier": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "ds-seide-07",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  }
+ },
+ {
+  "@id": "http://rdfh.ch/0856/-1MeOu7TQiCqMVPyYRuh3w",
+  "@type": "SGB:Image",
+  "rdfs:label": "Zirkular von Falkeisen & Comp., Bursa, an Forcart-Weiss & Söhne, Basel, 1. Juni 1836",
+  "SGB:hasRelation": [
+   {
+    "@type": "knora-api:TextValue",
+    "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://doi.org/10.5281/zenodo.15260738\">Verbriefte Märkte – Seidene Beziehungen</a></text>",
+    "knora-api:textValueHasMapping": {
+     "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+    },
+    "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+   },
+   {
+    "@type": "knora-api:TextValue",
+    "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://storymaps.arcgis.com/stories/90a309d6d21342608d0ad3ee16fb3f30\">Verwendet in der interaktiven Data Story</a></text>",
+    "knora-api:textValueHasMapping": {
+     "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+    },
+    "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+   }
+  ],
+  "SGB:hasCreator": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Falkeisen & Co.",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTitle": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Zirkular von Falkeisen & Comp., Bursa, an Forcart-Weiss & Söhne, Basel, 1. Juni 1836",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLicenseList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/wMyfU4MCTSmf2683ImMAfA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDate": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "1836",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasRights": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Public Domain, Schweizerisches Wirtschaftsarchiv, SWA HS 255 B 48-3935 (e-manuscripta)",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "knora-api:hasStillImageFileValue": {
+   "@type": "knora-api:StillImageFileValue",
+   "knora-api:fileValueHasFilename": "0zY28RjhehL-pqAvyQz6qpv.jpx",
+   "knora-api:fileValueAsUrl": {
+    "@value": "https://iiif.dasch.swiss:443/0856/0zY28RjhehL-pqAvyQz6qpv.jpx/full/max/0/default.jpg",
+    "@type": "xsd:anyURI"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTypeList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/vfl04r_RRiGMS7Cu4OXqgg"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasFormatList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/7TeGi6zDRuaxHmh7ArCjwA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDescription": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Teilweise gedrucktes Rundschreiben, mit dem das Handelshaus Falkeisen & Comp. in Bursa (Brousse) seine Gründung anzeigt und Kommissionsgeschäfte im Seidenhandel und im allgemeinen Warenhandel anbietet. In den 1830er- und 1840er-Jahren korrespondierte Emanuel Falkeisen mit den Basler Band- und Schappefabrikanten Forcart-Weiss & Söhne, Burckhardt-Wildt & Sohn und J. S. Alioth & Cie.\n\n(Metadaten mit KI-Unterstützung erstellt.)",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLanguageList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/HAPTukbRT2STnaugCFUyZA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTemporalList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/w1NwglVSQoaeK8o4CKDaYg"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasPublisher": {
+   "@type": "knora-api:TextValue",
+   "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://wirtschaftsarchiv.ub.unibas.ch/de/\">Schweizerisches Wirtschaftsarchiv</a></text>",
+   "knora-api:textValueHasMapping": {
+    "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasIdentifier": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "m-seide-07_1",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasExtent": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "2660 × 3313 px",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasSource": {
+   "@type": "knora-api:TextValue",
+   "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://doi.org/10.7891/e-manuscripta-101547\">SWA HS 255 B 48-3935, Seite 5</a></text>",
+   "knora-api:textValueHasMapping": {
+    "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:linkToParentObjectValue": {
+   "@type": "knora-api:LinkValue",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser",
+   "knora-api:linkValueHasTarget": {
+    "@id": "http://rdfh.ch/0856/DdIFZ7C_T-qegrrLwZs7XA"
+   }
+  }
+ },
+ {
+  "@id": "http://rdfh.ch/0856/vyRoCHkyTCif2cdzW4fW1w",
+  "@type": "SGB:Parent",
+  "rdfs:label": "Privatbesitz an Boden und Wohnraum in Basel, 2021",
+  "SGB:isPartOf": {
+   "@type": "knora-api:TextValue",
+   "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://doi.org/10.21255/sgb-09-486500\">Stadträume. Offen und begrenzt, gestaltet und umkämpft</a></text>",
+   "knora-api:textValueHasMapping": {
+    "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTitle": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Privatbesitz an Boden und Wohnraum in Basel, 2021",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDescription": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Wem gehört Basel heute? Die Darstellung zeigt die grössten Privatplayer auf dem baselstädtischen Boden- und Wohnungsmarkt. Nach einer Recherche von reflect.ch und Bajour aus dem Jahr 2021 gehört rund ein Drittel aller Wohnungen in Basel-Stadt mittlerweile institutionellen, renditeorientierten Unternehmen. Dem Staat gehörten 2016 etwa 24 Prozent der bebaubaren Kantonsfläche (Berechnung der Initiant:innen der kantonalen ‹Neuen Bodeninitiative› von 2016).",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLanguageList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/HAPTukbRT2STnaugCFUyZA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTemporalList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/SZLpc5hyTRW4Cr7o8mgeGw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasIdentifier": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "abb76999",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  }
+ },
+ {
+  "@id": "http://rdfh.ch/0856/-8NHtWtORO6T5hrgOqqypw",
+  "@type": "SGB:Text",
+  "rdfs:label": "Daten zum Diagramm 'Privatbesitz an Boden und Wohnraum in Basel, 2021'",
+  "SGB:hasRelation": [
+   {
+    "@type": "knora-api:TextValue",
+    "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://doi.org/10.5281/zenodo.24754082\">Quellcode (R) auf Zenodo</a></text>",
+    "knora-api:textValueHasMapping": {
+     "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+    },
+    "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+   },
+   {
+    "@type": "knora-api:TextValue",
+    "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://github.com/Stadt-Geschichte-Basel/sgb-figures/blob/eec8cb1a694a205256523baf22c35fb264eaa66d/data/clean/Band9/76999/76999_3_Data.csv-metadata.json\">Metadaten (JSON) auf GitHub</a></text>",
+    "knora-api:textValueHasMapping": {
+     "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+    },
+    "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+   }
+  ],
+  "SGB:hasCreator": {
+   "@type": "knora-api:TextValue",
+   "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://reflekt.ch\">reflekt.ch</a></text>",
+   "knora-api:textValueHasMapping": {
+    "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTitle": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Daten zum Diagramm 'Privatbesitz an Boden und Wohnraum in Basel, 2021'",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLicenseList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/ToRjUN5LQfyW17dwpb_uAw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDate": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "2021",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasRights": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "CC BY-SA 4.0",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTypeList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/esspk18LQtebNyB0efvluQ"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "knora-api:hasTextFileValue": {
+   "@type": "knora-api:TextFileValue",
+   "knora-api:fileValueHasFilename": "0Iyy3Z5ttJs-Id3RDK2tseu.csv",
+   "knora-api:fileValueAsUrl": {
+    "@value": "https://iiif.dasch.swiss:443/0856/0Iyy3Z5ttJs-Id3RDK2tseu.csv/file",
+    "@type": "xsd:anyURI"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasFormatList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/kRk8TjVTS6CyrIGsU6NL5A"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDescription": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Wem gehört Basel heute? Die Darstellung zeigt die grössten Privatplayer auf dem baselstädtischen Boden- und Wohnungsmarkt. Nach einer Recherche von reflect.ch und Bajour aus dem Jahr 2021 gehört rund ein Drittel aller Wohnungen in Basel-Stadt mittlerweile institutionellen, renditeorientierten Unternehmen. Dem Staat gehörten 2016 etwa 24 Prozent der bebaubaren Kantonsfläche (Berechnung der Initiant:innen der kantonalen ‹Neuen Bodeninitiative› von 2016).\nAngaben zur Anzahl der Wohnungen der Pensionskasse Basel-Stadt nach Eigendeklaration. Im Datensatz sind einige der Grundstücke im Finanzvermögen der Einwohnergemeinde",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLanguageList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/HAPTukbRT2STnaugCFUyZA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTemporalList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/SZLpc5hyTRW4Cr7o8mgeGw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasIdentifier": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "m76999_3",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasSource": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "https://reflekt.ch/recherchen/wem-gehoert-basel/. Bearbeitung: Nico Görlich / Moritz Twente",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:linkToParentObjectValue": {
+   "@type": "knora-api:LinkValue",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser",
+   "knora-api:linkValueHasTarget": {
+    "@id": "http://rdfh.ch/0856/vyRoCHkyTCif2cdzW4fW1w"
+   }
+  }
+ },
+ {
+  "@id": "http://rdfh.ch/0856/GbvT1IDDSSC8io64VXXBiw",
+  "@type": "SGB:Parent",
+  "rdfs:label": "Wichtigste Basler Kirchen und Pfarrsprengel um 1400",
+  "SGB:isPartOf": {
+   "@type": "knora-api:TextValue",
+   "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://doi.org/10.21255/sgb-03-345800\">Stadt in Verhandlung. 1250 – 1530</a></text>",
+   "knora-api:textValueHasMapping": {
+    "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTitle": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Wichtigste Basler Kirchen und Pfarrsprengel um 1400",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDescription": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Die Karte verdeutlicht Grundzüge der Basler Sakraltopografie um 1400. Neben den hier gezeigten Orten sind weitere erwähnenswert: Wer heute vom Bahnhof SBB ins Zentrum spaziert, kommt zuerst an der St. Elisabethenkirche vorbei. Früher stand in dieser Zone, nahe beim Steinenkloster (9), eine kleine Kapelle, die um 1400 aber Zentralort für die St.-Ulrichs-Gemeinde war. Dazu gehörten neben der Bewohnerschaft der umliegenden Vorstädte auch die Leute aus Binningen und Bottmingen. Die eigentliche Pfarrkirche St. Ulrich (8) lag ausserhalb des Pfarrsprengels auf dem Münsterhügel und wurde vom Domkapitel besetzt. Auch der winzige Pfarrsprengel, den die Johanniter (7) St. Peter (3) abtrotzten, fehlt in der Darstellung. Auf den einstigen Klostergeländen sind heute oft grössere Gebäude oder öffentliche Parks untergebracht – vom Kollegienhaus über die Claramatte bis zum Kasernenareal. Selbst in der Beseitigung, im Bruch, prägen die kirchlichen Institutionen des alten Basel also das neue mit.",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLanguageList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/HAPTukbRT2STnaugCFUyZA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTemporalList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/6uKMz44dTIuPeAJxxHoayw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasIdentifier": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "abb40589",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  }
+ },
+ {
+  "@id": "http://rdfh.ch/0856/-8vYlQSJTrinyZGnhecelg",
+  "@type": "SGB:Text",
+  "rdfs:label": "Geodaten: Basler Pfarrsprengel um 1400",
+  "SGB:hasCreator": {
+   "@type": "knora-api:TextValue",
+   "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://www.wikidata.org/wiki/Q122442230\">Stadt.Geschichte.Basel</a></text>",
+   "knora-api:textValueHasMapping": {
+    "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTitle": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Geodaten: Basler Pfarrsprengel um 1400",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:linkToParentObjectValue": {
+   "@type": "knora-api:LinkValue",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser",
+   "knora-api:linkValueHasTarget": {
+    "@id": "http://rdfh.ch/0856/GbvT1IDDSSC8io64VXXBiw"
+   }
+  },
+  "SGB:hasLicenseList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/ToRjUN5LQfyW17dwpb_uAw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDate": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "1400~",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasRights": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "CC BY-SA 4.0",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTypeList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/esspk18LQtebNyB0efvluQ"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "knora-api:hasTextFileValue": {
+   "@type": "knora-api:TextFileValue",
+   "knora-api:fileValueHasFilename": "1mrM6JoiGju-5qDcFM01YWc.json",
+   "knora-api:fileValueAsUrl": {
+    "@value": "https://iiif.dasch.swiss:443/0856/1mrM6JoiGju-5qDcFM01YWc.json/file",
+    "@type": "xsd:anyURI"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasFormatList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/94uIPcpWRdWewyg3n_btXg"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDescription": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Basler Pfarrsprengel um 1400 ; Koordinatensystem: EPSG:2056 - CH1903+ / LV95",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLanguageList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/HAPTukbRT2STnaugCFUyZA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTemporalList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/6uKMz44dTIuPeAJxxHoayw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasPublisher": {
+   "@type": "knora-api:TextValue",
+   "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://stadtgeschichtebasel.ch/\">Stadt.Geschichte.Basel</a></text>",
+   "knora-api:textValueHasMapping": {
+    "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasIdentifier": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "m40589_3",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  }
+ },
+ {
+  "@id": "http://rdfh.ch/0856/0L1F30DTRv6h8EGoMtVmsQ",
+  "@type": "SGB:Image",
+  "rdfs:label": "Ausgewertete Fragebogen sind als Lochkarten einsortiert in einer dafür vorgesehenen Halterung",
+  "SGB:hasRelation": [
+   {
+    "@type": "knora-api:TextValue",
+    "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://doi.org/10.5281/zenodo.15240927\">Das Kontrollbüro und die Wundermaschine</a></text>",
+    "knora-api:textValueHasMapping": {
+     "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+    },
+    "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+   },
+   {
+    "@type": "knora-api:TextValue",
+    "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://storymaps.arcgis.com/stories/6be823309a7b4254aa27b5486703b68b\">Verwendet in der interaktiven Data Story</a></text>",
+    "knora-api:textValueHasMapping": {
+     "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+    },
+    "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+   }
+  ],
+  "SGB:hasLicenseList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/AxZCPZ3nRVug3GX8oTxrfw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasCreator": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Schweizer Radio und Fernsehen SRF",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTitle": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Ausgewertete Fragebogen sind als Lochkarten einsortiert in einer dafür vorgesehenen Halterung",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasRights": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "In Copyright, Schweizer Radio und Fernsehen SRF, «Gulliver im Land der Schweiz»",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTypeList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/vfl04r_RRiGMS7Cu4OXqgg"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasFormatList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/G4VzAzaZR225sepStnB6qQ"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDescription": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Die Antworten wurden optisch eingelesen und auf eine Lochkarte übertragen.\n\n(Metadaten mit KI-Unterstützung erstellt.)",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLanguageList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/HAPTukbRT2STnaugCFUyZA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTemporalList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/-PUQ9LvHRYadPXNcRPx-Lw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasPublisher": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Schweizer Radio und Fernsehen SRF",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasIdentifier": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "m-kontrollbuero-08_1",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasExtent": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "960 × 544 px",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasSource": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Schweizer Radio und Fernsehen SRF, Sendung \"Gulliver im Land der Schweiz\" (24.4.14)",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:linkToParentObjectValue": {
+   "@type": "knora-api:LinkValue",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser",
+   "knora-api:linkValueHasTarget": {
+    "@id": "http://rdfh.ch/0856/0GzhAeWFQnyj7kCgSzQ3mg"
+   }
+  }
+ },
+ {
+  "@id": "http://rdfh.ch/0856/0GzhAeWFQnyj7kCgSzQ3mg",
+  "@type": "SGB:Parent",
+  "rdfs:label": "Ausgewertete Fragebogen sind als Lochkarten einsortiert in einer dafür vorgesehenen Halterung",
+  "SGB:isPartOf": {
+   "@type": "knora-api:TextValue",
+   "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://doi.org/10.5281/zenodo.15240927\">Das Kontrollbüro und die Wundermaschine</a></text>",
+   "knora-api:textValueHasMapping": {
+    "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTitle": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Ausgewertete Fragebogen sind als Lochkarten einsortiert in einer dafür vorgesehenen Halterung",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDescription": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Die Antworten wurden optisch eingelesen und auf eine Lochkarte übertragen.\n\n(Metadaten mit KI-Unterstützung erstellt.)",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLanguageList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/HAPTukbRT2STnaugCFUyZA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTemporalList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/-PUQ9LvHRYadPXNcRPx-Lw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasIdentifier": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "ds-kontrollbuero-08",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  }
+ },
+ {
+  "@id": "http://rdfh.ch/0856/-2qXpLcFQDOZRWhch5PiTQ",
+  "@type": "SGB:Parent",
+  "rdfs:label": "Basel vom Gasballon aus gesehen",
+  "SGB:isPartOf": {
+   "@type": "knora-api:TextValue",
+   "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://doi.org/10.21255/sgb-06-810743\">Die beschleunigte Stadt. 1856 – 1914</a></text>",
+   "knora-api:textValueHasMapping": {
+    "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTitle": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Basel vom Gasballon aus gesehen",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDescription": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Die Ballonfahrten Spelterinis waren ein Massenspektakel: Seit 1887 reiste er mit der ‹Urania› – mit Eisenbahn und Pferdefuhrwerken – durch die Welt und überflog die Städte Europas und gar Ägyptens. Seine Erfahrungen und Kenntnisse stellte er sowohl der Unterhaltung als auch der Wissenschaft zur Verfügung. Er überquerte mit einem Geologen die Alpen, liess sich von Medizinern auf verschiedenen Höhen den Puls messen und beriet Flugpioniere wie Graf Zeppelin. Spelterini blieb bis im Frühjahr 1892 in Basel. Er überflog Stadt und Region mehrmals mit wenigen, zahlenden Gästen.",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLanguageList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/HAPTukbRT2STnaugCFUyZA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTemporalList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/w1NwglVSQoaeK8o4CKDaYg"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasIdentifier": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "abb89816",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  }
+ },
+ {
+  "@id": "http://rdfh.ch/0856/p9ngfu6BTGO5b3Br9BaSGQ",
+  "@type": "SGB:Image",
+  "rdfs:label": "Porträt von Esther Ryhiner-Fürstenberger, 1723",
+  "SGB:hasCreator": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Peter Portner",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTitle": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Porträt von Esther Ryhiner-Fürstenberger, 1723",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLicenseList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/ToRjUN5LQfyW17dwpb_uAw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDate": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "1723",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasRights": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "CC BY-SA 4.0",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "knora-api:hasStillImageFileValue": {
+   "@type": "knora-api:StillImageFileValue",
+   "knora-api:fileValueHasFilename": "4Kp3OXxyrpu-ITH47CACv2p.jpx",
+   "knora-api:fileValueAsUrl": {
+    "@value": "https://iiif.dasch.swiss:443/0856/4Kp3OXxyrpu-ITH47CACv2p.jpx/full/max/0/default.jpg",
+    "@type": "xsd:anyURI"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTypeList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/vfl04r_RRiGMS7Cu4OXqgg"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasFormatList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/Jc-Qj1vVQxmnOumhAwMYYg"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDescription": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Der erste Indienne-Fabrikant in Basel, Samuel Ryhiner-Fürstenberger, und seine Ehefrau Esther Ryhiner-Fürstenberger (1702–1764) sind in kostbaren Seidenkleidern dargestellt. Ihr Sohn, der Fabrikant und spätere Bürgermeister Johannes Ryhiner, liess sich im luxuriös mit Pelz besetzten Hausmantel und mit einer Tabakspfeife aus Ton als modischer Konsument porträtieren.",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLanguageList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/HAPTukbRT2STnaugCFUyZA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTemporalList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/KkI2DAgrRsq4oqy7aFSKCw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasPublisher": {
+   "@type": "knora-api:TextValue",
+   "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://www.hmb.ch/\">Historisches Museum Basel</a></text>",
+   "knora-api:textValueHasMapping": {
+    "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasIdentifier": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "m20182",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasExtent": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "4117 × 4823 px",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasSource": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Historisches Museum Basel, Inv. 1997.58., Foto Peter Portner",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:linkToParentObjectValue": {
+   "@type": "knora-api:LinkValue",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser",
+   "knora-api:linkValueHasTarget": {
+    "@id": "http://rdfh.ch/0856/FVSq-lZwTQu6T5GrslBfGg"
+   }
+  }
+ },
+ {
+  "@id": "http://rdfh.ch/0856/gRmSCHV5ShK3yu_mvniklw",
+  "@type": "SGB:Image",
+  "rdfs:label": "Oberried-Altar, Flügel mit der Darstellung der Geburt Christi und der Anbetung der Heiligen Drei Könige (links)",
+  "SGB:hasRelation": [
+   {
+    "@type": "knora-api:TextValue",
+    "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://hls-dhs-dss.ch/de/articles/020981/2008-12-03/\">Oberried (Familie), Historisches Lexikon der Schweiz</a></text>",
+    "knora-api:textValueHasMapping": {
+     "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+    },
+    "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+   },
+   {
+    "@type": "knora-api:TextValue",
+    "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://de.wikipedia.org/wiki/Hans_Holbein_der_J%C3%BCngere\">Hans Holbein der Jüngere, Wikipedia</a></text>",
+    "knora-api:textValueHasMapping": {
+     "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+    },
+    "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+   },
+   {
+    "@type": "knora-api:TextValue",
+    "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://hls-dhs-dss.ch/de/articles/018297/2011-11-03/\">Hans Holbein der Jüngere, Historisches Lexikon Schweiz</a></text>",
+    "knora-api:textValueHasMapping": {
+     "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+    },
+    "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+   }
+  ],
+  "SGB:hasCreator": {
+   "@type": "knora-api:TextValue",
+   "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://www.wikidata.org/wiki/Q48319\">Hans Holbein d. J.</a></text>",
+   "knora-api:textValueHasMapping": {
+    "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTitle": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Oberried-Altar, Flügel mit der Darstellung der Geburt Christi und der Anbetung der Heiligen Drei Könige (links)",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLicenseList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/wMyfU4MCTSmf2683ImMAfA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDate": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "1525~",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasRights": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Wikimedia Commons - Public Domain Mark",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "knora-api:hasStillImageFileValue": {
+   "@type": "knora-api:StillImageFileValue",
+   "knora-api:fileValueHasFilename": "3KR3zLSbKGe-6fzLQHqaLjd.jpx",
+   "knora-api:fileValueAsUrl": {
+    "@value": "https://iiif.dasch.swiss:443/0856/3KR3zLSbKGe-6fzLQHqaLjd.jpx/full/max/0/default.jpg",
+    "@type": "xsd:anyURI"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTypeList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/vfl04r_RRiGMS7Cu4OXqgg"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasFormatList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/7TeGi6zDRuaxHmh7ArCjwA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDescription": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Religiöse Stiftungen dienten in der Zeit vor der Reformation dem eigenen Seelenheil und stillten zugleich das Bedürfnis, die eigene Frömmigkeit zur Schau zu stellen. Die Basler Bankiers- und Kaufmannsfamilie der Zscheckenbürlin investierte bis in die 1520er-Jahre viel Geld in solche Stiftungen. Einen Flügelaltar, der die Geburt Christi und die Anbetung der Drei Könige zeigt, liessen Amalie Zscheckenbürlin und ihr Gatte, Hans Oberried d. Ä., von Hans Holbein d. J. vermutlich für die Basler Kartause anfertigen. An den unteren Rändern liess sich die Stifterfamilie selbst abbilden. 1529 nahm das Ehepaar, das beim alten Glauben blieb, die Bilder mit nach Freiburg im Breisgau.",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLanguageList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/HAPTukbRT2STnaugCFUyZA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTemporalList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/KkI2DAgrRsq4oqy7aFSKCw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasIdentifier": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "m10671_1",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasExtent": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "1392 × 2940 px",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasSource": [
+   {
+    "@type": "knora-api:TextValue",
+    "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://en.m.wikipedia.org/wiki/File:Oberried_Altarpiece_(left_wing_panel,_the_Adoration_of_the_Magi),_by_Hans_Holbein_the_Younger.jpg\">Oberried Altar (links), Wikipedia</a></text>",
+    "knora-api:textValueHasMapping": {
+     "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+    },
+    "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+   },
+   {
+    "@type": "knora-api:TextValue",
+    "knora-api:valueAsString": "Jochen Sander, Hans Holbein d. J. Tafelmaler in Basel 1515-1532, München 2005, S. 388",
+    "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+   }
+  ],
+  "SGB:linkToParentObjectValue": {
+   "@type": "knora-api:LinkValue",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser",
+   "knora-api:linkValueHasTarget": {
+    "@id": "http://rdfh.ch/0856/r7D1nkWORBmXZ_8xvRVhqg"
+   }
+  }
+ },
+ {
+  "@id": "http://rdfh.ch/0856/-4tQ_s92SJ-YZ_2AZLfhkg",
+  "@type": "SGB:Document",
+  "rdfs:label": "Legende zum Diagramm 'Die ausländische Wohnbevölkerung von Basel-Stadt nach Heimatnation, 1920–1965'",
+  "SGB:hasCreator": {
+   "@type": "knora-api:TextValue",
+   "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://www.wikidata.org/wiki/Q122442230\">Stadt.Geschichte.Basel</a></text>",
+   "knora-api:textValueHasMapping": {
+    "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTitle": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Legende zum Diagramm 'Die ausländische Wohnbevölkerung von Basel-Stadt nach Heimatnation, 1920–1965'",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "knora-api:hasDocumentFileValue": {
+   "@type": "knora-api:DocumentFileValue",
+   "knora-api:fileValueHasFilename": "266nTM4LyWk-yI0iljvpTJs.pdf",
+   "knora-api:fileValueAsUrl": {
+    "@value": "https://iiif.dasch.swiss:443/0856/266nTM4LyWk-yI0iljvpTJs.pdf/file",
+    "@type": "xsd:anyURI"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLicenseList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/wMyfU4MCTSmf2683ImMAfA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDate": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "1920/1965",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasRights": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Public Domain Mark",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTypeList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/vfl04r_RRiGMS7Cu4OXqgg"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasFormatList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/jjxj9BkOQO-k9Qiix3Wb7Q"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDescription": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Der Anteil der deutschen Staatsangehörigen an der in Basel wohnhaften ausländischen Bevölkerung nahm kontinuierlich ab, jener der italienischen insbesondere in den 1960er-Jahren deutlich zu. Da die Volkszählungen im Dezember stattfanden, waren die ‹Saisonniers›, die sich maximal neun Monate am Stück im Land aufhalten durften, meist nicht eingerechnet. Mit ihnen war die Zahl der italienischen Staatsangehörigen vor allem in den Sommermonaten noch weitaus höher. Ab 1964 fanden die Spanierinnen und Spanier, deren Zahl ab Mitte der 1960er-Jahren deutlich anstieg, separat Eingang ins Statistische Jahrbuch. Vorher wurden sie zur Kategorie ‹Übriges Ausland› gerechnet.",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLanguageList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/HAPTukbRT2STnaugCFUyZA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTemporalList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/-PUQ9LvHRYadPXNcRPx-Lw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasPublisher": {
+   "@type": "knora-api:TextValue",
+   "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://www.wikidata.org/wiki/Q122442230\">Stadt.Geschichte.Basel</a></text>",
+   "knora-api:textValueHasMapping": {
+    "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasIdentifier": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "m21535_2",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasExtent": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "22.4 × 22.25 mm",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasSource": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Statistisches Jahrbuch des Kantons Basel-Stadt 1966, S. 32. Bearbeitung: Nico Görlich / Moritz Twente",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:linkToParentObjectValue": {
+   "@type": "knora-api:LinkValue",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser",
+   "knora-api:linkValueHasTarget": {
+    "@id": "http://rdfh.ch/0856/x3vxhAOcQYGC2eP_S8yt9g"
+   }
+  }
+ },
+ {
+  "@id": "http://rdfh.ch/0856/044lSUBpQO-r-XRoHktQVw",
+  "@type": "SGB:ResourceWithoutMedia",
+  "rdfs:label": "Rekonstruktionszeichnung Weisse Gasse",
+  "SGB:hasLicenseList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/AxZCPZ3nRVug3GX8oTxrfw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasCreator": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Stephan Jon Tramèr",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTitle": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Rekonstruktionszeichnung Weisse Gasse",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:linkToParentObjectValue": {
+   "@type": "knora-api:LinkValue",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser",
+   "knora-api:linkValueHasTarget": {
+    "@id": "http://rdfh.ch/0856/bJYHVPnOSKeKEZfJAQom3w"
+   }
+  },
+  "SGB:hasRights": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "In Copyright, Stephan Jon Tramèr 2023",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTypeList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/vfl04r_RRiGMS7Cu4OXqgg"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasFormatList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/7TeGi6zDRuaxHmh7ArCjwA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDescription": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Detail. Plan und Isometrie zeigen die Bauphasen vom 12. bis 15. Jahrhundert, soweit sie archäologisch-bauhistorisch zu greifen sind. Reine Holzbauten, die die Steinbauten ergänzten, fehlen. Die älteste Mauer (rot/A) gehörte zum Steinbau der Nachbarparzelle. An diese lehnt sich ein jüngerer Steinbau an (gelb, B). Zuerst erweiterten die Nachbarn ihre Häuser (D). Danach schlossen sich die Fassaden an der Gasse zu einer Flucht (blau/E), wobei gleichzeitig (Isometrie: blau) und dann nochmals (grau) aufgestockt wurde. Zu Garten und Birsig führte ein Durchgang (C). Richtung Birsig schützten besonders starke Fundamente vor häufigem Hochwasser (Matt 1989).",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLanguageList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/HAPTukbRT2STnaugCFUyZA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTemporalList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/-PUQ9LvHRYadPXNcRPx-Lw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasIdentifier": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "m41052",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasExtent": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "856 × 875 px",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  }
+ },
+ {
+  "@id": "http://rdfh.ch/0856/x3vxhAOcQYGC2eP_S8yt9g",
+  "@type": "SGB:Parent",
+  "rdfs:label": "Die ausländische Wohnbevölkerung von Basel-Stadt nach Heimatnation, 1920–1965",
+  "SGB:isPartOf": {
+   "@type": "knora-api:TextValue",
+   "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://doi.org/10.21255/sgb-07-663402\">Stadt an der Grenze in einer Zeit der Gefährdung. 1912 – 1966</a></text>",
+   "knora-api:textValueHasMapping": {
+    "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTitle": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Die ausländische Wohnbevölkerung von Basel-Stadt nach Heimatnation, 1920–1965",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDescription": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Der Anteil der deutschen Staatsangehörigen an der in Basel wohnhaften ausländischen Bevölkerung nahm kontinuierlich ab, jener der italienischen insbesondere in den 1960er-Jahren deutlich zu. Da die Volkszählungen im Dezember stattfanden, waren die ‹Saisonniers›, die sich maximal neun Monate am Stück im Land aufhalten durften, meist nicht eingerechnet. Mit ihnen war die Zahl der italienischen Staatsangehörigen vor allem in den Sommermonaten noch weitaus höher. Ab 1964 fanden die Spanierinnen und Spanier, deren Zahl ab Mitte der 1960er-Jahren deutlich anstieg, separat Eingang ins Statistische Jahrbuch. Vorher wurden sie zur Kategorie ‹Übriges Ausland› gerechnet.",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLanguageList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/HAPTukbRT2STnaugCFUyZA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTemporalList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/-PUQ9LvHRYadPXNcRPx-Lw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasIdentifier": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "abb21535",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  }
+ },
+ {
+  "@id": "http://rdfh.ch/0856/bJYHVPnOSKeKEZfJAQom3w",
+  "@type": "SGB:Parent",
+  "rdfs:label": "Rekonstruktionszeichnung Weisse Gasse",
+  "SGB:isPartOf": {
+   "@type": "knora-api:TextValue",
+   "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://doi.org/10.21255/sgb-03-345800\">Stadt in Verhandlung. 1250 – 1530</a></text>",
+   "knora-api:textValueHasMapping": {
+    "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTitle": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Rekonstruktionszeichnung Weisse Gasse",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDescription": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Detail. Plan und Isometrie zeigen die Bauphasen vom 12. bis 15. Jahrhundert, soweit sie archäologisch-bauhistorisch zu greifen sind. Reine Holzbauten, die die Steinbauten ergänzten, fehlen. Die älteste Mauer (rot/A) gehörte zum Steinbau der Nachbarparzelle. An diese lehnt sich ein jüngerer Steinbau an (gelb, B). Zuerst erweiterten die Nachbarn ihre Häuser (D). Danach schlossen sich die Fassaden an der Gasse zu einer Flucht (blau/E), wobei gleichzeitig (Isometrie: blau) und dann nochmals (grau) aufgestockt wurde. Zu Garten und Birsig führte ein Durchgang (C). Richtung Birsig schützten besonders starke Fundamente vor häufigem Hochwasser (Matt 1989).",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLanguageList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/HAPTukbRT2STnaugCFUyZA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTemporalList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/-PUQ9LvHRYadPXNcRPx-Lw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasIdentifier": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "abb41052",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  }
+ },
+ {
+  "@id": "http://rdfh.ch/0856/FVSq-lZwTQu6T5GrslBfGg",
+  "@type": "SGB:Parent",
+  "rdfs:label": "Porträt von Esther Ryhiner-Fürstenberger, 1723",
+  "SGB:isPartOf": {
+   "@type": "knora-api:TextValue",
+   "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://doi.org/10.21255/sgb-04-283636\">Aufbrüche, Krisen, Transformationen. 1510 – 1790</a></text>",
+   "knora-api:textValueHasMapping": {
+    "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTitle": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Porträt von Esther Ryhiner-Fürstenberger, 1723",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDescription": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Der erste Indienne-Fabrikant in Basel, Samuel Ryhiner-Fürstenberger, und seine Ehefrau Esther Ryhiner-Fürstenberger (1702–1764) sind in kostbaren Seidenkleidern dargestellt. Ihr Sohn, der Fabrikant und spätere Bürgermeister Johannes Ryhiner, liess sich im luxuriös mit Pelz besetzten Hausmantel und mit einer Tabakspfeife aus Ton als modischer Konsument porträtieren.",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLanguageList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/HAPTukbRT2STnaugCFUyZA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTemporalList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/KkI2DAgrRsq4oqy7aFSKCw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasIdentifier": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "abb20182",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  }
+ },
+ {
+  "@id": "http://rdfh.ch/0856/r7D1nkWORBmXZ_8xvRVhqg",
+  "@type": "SGB:Parent",
+  "rdfs:label": "Oberried-Altar, Flügel mit der Darstellung der Geburt Christi und der Anbetung der Heiligen Drei Könige",
+  "SGB:isPartOf": {
+   "@type": "knora-api:TextValue",
+   "knora-api:textValueAsXml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<text><a href=\"https://doi.org/10.21255/sgb-04-283636\">Aufbrüche, Krisen, Transformationen. 1510 – 1790</a></text>",
+   "knora-api:textValueHasMapping": {
+    "@id": "http://rdfh.ch/standoff/mappings/StandardMapping"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTitle": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Oberried-Altar, Flügel mit der Darstellung der Geburt Christi und der Anbetung der Heiligen Drei Könige",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasDescription": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "Religiöse Stiftungen dienten in der Zeit vor der Reformation dem eigenen Seelenheil und stillten zugleich das Bedürfnis, die eigene Frömmigkeit zur Schau zu stellen. Die Basler Bankiers- und Kaufmannsfamilie der Zscheckenbürlin investierte bis in die 1520er-Jahre viel Geld in solche Stiftungen. Einen Flügelaltar, der die Geburt Christi und die Anbetung der Drei Könige zeigt, liessen Amalie Zscheckenbürlin und ihr Gatte, Hans Oberried d. Ä., von Hans Holbein d. J. vermutlich für die Basler Kartause anfertigen. An den unteren Rändern liess sich die Stifterfamilie selbst abbilden. 1529 nahm das Ehepaar, das beim alten Glauben blieb, die Bilder mit nach Freiburg im Breisgau.",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasLanguageList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/HAPTukbRT2STnaugCFUyZA"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasTemporalList": {
+   "@type": "knora-api:ListValue",
+   "knora-api:listValueAsListNode": {
+    "@id": "http://rdfh.ch/lists/0856/KkI2DAgrRsq4oqy7aFSKCw"
+   },
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  },
+  "SGB:hasIdentifier": {
+   "@type": "knora-api:TextValue",
+   "knora-api:valueAsString": "abb10671",
+   "knora-api:hasPermissions": "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
+  }
+ }
+]

@@ -256,31 +256,28 @@ ls -la _site/assets/js/
 
 ## Data Processing Issues
 
-### Omeka API Connection Fails
+### DaSCH API Connection Fails
 
-**Problem**: `npm run populate` fails with connection or authentication errors
+**Problem**: `npm run populate` fails with an HTTP or connection error
+
+The export reads DaSCH anonymously. It needs no credentials. It stops on any API error, so it never writes partial data.
 
 **Solutions**:
 
-1. **Verify your `.env` file** exists and has correct values:
+1. **Test the API connection**:
 
 ```bash
-cat .env  # Should show your API credentials
+curl -s https://api.dasch.swiss/admin/projects/shortcode/0856
 ```
 
-2. **Check API credentials**:
+2. **Check optional variables** in `.env`. Remove wrong `DSP_*` values. The defaults work.
 
-   - Log in to [Omeka S](https://omeka.unibe.ch)
-   - Go to your user profile → API Keys
-   - Generate new keys if needed
-   - Update `.env` with new values
+3. **Read the error message**. The export also stops for these data errors:
+   - a missing or duplicate identifier
+   - a child without a known parent
+   - an empty resource class
 
-3. **Test API connection**:
-
-```bash
-curl -H "key_identity: YOUR_KEY" -H "key_credential: YOUR_CREDENTIAL" \
-  https://omeka.unibe.ch/api/items?item_set_id=10780
-```
+4. **Try again later** if DaSCH is not available.
 
 ### No Items Display
 
@@ -320,21 +317,13 @@ npm run dev
 
 **Solutions**:
 
-1. **Check if object files exist**:
+1. **Check the URLs** in `_data/sgb-metadata-csv.csv`. The columns `image_thumb`, `image_small` and `object_location` point to DaSCH.
 
-```bash
-ls -la objects/
-```
+2. **Open one URL** in the browser. Hosts: `iiif.dasch.swiss` and `ingest.dasch.swiss`.
 
-2. **Verify object IDs** in metadata match actual files
+3. **Check the file permission** in DaSCH. The export writes a URL only when anonymous users can view the file. Otherwise the site shows a placeholder.
 
-3. **Check file permissions**:
-
-```bash
-chmod 644 objects/*
-```
-
-4. **Look at browser console** for 404 errors
+4. **Look at browser console** for 403 or 404 errors. Check that no browser extension or network filter blocks DaSCH hosts.
 
 ## Display and Rendering Issues
 

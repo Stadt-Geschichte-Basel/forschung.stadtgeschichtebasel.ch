@@ -1,294 +1,434 @@
-"""Tests for the pure helpers in process_data.py.
+"""Tests for the DaSCH export in process_data.py.
 
-The module reads required Omeka env vars at import time (require_env), so we set
-dummy values before importing it.
+The fixtures under tests/fixtures/ hold real, trimmed DSP-API responses of the
+SGB project (shortcode 0856). The tests use no network.
 """
 
-import os
+import csv
+import io
+import json
 import sys
 from pathlib import Path
+from typing import Any
 
 import pytest
-
-os.environ.setdefault("OMEKA_API_URL", "https://example.org/api")
-os.environ.setdefault("KEY_IDENTITY", "dummy")
-os.environ.setdefault("KEY_CREDENTIAL", "dummy")
-os.environ.setdefault("ITEM_SET_ID", "1")
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / ".github" / "workflows"))
 
 import process_data as p  # noqa: E402
 
-
-def test_is_valid_url():
-    assert p.is_valid_url("https://omeka.unibe.ch/files/x.jpg")
-    assert not p.is_valid_url("not-a-url")
-    assert not p.is_valid_url("")
-
-
-def test_redact_url_hides_credentials():
-    url = "https://x/api/items?key_identity=abc&key_credential=def&page=2"
-    redacted = p.redact_url(url)
-    assert "abc" not in redacted
-    assert "def" not in redacted
-    assert "page=2" in redacted
+FIXTURES = Path(__file__).parent / "fixtures"
+RESOURCES: list[dict[str, Any]] = json.loads(
+    (FIXTURES / "dsp_resources.json").read_text(encoding="utf-8")
+)
+LABELS: dict[str, str] = json.loads(
+    (FIXTURES / "dsp_list_labels.json").read_text(encoding="utf-8")
+)
+PUBLIC = "CR knora-admin:ProjectAdmin|D knora-admin:ProjectMember|V knora-admin:KnownUser,knora-admin:UnknownUser"
 
 
-def test_normalize_objectid_falls_back():
-    assert p.normalize_objectid("abb123", "sgb", 7) == "abb123"
-    assert p.normalize_objectid("  ", "sgb", 7) == "sgb7"
-    assert p.normalize_objectid(None, "sgb", 7) == "sgb7"
+def resource(objectid: str) -> dict[str, Any]:
+    return next(r for r in RESOURCES if p.identifier(r) == objectid)
 
 
-def test_ensure_unique_objectid_dedupes():
-    used: set[str] = set()
-    assert p.ensure_unique_objectid("a", used, "m") == "a"
-    assert p.ensure_unique_objectid("a", used, "m") == "a_m"
-    assert p.ensure_unique_objectid("a", used, "m") == "a_m_2"
+def text(value: str) -> dict[str, str]:
+    return {"@type": "knora-api:TextValue", "knora-api:valueAsString": value}
 
 
-def test_extract_property_by_id_and_label():
-    props = [{"property_id": 1, "@value": "v", "o:label": "L"}]
-    assert p.extract_property(props, 1) == "v"
-    assert p.extract_property(props, 1, as_label=True) == "L"
-    assert p.extract_property(props, 99) == ""
+def xml(body: str) -> dict[str, str]:
+    return {
+        "@type": "knora-api:TextValue",
+        "knora-api:textValueAsXml": f'<?xml version="1.0" encoding="UTF-8"?>\n<text>{body}</text>',
+    }
 
 
-def test_has_meaningful_preview():
-    assert p.has_meaningful_preview("objects/real.jpg")
-    assert not p.has_meaningful_preview("assets/img/no-image.svg")
+# --- Value parsing ---
+def test_as_list_normalizes_singletons() -> None:
+    assert p.as_list(None) == []
+    assert p.as_list({"a": 1}) == [{"a": 1}]
+    assert p.as_list([1, 2]) == [1, 2]
+
+
+def test_text_value_reads_plain_text() -> None:
+    assert p.text_value(text(" abb1 ")) == "abb1"
+
+
+def test_standoff_link_becomes_markdown() -> None:
+    value = xml('<a href="https://doi.org/x">Die Stadt; 1856 &amp; 1914</a>')
+    assert p.text_value(value) == "[Die Stadt; 1856 & 1914](https://doi.org/x)"
+
+
+def test_standoff_mixed_text_keeps_order_and_breaks() -> None:
+    value = xml('<p>Siehe <a href="https://a.ch">A</a> und B.</p><p>Zwei<br/>Drei</p>')
+    assert p.text_value(value) == "Siehe [A](https://a.ch) und B.\nZwei\nDrei"
+
+
+def test_multi_text_escapes_semicolons_and_puts_links_last() -> None:
+    res = {"SGB:hasSource": [xml('<a href="https://x.ch">L</a>'), text("a; b")]}
+    assert p.multi_text(res, "hasSource") == ["a&#59 b", "[L](https://x.ch)"]
+
+
+def test_multi_text_orders_real_values_like_omeka() -> None:
+    sources = p.multi_text(resource("m10671_1"), "hasSource")
+    assert sources[0].startswith("Jochen Sander")
+    assert sources[1].startswith("[Oberried Altar (links), Wikipedia]")
+
+
+def test_collect_list_labels_walks_nested_nodes() -> None:
+    root = json.loads((FIXTURES / "dsp_list_temporal.json").read_text(encoding="utf-8"))
+    labels = p.collect_list_labels(root)
+    assert "Frühe Neuzeit" in labels.values()
+    assert len(labels) == 7
+
+
+def test_collect_list_labels_accepts_single_sub_node() -> None:
+    root = {"knora-api:hasSubListNode": {"@id": "n1", "rdfs:label": "de"}}
+    assert p.collect_list_labels(root) == {"n1": "de"}
+
+
+def test_label_text_prefers_german() -> None:
+    label = [
+        {"@language": "en", "@value": "Era"},
+        {"@language": "de", "@value": "Epoche"},
+    ]
+    assert p.label_text(label) == "Epoche"
+
+
+def test_list_label_rejects_unknown_node() -> None:
+    res = {"SGB:hasTypeList": {"knora-api:listValueAsListNode": {"@id": "x"}}}
+    with pytest.raises(ValueError, match="Unknown list node"):
+        p.list_label(res, "hasTypeList", {})
+
+
+def test_anonymous_level() -> None:
+    assert p.anonymous_level(PUBLIC) == p.PERMISSION_LEVELS["V"]
+    assert p.anonymous_level("RV knora-admin:UnknownUser") == p.PERMISSION_LEVELS["RV"]
+    assert p.anonymous_level("V knora-admin:KnownUser") == 0
+    assert p.anonymous_level(None) == 0
+
+
+# --- Files ---
+def test_image_record_links_iiif_and_original() -> None:
+    record = p.resource_to_record(resource("m-seide-07_1"), LABELS, "ds-seide-07")
+    assert record["object_location"] == (
+        "https://ingest.dasch.swiss/projects/0856/assets/0zY28RjhehL-pqAvyQz6qpv/original"
+    )
+    assert record["image_thumb"] == (
+        "https://iiif.dasch.swiss/0856/0zY28RjhehL-pqAvyQz6qpv.jpx/full/!300,300/0/default.jpg"
+    )
+    assert record["image_small"].endswith("/full/!1200,1200/0/default.jpg")
+    assert ":443" not in record["image_small"]
+    assert record["display_template"] == "image"
+
+
+def test_iiif_size_never_upscales() -> None:
+    dim_x = "knora-api:stillImageFileValueHasDimX"
+    dim_y = "knora-api:stillImageFileValueHasDimY"
+    assert p.iiif_size({dim_x: 5467, dim_y: 8200}, p.SMALL_SIZE) == "!1200,1200"
+    assert p.iiif_size({dim_x: 622, dim_y: 470}, p.SMALL_SIZE) == "max"
+    assert p.iiif_size({dim_x: 622, dim_y: 470}, p.THUMB_SIZE) == "!300,300"
+    assert p.iiif_size({dim_x: 200, dim_y: 100}, p.THUMB_SIZE) == "max"
+    assert p.iiif_size({}, p.SMALL_SIZE) == "!1200,1200"
+
+
+def test_csv_and_geojson_use_icons_and_keep_download() -> None:
+    table = p.resource_to_record(resource("m76999_3"), LABELS, "abb76999")
+    geo = p.resource_to_record(resource("m40589_3"), LABELS, "abb40589")
+    assert (table["format"], table["image_thumb"]) == ("text/csv", p.TABLE_ICON)
+    assert (geo["display_template"], geo["image_thumb"]) == ("geodata", p.GEODATA_ICON)
+    assert table["object_location"].endswith("/original")
+    assert geo["object_location"].endswith("/original")
+
+
+def test_pdf_has_download_but_no_preview() -> None:
+    record = p.resource_to_record(resource("m21535_2"), LABELS, "abb21535")
+    assert record["display_template"] == "pdf"
+    assert record["object_location"].endswith("/original")
+    assert record["image_thumb"] == ""
+
+
+def test_image_without_file_gets_placeholder() -> None:
+    record = p.resource_to_record(
+        resource("m-kontrollbuero-08_1"), LABELS, "ds-kontrollbuero-08"
+    )
+    assert record["object_location"] == ""
+    assert record["image_thumb"] == p.NO_FILE_IMAGE
+
+
+def test_restricted_file_gets_no_url() -> None:
+    res = json.loads(json.dumps(resource("m-seide-07_1")))
+    res["knora-api:hasStillImageFileValue"]["knora-api:hasPermissions"] = (
+        "V knora-admin:KnownUser"
+    )
+    record = p.resource_to_record(res, LABELS, "ds-seide-07")
+    assert record["object_location"] == ""
+    assert record["image_thumb"] == p.NO_FILE_IMAGE
+
+
+def test_restricted_view_gives_preview_only() -> None:
+    res = json.loads(json.dumps(resource("m-seide-07_1")))
+    res["knora-api:hasStillImageFileValue"]["knora-api:hasPermissions"] = (
+        "RV knora-admin:UnknownUser"
+    )
+    record = p.resource_to_record(res, LABELS, "ds-seide-07")
+    assert record["object_location"] == ""
+    assert record["image_thumb"].startswith("https://iiif.dasch.swiss/")
+
+
+# --- Records ---
+def test_record_maps_metadata_fields() -> None:
+    record = p.resource_to_record(resource("m-seide-07_1"), LABELS, "ds-seide-07")
+    assert list(record) == list(p.COLUMNS)
+    assert record["objectid"] == "m-seide-07_1"
+    assert record["type"] == "Image"
+    assert record["format"] == "image/jpeg"
+    assert record["coverage"] == "19. Jahrhundert"
+    assert record["language"] == "de"
+    assert record["license"] == "https://creativecommons.org/publicdomain/mark/1.0/"
+    assert record["date"] == "1836"
+    assert record["relation"][0].startswith("[Verbriefte Märkte")
+
+
+def test_parent_record_is_compound_object() -> None:
+    record = p.resource_to_record(resource("abb89816"), LABELS)
+    assert record["display_template"] == "compound_object"
+    assert record["parentid"] == ""
+    assert record["isPartOf"] == [
+        "[Die beschleunigte Stadt. 1856 – 1914](https://doi.org/10.21255/sgb-06-810743)"
+    ]
+
+
+def split_classes() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    parents = [r for r in RESOURCES if r["@type"] == "SGB:Parent"]
+    children = [r for r in RESOURCES if r["@type"] != "SGB:Parent"]
+    return parents, children
+
+
+def test_build_records_orders_parents_then_children_and_sets_preview() -> None:
+    parents, children = split_classes()
+    records = p.build_records(parents, list(reversed(children)), LABELS)
+    assert len(records) == len(RESOURCES)
+    ids = [r["objectid"] for r in records]
+    assert ids.index("ds-seide-07") + 1 == ids.index("m-seide-07_1")
+    parent = records[ids.index("ds-seide-07")]
+    assert parent["image_thumb"] == records[ids.index("m-seide-07_1")]["image_thumb"]
+    for record in records:
+        if record["parentid"]:
+            assert ids.index(record["parentid"]) < ids.index(record["objectid"])
+
+
+def test_natural_key_sorts_numbers() -> None:
+    assert sorted(["m1_10", "m1_2"], key=p.natural_key) == ["m1_2", "m1_10"]
+
+
+def test_build_records_rejects_orphan_child() -> None:
+    parents, children = split_classes()
+    orphan = json.loads(json.dumps(children[0]))
+    del orphan["SGB:linkToParentObjectValue"]
+    with pytest.raises(ValueError, match="no known parent"):
+        p.build_records(parents, [orphan], LABELS)
+
+
+def test_build_records_rejects_unknown_parent() -> None:
+    parents, children = split_classes()
+    with pytest.raises(ValueError, match="no known parent"):
+        p.build_records(parents[1:2], children, LABELS)
+
+
+def test_build_records_rejects_duplicate_identifier() -> None:
+    parents, children = split_classes()
+    copy = json.loads(json.dumps(parents[0]))
+    copy["@id"] = "http://rdfh.ch/0856/copy"
+    with pytest.raises(ValueError, match="Duplicate identifiers"):
+        p.build_records([*parents, copy], children, LABELS)
+
+
+def test_build_records_rejects_missing_identifier() -> None:
+    parents, children = split_classes()
+    broken = json.loads(json.dumps(parents[0]))
+    del broken["SGB:hasIdentifier"]
+    with pytest.raises(ValueError, match="0 identifiers"):
+        p.build_records([broken], children, LABELS)
+
+
+def test_build_records_rejects_empty_result() -> None:
+    with pytest.raises(ValueError, match="No parent"):
+        p.build_records([], [], LABELS)
+
+
+def test_has_meaningful_preview() -> None:
+    assert p.has_meaningful_preview("https://iiif.dasch.swiss/x.jpg")
+    assert not p.has_meaningful_preview("assets/img/placeholder.svg")
     assert not p.has_meaningful_preview("")
     assert not p.has_meaningful_preview(None)
 
 
-def test_get_media_passes_item_id_as_param(monkeypatch):
-    """item_id must go in params, not the URL query (httpx2 drops query on params)."""
-    captured = {}
-
-    def fake_get_paginated_items(url, params):
-        captured["url"] = url
-        captured["params"] = params
-        return []
-
-    monkeypatch.setattr(p, "get_paginated_items", fake_get_paginated_items)
-    p.get_media(99)
-    assert captured["params"]["item_id"] == 99
-    assert "?" not in captured["url"]  # no query string for httpx2 to replace
-
-
-def test_apply_media_preview():
-    placeholder = {"image_thumb": "assets/img/no-image.svg"}
-    real_child = {
-        "image_thumb": "objects/real.jpg",
-        "image_small": "objects/real.jpg",
-        "format": "image/jpeg",
-        "image_alt_text": "a photo",
-    }
-
-    # Keeps an already-meaningful parent preview untouched.
-    parent = {"image_thumb": "objects/parent.jpg", "image_small": "objects/parent.jpg"}
-    assert p.apply_media_preview(dict(parent), [real_child])["image_thumb"] == (
-        "objects/parent.jpg"
-    )
-
-    # Picks the first meaningful image-media child over a placeholder parent.
-    result = p.apply_media_preview(dict(placeholder), [placeholder, real_child])
-    assert result["image_thumb"] == "objects/real.jpg"
-    assert result["image_alt_text"] == "a photo"
-
-    # Unchanged when no child has a valid preview.
-    result = p.apply_media_preview(dict(placeholder), [dict(placeholder)])
-    assert result["image_thumb"] == "assets/img/no-image.svg"
-
-
-def test_legacy_subject_is_not_exported(monkeypatch):
-    """Legacy Omeka dcterms:subject values must not reach the exported records."""
-    monkeypatch.setattr(p, "download_thumbnail", lambda _url: "")
-    subject = [{"property_id": 3, "@value": "Legacy subject", "type": "literal"}]
-    item = {"o:id": 1, "o:is_public": True, "dcterms:subject": subject}
-    media = {"o:id": 2, "o:is_public": True, "dcterms:subject": subject}
-
-    for record in (p.extract_item_data(item), p.extract_media_data(media, "abb1")):
-        assert "subject" not in record
-        assert "Legacy subject" not in str(record)
-
-
-def test_private_media_has_no_file_location(monkeypatch):
-    """Private media keep a thumbnail but export no original file URL."""
-    monkeypatch.setattr(p, "download_thumbnail", lambda _url: "objects/thumb.jpg")
-    media = {
-        "o:id": 2,
-        "o:is_public": False,
-        "dcterms:format": [
-            {"property_id": 9, "@value": "image/png", "type": "literal"}
-        ],
-        "o:original_url": "https://omeka.unibe.ch/files/original/abc.png",
-    }
-    record = p.extract_media_data(media, "abb1")
-    assert record["object_location"] == ""
-    assert record["image_thumb"] == "objects/thumb.jpg"
-
-
-def test_original_url_preview_skips_tiff(monkeypatch):
-    """Omeka made no thumbnail: a TIFF file must not become the preview.
-
-    The published data has TIFF files labeled image/jpeg, so the file name decides.
-    """
-    monkeypatch.setattr(p, "download_thumbnail", lambda _url: "")
-
-    def record(filename: str, mime: str) -> dict:
-        media = {
-            "o:id": 2,
-            "o:is_public": True,
-            "dcterms:format": [{"property_id": 9, "@value": mime, "type": "literal"}],
-            "o:original_url": f"https://omeka.unibe.ch/files/original/{filename}",
-        }
-        return p.extract_media_data(media, "abb1")
-
-    assert record("abc.tif", "image/tiff")["image_thumb"] == "assets/img/no-image.svg"
-    assert record("abc.TIFF", "image/jpeg")["image_thumb"] == "assets/img/no-image.svg"
-    assert record("abc.jpg", "image/jpeg")["image_thumb"].endswith("/abc.jpg")
-
-
-def test_download_thumbnail_skips_on_error(monkeypatch):
-    """A failed download must return "" instead of raising (mtwente's crash)."""
-    import httpx2
-
-    def boom(*_args, **_kwargs):
-        raise httpx2.ConnectError("connection refused")
-
-    monkeypatch.setattr(p, "download_file", boom)
-    # use a URL whose basename file does not already exist locally
-    assert (
-        p.download_thumbnail("https://dead.invalid/files/large/zzz-nonexistent.jpg")
-        == ""
-    )
-
-
-PLACEHOLDER_SHA = next(iter(p.PLACEHOLDER_SHA256))
-
-
-def media_record(**fields: object) -> dict:
-    media = {
-        "o:id": 2,
-        "o:is_public": True,
-        "dcterms:format": [
-            {"property_id": 9, "@value": "image/png", "type": "literal"}
-        ],
-        "o:original_url": "https://omeka.unibe.ch/files/original/abc.png",
-        "o:source": "abc.png",
-        "o:filename": "abc.png",
-        "o:sha256": "0" * 64,
-    }
-    media.update(fields)
-    return media
-
-
-@pytest.mark.parametrize(
-    "fields",
-    [
-        {"o:source": "sgb-fdp-platzhalter[1].png"},
-        {"o:filename": "sgb-fdp-Platzhalter.png"},
-        {"o:sha256": PLACEHOLDER_SHA},
-    ],
-    ids=["source", "filename", "checksum"],
-)
-def test_public_placeholder_has_no_file_location(monkeypatch, fields):
-    """A public placeholder keeps its preview but exports no file location."""
-    monkeypatch.setattr(p, "download_thumbnail", lambda _url: "objects/thumb.jpg")
-    record = p.extract_media_data(media_record(**fields), "abb1")
-    assert p.is_placeholder(media_record(**fields))
-    assert record["object_location"] == ""
-    assert record["image_thumb"] == "objects/thumb.jpg"
-
-
-def test_placeholder_without_thumbnail_uses_placeholder_icon(monkeypatch):
-    """No thumbnail: the placeholder original must not become the preview."""
-    monkeypatch.setattr(p, "download_thumbnail", lambda _url: "")
-    record = p.extract_media_data(media_record(**{"o:sha256": PLACEHOLDER_SHA}), "x")
-    assert record["image_thumb"] == "assets/img/placeholder.svg"
-    assert record["object_location"] == ""
-
-
-def test_private_media_without_thumbnail_does_not_use_original(monkeypatch):
-    """No thumbnail: the private original must not become the preview."""
-    monkeypatch.setattr(p, "download_thumbnail", lambda _url: "")
-    record = p.extract_media_data(media_record(**{"o:is_public": False}), "abb1")
-    assert record["image_thumb"] == "assets/img/no-image.svg"
-    assert "files/original" not in str(record)
-
-
-def test_public_media_with_real_file_has_file_location(monkeypatch):
-    monkeypatch.setattr(p, "download_thumbnail", lambda _url: "objects/thumb.jpg")
-    record = p.extract_media_data(media_record(), "abb1")
-    assert record["object_location"] == "https://omeka.unibe.ch/files/original/abc.png"
-
-
-def test_media_without_visibility_flag_has_no_file_location(monkeypatch):
-    """A missing o:is_public counts as private."""
-    monkeypatch.setattr(p, "download_thumbnail", lambda _url: "objects/thumb.jpg")
-    media = media_record()
-    del media["o:is_public"]
-    assert p.extract_media_data(media, "abb1")["object_location"] == ""
-
-
-def test_private_values_are_not_exported(monkeypatch):
-    """The export reads with an API key. Private values must not reach the site."""
-    monkeypatch.setattr(p, "download_thumbnail", lambda _url: "objects/thumb.jpg")
-    secret = [
-        {"property_id": 4, "@value": "Interne Notiz", "is_public": False},
-        {"property_id": 4, "@value": "Öffentlich", "is_public": True},
-    ]
-    item = {"o:id": 1, "o:is_public": True, "dcterms:description": secret}
-    media = media_record(**{"dcterms:description": secret})
-    for record in (p.extract_item_data(item), p.extract_media_data(media, "abb1")):
-        assert "Interne Notiz" not in str(record)
-        assert record["description"] == "Öffentlich"
-    issues = p.find_literal_url_issues(
+def test_apply_media_preview_prefers_image_children() -> None:
+    item = {"image_thumb": "", "image_small": ""}
+    media = [
         {
-            "o:id": 1,
-            "dcterms:rights": [
-                {"@value": "https://x", "is_public": False},
-                {"@value": "https://y"},
-            ],
+            "format": "text/csv",
+            "image_thumb": p.TABLE_ICON,
+            "image_small": p.TABLE_ICON,
         },
-        "Item",
-    )
-    assert len(issues) == 1
-    assert "dcterms:rights[1]" in issues[0] and "https://x" not in issues[0]
-
-
-def test_public_item_with_private_and_public_children(monkeypatch, tmp_path):
-    """A mixed compound item exports a file location only for public originals."""
-    monkeypatch.setattr(p, "download_thumbnail", lambda _url: "objects/thumb.jpg")
-    item = {"o:id": 1, "o:is_public": True}
-    children = [
-        media_record(
-            **{"o:id": 2, "o:original_url": "https://o/files/original/pub.png"}
-        ),
-        media_record(
-            **{
-                "o:id": 3,
-                "o:is_public": False,
-                "o:original_url": "https://o/files/original/priv.png",
-            }
-        ),
-        media_record(
-            **{
-                "o:id": 4,
-                "o:sha256": PLACEHOLDER_SHA,
-                "o:original_url": "https://o/files/original/ph.png",
-            }
-        ),
+        {"format": "image/jpeg", "image_thumb": "t.jpg", "image_small": "s.jpg"},
     ]
-    records = [p.extract_item_data(item)]
-    records += [p.extract_media_data(m, "abb1") for m in children]
-    locations = [r["object_location"] for r in records]
-    assert locations == ["", "https://o/files/original/pub.png", "", ""]
+    assert p.apply_media_preview(item, media)["image_thumb"] == "t.jpg"
 
-    json_path, csv_path = tmp_path / "m.json", tmp_path / "m.csv"
-    p.save_to_files(records, str(csv_path), str(json_path))
-    exported = json_path.read_text() + csv_path.read_text()
-    assert "priv.png" not in exported
-    assert "ph.png" not in exported
-    assert "pub.png" in exported
+
+# --- Retrieval ---
+class FakeResponse:
+    def __init__(self, body: dict[str, Any], status: int = 200) -> None:
+        self.body = body
+        self.status = status
+
+    def raise_for_status(self) -> None:
+        if self.status >= 400:
+            raise p.httpx2.HTTPError(f"status {self.status}")
+
+    def json(self) -> dict[str, Any]:
+        return self.body
+
+
+class FakeClient:
+    def __init__(self, responses: list[FakeResponse]) -> None:
+        self.responses = responses
+        self.calls: list[dict[str, Any]] = []
+
+    def get(self, url: str, **kwargs: Any) -> FakeResponse:
+        self.calls.append({"url": url, **kwargs})
+        return self.responses.pop(0)
+
+
+def test_fetch_class_follows_more_results_through_empty_page() -> None:
+    client = FakeClient(
+        [
+            FakeResponse(
+                {
+                    "@graph": [{"@id": "a"}, {"@id": "b"}],
+                    "knora-api:mayHaveMoreResults": True,
+                }
+            ),
+            FakeResponse({"knora-api:mayHaveMoreResults": True}),
+            FakeResponse({"@id": "c"}),
+        ]
+    )
+    resources = p.fetch_class(client, "http://o/v2#Parent", "http://rdfh.ch/projects/x")  # type: ignore[arg-type]
+    assert [r["@id"] for r in resources] == ["a", "b", "c"]
+    assert [c["params"]["page"] for c in client.calls] == [0, 1, 2]
+    assert client.calls[0]["params"]["resourceClass"] == "http://o/v2#Parent"
+    assert client.calls[0]["headers"] == {
+        "X-Knora-Accept-Project": "http://rdfh.ch/projects/x"
+    }
+
+
+def test_get_json_retries_then_fails(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(p.time, "sleep", lambda _: None)
+    client = FakeClient([FakeResponse({}, 503) for _ in range(p.MAX_TRIES)])
+    with pytest.raises(RuntimeError, match="failed"):
+        p.get_json(client, "/v2/resources")  # type: ignore[arg-type]
+    assert len(client.calls) == p.MAX_TRIES
+
+
+def test_resolve_project_selects_ontology() -> None:
+    body = {
+        "project": {
+            "id": "http://rdfh.ch/projects/x",
+            "ontologies": ["http://api.dasch.swiss/ontology/0856/SGB/v2"],
+        }
+    }
+    client = FakeClient([FakeResponse(body)])
+    assert p.resolve_project(client) == (  # type: ignore[arg-type]
+        "http://rdfh.ch/projects/x",
+        "http://api.dasch.swiss/ontology/0856/SGB/v2",
+    )
+
+
+# --- Output ---
+def test_save_to_files_keeps_columns_and_joins_lists(tmp_path: Path) -> None:
+    record = {column: "" for column in p.COLUMNS}
+    record.update(objectid="a", creator=["x", "y&#59 z"])
+    p.save_to_files([record], str(tmp_path / "m.csv"), str(tmp_path / "m.json"))
+    with open(tmp_path / "m.csv", encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    assert list(rows[0]) == list(p.COLUMNS)
+    assert rows[0]["creator"] == "x;y&#59 z"
+    data = json.loads((tmp_path / "m.json").read_text(encoding="utf-8"))
+    assert data[0]["creator"] == ["x", "y&#59 z"]
+
+
+# --- PDF thumbnails ---
+def tiny_pdf() -> bytes:
+    pdf = p.pdfium.PdfDocument.new()
+    pdf.new_page(200, 300)
+    buffer = io.BytesIO()
+    pdf.save(buffer)
+    return buffer.getvalue()
+
+
+class BytesResponse:
+    def __init__(self, content: bytes, status: int = 200) -> None:
+        self.content = content
+        self.status = status
+
+    def raise_for_status(self) -> None:
+        if self.status >= 400:
+            raise p.httpx2.HTTPError(f"status {self.status}")
+
+
+class BytesClient:
+    def __init__(self, response: BytesResponse) -> None:
+        self.response = response
+        self.calls = 0
+
+    def get(self, url: str, **kwargs: Any) -> BytesResponse:
+        self.calls += 1
+        return self.response
+
+
+PDF_RECORD = {
+    "objectid": "m1_2",
+    "object_location": "https://ingest.dasch.swiss/projects/0856/assets/abc/original",
+}
+
+
+def test_pdf_thumbnail_renders_jpeg(tmp_path: Path) -> None:
+    client = BytesClient(BytesResponse(tiny_pdf()))
+    path = p.pdf_thumbnail(client, PDF_RECORD, str(tmp_path))  # type: ignore[arg-type]
+    assert path == (tmp_path / "abc.jpg").as_posix()
+    assert (tmp_path / "abc.jpg").read_bytes()[:2] == b"\xff\xd8"
+
+
+def test_pdf_thumbnail_uses_cached_file(tmp_path: Path) -> None:
+    (tmp_path / "abc.jpg").write_bytes(b"cached")
+    client = BytesClient(BytesResponse(b""))
+    path = p.pdf_thumbnail(client, PDF_RECORD, str(tmp_path))  # type: ignore[arg-type]
+    assert path.endswith("abc.jpg")
+    assert client.calls == 0
+
+
+def test_pdf_thumbnail_failure_returns_empty(tmp_path: Path) -> None:
+    client = BytesClient(BytesResponse(b"", 503))
+    assert p.pdf_thumbnail(client, PDF_RECORD, str(tmp_path)) == ""  # type: ignore[arg-type]
+    bad = BytesClient(BytesResponse(b"not a pdf"))
+    assert p.pdf_thumbnail(bad, PDF_RECORD, str(tmp_path)) == ""  # type: ignore[arg-type]
+
+
+def test_pdf_thumbnail_becomes_parent_preview() -> None:
+    parents = [resource("abb21535")]
+    children = [resource("m21535_2")]
+    records = p.build_records(
+        parents, children, LABELS, lambda record: "objects/thumbs/x.jpg"
+    )
+    parent, child = records
+    assert child["image_thumb"] == child["image_small"] == "objects/thumbs/x.jpg"
+    assert parent["image_thumb"] == "objects/thumbs/x.jpg"
+
+
+def test_prune_thumbnails_deletes_unused_files(tmp_path: Path) -> None:
+    (tmp_path / "keep.jpg").write_bytes(b"x")
+    (tmp_path / "old.jpg").write_bytes(b"x")
+    p.prune_thumbnails(
+        [{"image_thumb": f"{tmp_path}/keep.jpg"}, {"image_thumb": ""}], str(tmp_path)
+    )
+    assert sorted(f.name for f in tmp_path.iterdir()) == ["keep.jpg"]

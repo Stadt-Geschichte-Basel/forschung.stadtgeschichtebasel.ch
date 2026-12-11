@@ -1,0 +1,34 @@
+{
+ "@id": "http://rdfh.ch/lists/0856/zv5slpTmQOKWMkM-pg6-9g",
+ "rdfs:label": "Stadt.Geschichte.Basel Era",
+ "knora-api:hasSubListNode": [
+  {
+   "@id": "http://rdfh.ch/lists/0856/iAFXzuirTdKStpg7AgWkOg",
+   "rdfs:label": "Frühgeschichte"
+  },
+  {
+   "@id": "http://rdfh.ch/lists/0856/rTzlR8uGTxOCMHMjfPMf0Q",
+   "rdfs:label": "Antike"
+  },
+  {
+   "@id": "http://rdfh.ch/lists/0856/6uKMz44dTIuPeAJxxHoayw",
+   "rdfs:label": "Mittelalter"
+  },
+  {
+   "@id": "http://rdfh.ch/lists/0856/KkI2DAgrRsq4oqy7aFSKCw",
+   "rdfs:label": "Frühe Neuzeit"
+  },
+  {
+   "@id": "http://rdfh.ch/lists/0856/w1NwglVSQoaeK8o4CKDaYg",
+   "rdfs:label": "19. Jahrhundert"
+  },
+  {
+   "@id": "http://rdfh.ch/lists/0856/-PUQ9LvHRYadPXNcRPx-Lw",
+   "rdfs:label": "20. Jahrhundert"
+  },
+  {
+   "@id": "http://rdfh.ch/lists/0856/SZLpc5hyTRW4Cr7o8mgeGw",
+   "rdfs:label": "21. Jahrhundert"
+  }
+ ]
+}

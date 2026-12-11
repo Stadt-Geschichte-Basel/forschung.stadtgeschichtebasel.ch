@@ -15,11 +15,12 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+# The DaSCH export reads public data anonymously and needs no secrets.
 env:
-  OMEKA_API_URL: ${{ secrets.OMEKA_API_URL }}
-  KEY_IDENTITY: ${{ secrets.KEY_IDENTITY }}
-  KEY_CREDENTIAL: ${{ secrets.KEY_CREDENTIAL }}
-  ITEM_SET_ID: ${{ secrets.ITEM_SET_ID }}
+  DSP_API_URL: https://api.dasch.swiss
+  DSP_PROJECT_SHORTCODE: '0856'
+  DSP_ONTOLOGY_NAME: SGB
+  DSP_INGEST_URL: https://ingest.dasch.swiss
 
 jobs:
   data-processing:
@@ -32,6 +33,12 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
+      - name: Restore PDF thumbnails
+        uses: actions/cache@v4
+        with:
+          path: objects/thumbs
+          key: pdf-thumbs-${{ github.run_id }}
+          restore-keys: pdf-thumbs-
       - run: uv run .github/workflows/process_data.py
       - name: Upload sgb-metadata-csv.csv
         uses: actions/upload-artifact@v5

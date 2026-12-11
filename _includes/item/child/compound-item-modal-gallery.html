@@ -6,8 +6,7 @@
   This include requires the Liquid object "child" to be present! The item display requires the compound object item includes in "item/child/".
 {% endcomment %}
 <div class="row row-cols-2 row-cols-lg-4 g-2">
-  {%- assign children_sorted = children | sort: 'objectid' -%}
-  {% for child in children_sorted %}
+  {% for child in children %}
     <div class="col">
       <div class="card h-100">
         <div class="my-auto">
