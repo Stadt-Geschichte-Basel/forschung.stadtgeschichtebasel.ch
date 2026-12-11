@@ -15,11 +15,12 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+# The DaSCH export reads public data anonymously and needs no secrets.
 env:
-  OMEKA_API_URL: ${{ secrets.OMEKA_API_URL }}
-  KEY_IDENTITY: ${{ secrets.KEY_IDENTITY }}
-  KEY_CREDENTIAL: ${{ secrets.KEY_CREDENTIAL }}
-  ITEM_SET_ID: ${{ secrets.ITEM_SET_ID }}
+  DSP_API_URL: https://api.dasch.swiss
+  DSP_PROJECT_SHORTCODE: '0856'
+  DSP_ONTOLOGY_NAME: SGB
+  DSP_INGEST_URL: https://ingest.dasch.swiss
 
 jobs:
   data-processing:
@@ -43,11 +44,6 @@ jobs:
         with:
           name: sgb-metadata-json
           path: _data/sgb-metadata-json.json
-      - name: Upload objects folder
-        uses: actions/upload-artifact@v5
-        with:
-          name: objects
-          path: objects
 
   build:
     needs: data-processing
@@ -65,11 +61,6 @@ jobs:
         with:
           name: sgb-metadata-json
           path: _data
-      - name: Download objects folder
-        uses: actions/download-artifact@v6
-        with:
-          name: objects
-          path: objects
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1.343.0
         with:
