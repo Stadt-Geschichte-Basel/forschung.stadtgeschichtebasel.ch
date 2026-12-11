@@ -156,6 +156,12 @@ DSP_ONTOLOGY_NAME=SGB
 DSP_INGEST_URL=https://ingest.dasch.swiss
 ```
 
+`npm run populate` does not read `.env`. To use your overrides, run:
+
+```bash
+uv run --env-file .env .github/workflows/process_data.py
+```
+
 > [!NOTE]
 > The defaults point to the public DaSCH project with shortcode `0856`. The export fails when the API returns an error.
 

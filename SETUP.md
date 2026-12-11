@@ -174,7 +174,7 @@ npm run
 
 ### Environment Variables
 
-For full functionality (especially data processing), create a `.env` file in the project root:
+The export works without a `.env` file. To change a default, create a `.env` file in the project root:
 
 ```bash
 # Copy the example file
@@ -192,6 +192,12 @@ DSP_API_URL=https://api.dasch.swiss
 DSP_PROJECT_SHORTCODE=0856
 DSP_ONTOLOGY_NAME=SGB
 DSP_INGEST_URL=https://ingest.dasch.swiss
+```
+
+`npm run populate` does not read `.env`. To use your overrides, run:
+
+```bash
+uv run --env-file .env .github/workflows/process_data.py
 ```
 
 > **Note**: You can skip this step. The defaults work without a `.env` file.
