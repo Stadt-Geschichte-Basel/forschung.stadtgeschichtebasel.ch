@@ -2,7 +2,7 @@
 
 Python tooling and conventions for this repo, based on the shared
 [Agents Tooling Specification](https://gist.github.com/maehr/6c48ef14f37c9f745fa1fbaa315d106b).
-This is a Jekyll/CollectionBuilder static site; the only Python is the Omeka export
+This is a Jekyll/CollectionBuilder static site; the only Python is the DaSCH export
 script `.github/workflows/process_data.py`. The subset below is what actually applies
 here. Pin versions in `pyproject.toml` and commit `uv.lock`. Dev tools must not ship to
 runtime.
@@ -31,7 +31,7 @@ runtime.
 
 - Type hints everywhere; check with `ty`.
 - Prefer pure functions for core logic; test them (`tests/test_process_data.py`).
-- Network I/O is best-effort: a single failed file download must not abort the whole export.
+- Network I/O fails closed: any API error stops the export, so a deploy never publishes partial data.
 - Enforce Conventional Commits with `cz` via the `prek` `commit-msg` hook.
 - Generate changelogs with `git-cliff`.
 
@@ -41,7 +41,7 @@ runtime.
 npm run check      # prettier + ruff check/format + ty
 uv run pytest      # unit tests
 uv run prek run -a # all hooks
-npm run populate   # run the Omeka export (needs OMEKA_* env vars)
+npm run populate   # run the DaSCH export (anonymous DSP-API, no env vars needed)
 ```
 
 ## Not used in this repo

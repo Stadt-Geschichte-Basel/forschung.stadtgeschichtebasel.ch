@@ -180,26 +180,21 @@ For full functionality (especially data processing), create a `.env` file in the
 # Copy the example file
 cp .env.example .env
 
-# Then edit with your credentials
+# Then edit the values you want to change
 nano .env  # or use your preferred editor
 ```
 
-The `.env` file should contain:
+The export reads the DaSCH DSP-API anonymously. It needs no secrets. All variables are optional. The `.env` file can contain:
 
 ```env
-# Omeka S API Configuration
-OMEKA_API_URL=https://omeka.unibe.ch/api
-KEY_IDENTITY=your_key_identity_here
-KEY_CREDENTIAL=your_key_credential_here
-ITEM_SET_ID=10780
+# DaSCH DSP-API Configuration (defaults shown)
+DSP_API_URL=https://api.dasch.swiss
+DSP_PROJECT_SHORTCODE=0856
+DSP_ONTOLOGY_NAME=SGB
+DSP_INGEST_URL=https://ingest.dasch.swiss
 ```
 
-> **Note**: To get API credentials:
->
-> 1. Log in to the [Omeka S instance](https://omeka.unibe.ch)
-> 2. Go to your user settings
-> 3. Generate API keys under "API Keys"
-> 4. Copy the Key Identity and Key Credential values
+> **Note**: You can skip this step. The defaults work without a `.env` file.
 
 ### Jekyll Configuration
 
@@ -338,11 +333,11 @@ uv sync
 **Solution**:
 
 ```bash
-# Process data from Omeka S (requires API credentials)
+# Process data from DaSCH (anonymous, no credentials needed)
 npm run populate
 
-# Or use sample data if you don't have API access
-# (Sample data setup instructions coming soon)
+# The export fails when DaSCH is unreachable.
+# Check your network access to api.dasch.swiss.
 ```
 
 ### Getting More Help
@@ -383,7 +378,7 @@ Now that your environment is set up:
 | `npm run serve`            | Alias for `dev`                                 |
 | `npm run build`            | Build site for testing                          |
 | `npm run build:production` | Build site with production optimizations        |
-| `npm run populate`         | Fetch and process data from Omeka S             |
+| `npm run populate`         | Fetch and process data from DaSCH               |
 | `npm run clean`            | Remove generated files                          |
 | `npm run format`           | Format code with Prettier                       |
 | `npm run check`            | Check code formatting without making changes    |
