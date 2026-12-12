@@ -110,7 +110,7 @@ Links in formatted text become Markdown links, `[label](url)`. In multi-value fi
 
 ### Media URLs
 
-The browser of the visitor loads images and files directly from DaSCH. DaSCH makes no previews of PDFs. The script downloads each public PDF once and renders page 1 to `objects/thumbs/{assetId}.jpg` (800 px). The deploy workflow caches this folder, so later runs download only new PDFs. A failed PDF thumbnail logs a warning, and the record keeps the PDF icon.
+The browser of the visitor loads images and files directly from DaSCH. DaSCH makes no previews of PDFs. The script downloads each public PDF once and renders page 1 to `objects/thumbs/{assetId}.jpg` (800 px). The deploy workflow caches this folder, so later runs download only new PDFs. A failed PDF thumbnail logs a warning, and the record keeps the PDF icon. The next export downloads that PDF again, because no JPEG was saved. The cache also downloads again every PDF it lacks, for example after a cache miss.
 
 - `image_thumb`: `https://iiif.dasch.swiss/0856/{file}/full/!300,300/0/default.jpg`
 - `image_small`: `https://iiif.dasch.swiss/0856/{file}/full/!1200,1200/0/default.jpg`
@@ -196,8 +196,6 @@ Contains all item metadata in CSV format for Jekyll processing.
 - `type`: Media type
 - `format`: File format
 - `filename`: Media filename
-- `latitude`: Geographic coordinate
-- `longitude`: Geographic coordinate
 
 #### JSON Metadata File
 
@@ -301,7 +299,7 @@ https://forschung.stadtgeschichtebasel.ch/assets/data/metadata.json
 
 ### Geospatial Data
 
-Items with geographic coordinates can be accessed:
+The site builds this file from records that have `latitude` and `longitude` values. The DaSCH export writes no coordinates, so no collection item has its own coordinates and the file lists no collection items:
 
 ```
 https://forschung.stadtgeschichtebasel.ch/assets/data/geodata.json
