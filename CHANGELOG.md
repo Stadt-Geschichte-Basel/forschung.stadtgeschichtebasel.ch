@@ -2,6 +2,24 @@
 
 All notable changes to this project are documented here.
 
+## v1.0.0 (2026-12-12)
+
+This is the first release that reads its data from DaSCH. The platform no longer uses the Omeka S instance.
+This release contains source code only. It holds no research data. The build needs access to the public DaSCH DSP-API.
+
+### ⚠ BREAKING CHANGES
+
+- The data export reads the DaSCH DSP-API instead of Omeka S (#293)
+
+### Features
+
+- Read collection from DaSCH DSP-API (#293)
+
+### Documentation
+
+- Address open review comments from #293
+- Remove the test-phase notice from the home page
+
 ## v0.9.0 (2026-12-09)
 
 This is the last Omeka-based version. It is not the final archive. Version 1.0.0 will use DaSCH as data source.

@@ -28,9 +28,9 @@ abstract: >-
   The Stadt.Geschichte.Basel Research Data Platform provides
   access to reusable sources and data on the history of the
   city of Basel.
-version: 0.9.0
+version: 1.0.0
 doi: 10.5281/zenodo.24995571
-date-released: '2026-12-09'
+date-released: '2026-12-12'
 keywords:
   - Stadt.Geschichte.Basel
   - CollectionBuilder
