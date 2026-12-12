@@ -7,7 +7,9 @@ Open-source code of the **digital research data platform** for [Stadt.Geschichte
 [![GitHub stars](https://img.shields.io/github/stars/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch.svg)](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/stargazers)
 [![GitHub license](https://img.shields.io/github/license/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch.svg)](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/blob/main/LICENSE)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24995571.svg)](https://doi.org/10.5281/zenodo.24995571)
+[![DOI](https://zenodo.org/badge/636744069.svg)](https://doi.org/10.5281/zenodo.24995571)
+[![Software Heritage](https://archive.softwareheritage.org/badge/origin/https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch)
+[![Latest release](https://img.shields.io/github/v/release/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch?include_prereleases)](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/releases)
 
 ## 🔎 Overview
 
@@ -20,7 +22,7 @@ The collection data is maintained in the project [Stadt.Geschichte.Basel at DaSC
 
 ## 📌 Status of this version
 
-Version 0.9.0 is the last Omeka-based version of this software. The platform now reads its data from [DaSCH](https://www.dasch.swiss/) (issue #240). The site keeps its test-phase notice.
+Version 1.0.0 is the final release of this software. The platform reads its data from [DaSCH](https://www.dasch.swiss/) (issue #240). Version 0.9.0 was the last Omeka-based version. This project gives no promise of future maintenance or support.
 
 This release contains source code only. It holds no research data, collection media or credentials. It includes only site assets, such as logos and screenshots. The test fixtures in `tests/fixtures/` hold trimmed DaSCH responses, with a few collection titles and descriptions. The build needs access to the public DaSCH DSP-API. Visitors load images and files directly from DaSCH servers. The export renders PDF thumbnails into `objects/thumbs/`.
 
