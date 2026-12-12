@@ -12,7 +12,7 @@ Die Forschungsdaten umfassen unter anderem statistische Daten, historische Texte
 
 Die Daten wurden auf der Grundlage der Publikation [Diskriminierungssensible Metadatenpraxis. Ein Handbuch zur ethischen Beschreibung historischer Quellen und Forschungsdaten](https://maehr.github.io/diskriminierungsfreie-metadaten/){:target="\_blank"} aufbereitet. Weitere Informationen zur Entstehung des Projekts und zu seinen digitalen Angeboten finden sich im [Portal](https://stadtgeschichtebasel.ch/){:target="\_blank"} und auf der [Dokumentationsplattform](https://dokumentation.stadtgeschichtebasel.ch/){:target="\_blank"}.
 
-Das Projekt Stadt.Geschichte.Basel endete 2026.
+Das Projekt Stadt.Geschichte.Basel endete 2026 -- alle Bände, Forschungsdaten und Data Stories bleiben hier frei zugänglich. Viel Freude beim Entdecken!
 
 {% include index/random-objects.html %}
 
