@@ -21,7 +21,7 @@ Diese Barrierefreiheitserklärung gilt für alle von Stadt.Geschichte.Basel konz
 
 ## Standards und Richtlinien
 
-Stadt.Geschichte.Basel hat sich bei der Entwicklung an den international anerkannten Richtlinien für barrierefreie Webinhalte ([Web Content Accessibility Guidelines, WCAG 2.1](https://www.w3.org/WAI/standards-guidelines/wcag/glance/){:target="\_blank" rel="noopener noreferrer"}) orientiert. Für den Abschlussstand gilt WCAG 2.2, Stufe AA, als Prüfziel. Diese Erklärung sichert keine Konformität zu. Die von der Web Accessibility Initiative des World Wide Web Consortiums (W3C) erarbeiteten WCAG-Richtlinien umfassen als Grundlagen für uneingeschränkten Zugang und Nutzung einer Website die vier Grundprinzipien Wahrnehmbar, Bedienbar, Verständlich und Robust.
+Stadt.Geschichte.Basel hat sich bei der Entwicklung an den international anerkannten Richtlinien für barrierefreie Webinhalte ([Web Content Accessibility Guidelines, WCAG 2.1](https://www.w3.org/WAI/standards-guidelines/wcag/glance/){:target="\_blank" rel="noopener noreferrer"}) orientiert. Als Zielvorgabe für den Abschlussstand gilt WCAG 2.2, Stufe AA. Diese Erklärung sichert keine Konformität zu. Die von der Web Accessibility Initiative des World Wide Web Consortiums (W3C) erarbeiteten WCAG-Richtlinien umfassen als Grundlagen für uneingeschränkten Zugang und Nutzung einer Website die vier Grundprinzipien Wahrnehmbar, Bedienbar, Verständlich und Robust.
 
 ### Wahrnehmbar (perceivable)
 

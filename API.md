@@ -492,23 +492,21 @@ See [README.md#data-model](README.md#data-model) for the complete data model wit
 
 ### Key Fields
 
-| Field       | Type   | Description                               | Example                |
-| ----------- | ------ | ----------------------------------------- | ---------------------- |
-| `objectid`  | String | Unique identifier                         | `abb01313`             |
-| `title`     | String | Item title                                | `"Spalentor, Basel"`   |
-| `date`      | String | Date in EDTF format                       | `1950-01-15`           |
-| `temporal`  | String | Historical period (German)                | `20. Jahrhundert`      |
-| `latitude`  | Float  | Geographic latitude                       | `47.5596`              |
-| `longitude` | Float  | Geographic longitude                      | `7.5886`               |
-| `filename`  | String | Media filename in objects/                | `abb01313.jpg`         |
-| `type`      | String | Media type (Image, Text, Video, etc.)     | `Image`                |
-| `format`    | String | MIME type                                 | `image/jpeg`           |
-| `rights`    | String | Rights statement                          | `Public Domain`        |
-| `license`   | String | License URL                               | `https://creativecom…` |
-| `creator`   | String | Creator/author                            | `Staatsarchiv Basel`   |
-| `publisher` | String | Publisher                                 | `Stadt.Geschichte…`    |
-| `language`  | String | ISO 639-2 language code                   | `ger`                  |
-| `isPartOf`  | String | Parent collection/series (DOI/identifier) | `10.5281/zenodo…`      |
+| Field             | Type   | Description                               | Example                          |
+| ----------------- | ------ | ----------------------------------------- | -------------------------------- |
+| `objectid`        | String | Unique identifier                         | `abb01313`                       |
+| `title`           | String | Item title                                | `"Spalentor, Basel"`             |
+| `date`            | String | Date in EDTF format                       | `1950-01-15`                     |
+| `temporal`        | String | Historical period (German)                | `20. Jahrhundert`                |
+| `object_location` | String | URL of the original file on DaSCH         | `https://ingest.dasch.swiss/...` |
+| `type`            | String | Media type (Image, Text, Video, etc.)     | `Image`                          |
+| `format`          | String | MIME type                                 | `image/jpeg`                     |
+| `rights`          | String | Rights statement                          | `Public Domain`                  |
+| `license`         | String | License URL                               | `https://creativecom…`           |
+| `creator`         | String | Creator/author                            | `Staatsarchiv Basel`             |
+| `publisher`       | String | Publisher                                 | `Stadt.Geschichte…`              |
+| `language`        | String | ISO 639-2 language code                   | `ger`                            |
+| `isPartOf`        | String | Parent collection/series (DOI/identifier) | `10.5281/zenodo…`                |
 
 ### EDTF Date Support
 
