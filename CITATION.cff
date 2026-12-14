@@ -10,7 +10,6 @@ type: software
 authors:
   - given-names: Moritz
     family-names: Mähr
-    email: moritz.maehr@gmail.com
     affiliation: University of Basel
     orcid: 'https://orcid.org/0000-0002-1367-1618'
   - given-names: Nico
@@ -30,7 +29,7 @@ abstract: >-
   city of Basel.
 version: 1.0.0
 doi: 10.5281/zenodo.24995571
-date-released: '2026-12-12'
+date-released: '2026-12-14'
 keywords:
   - Stadt.Geschichte.Basel
   - CollectionBuilder

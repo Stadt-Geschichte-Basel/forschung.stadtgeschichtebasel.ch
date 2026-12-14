@@ -11,11 +11,9 @@ credits: true
 
 Das Team der Stadt.Geschichte.Basel ist der Überzeugung, dass der Zugang zu Informationen und Kommunikation ein grundlegendes Menschenrecht ist. Stadt.Geschichte.Basel verpflichtet sich daher, ein barrierefreies Webangebot zu gestalten: Alle Inhalte und Dienstleistungen des Webangebots von Stadt.Geschichte.Basel sollen möglichst einfach und uneingeschränkt für Besucher\*innen mit unterschiedlichen Fähigkeiten oder Einschränkungen zugänglich sein.
 
-In diesem Sinne dient die folgende Barrierefreiheitserklärung als Selbstverpflichtung des Teams, die Website barrierefrei zu halten und sich laufend in diesem Bereich zu verbessern. Die Bemühungen zur Sicherstellung der Barrierefreiheit umfassen die Einhaltung international anerkannter Standards und Best Practices, die Schulung der Mitarbeiter\*innen in barrierefreiem Webdesign sowie die ständige Überprüfung und Verbesserung des Portals, um sicherzustellen, dass sie den Bedürfnissen aller Nutzer\*innen gerecht wird.
-
 Die Erklärung ist ausserdem eine Dokumentation der Schritte, die bereits im Bereich Barrierefreiheit umgesetzt wurden. Seit Beginn des Projektes wurde darauf geachtet, Webseite und Inhalte mit der Barrierefreiheitserklärung abzugleichen.
 
-Stadt.Geschichte.Basel ist bestrebt, das Portal kontinuierlich auf die Einhaltung der neuesten Standards zu prüfen und deren Umsetzung zu verbessern. Die Ergebnisse der Prüfungen werden im Abschnitt [«aktueller Status»](#aktueller-status) festgehalten. Das Team ist stets offen für Rückmeldungen und Anregungen.
+Das Projekt Stadt.Geschichte.Basel endet am 31. Dezember 2026. Diese Erklärung beschreibt den Abschlussstand vom 14. Dezember 2026. Nach Projektende werden die Websites nicht mehr gewartet oder weiterentwickelt. Die Ergebnisse früherer Prüfungen stehen im Abschnitt [«aktueller Status»](#aktueller-status).
 
 ## Geltungsbereich
 
@@ -23,7 +21,7 @@ Diese Barrierefreiheitserklärung gilt als Selbstverpflichtung grundsätzlich f�
 
 ## Standards und Richtlinien
 
-Stadt.Geschichte.Basel arbeitet aktiv daran, die international anerkannten Richtlinien für barrierefreie Webinhalte ([Web Content Accessibility Guidelines, WCAG 2.1](https://www.w3.org/WAI/standards-guidelines/wcag/glance/){:target="\_blank" rel="noopener noreferrer"}) umzusetzen und die relevanten Erfolgskriterien zu erfüllen. Die von der Web Accessibility Initiative des World Wide Web Consortiums (W3C) erarbeiteten WCAG-Richtlinien umfassen als Grundlagen für uneingeschränkten Zugang und Nutzung einer Website die vier Grundprinzipien Wahrnehmbar, Bedienbar, Verständlich und Robust.
+Stadt.Geschichte.Basel hat sich bei der Entwicklung an den international anerkannten Richtlinien für barrierefreie Webinhalte ([Web Content Accessibility Guidelines, WCAG 2.1](https://www.w3.org/WAI/standards-guidelines/wcag/glance/){:target="\_blank" rel="noopener noreferrer"}) orientiert. Für den Abschlussstand gilt WCAG 2.2, Stufe AA, als Prüfziel. Diese Erklärung sichert keine Konformität zu. Die von der Web Accessibility Initiative des World Wide Web Consortiums (W3C) erarbeiteten WCAG-Richtlinien umfassen als Grundlagen für uneingeschränkten Zugang und Nutzung einer Website die vier Grundprinzipien Wahrnehmbar, Bedienbar, Verständlich und Robust.
 
 ### Wahrnehmbar (perceivable)
 
@@ -45,7 +43,7 @@ Der Inhalt muss so robust sein, dass er von einer Vielzahl von user agents, eins
 
 ### Schulung der Mitarbeitenden
 
-Stadt.Geschichte.Basel bemüht sich, dass sich die Mitarbeiter\*innen fortlaufend im Bereich Barrierefreiheit weiterbilden und externe Schulungen absolvieren. So wurde beispielsweise ein Kurs von der ETH Zürich besucht, welcher den Umgang mit Alternativtexten vermittelte. Die Frage «Wie schreibt man gute Alternativtexte?» stand dabei im Zentrum. Anhand von Beispielen unterschiedlicher Bildtypen wurden die Unterschiede zwischen den Alternativtexten analysiert und besprochen. Die Erkenntnisse der Schulung flossen aktiv in die Bildbearbeitungen der Website hinein.
+Die Mitarbeiter\*innen von Stadt.Geschichte.Basel haben sich während des Projekts im Bereich Barrierefreiheit weitergebildet. So wurde beispielsweise ein Kurs von der ETH Zürich besucht, welcher den Umgang mit Alternativtexten vermittelte. Die Frage «Wie schreibt man gute Alternativtexte?» stand dabei im Zentrum. Anhand von Beispielen unterschiedlicher Bildtypen wurden die Unterschiede zwischen den Alternativtexten analysiert und besprochen. Die Erkenntnisse der Schulung flossen aktiv in die Bildbearbeitungen der Website hinein.
 
 ### Verwendete Technologien der Forschungsdatenplattform
 
@@ -68,12 +66,14 @@ Auf der Portal-Seite «Partner» ist eine Karte eingebunden, die nicht barrieref
 
 Auf der Forschungsdatenplattform ist die Darstellung tabellarischer Daten mit DataTables nicht vollständig barrierefrei.
 
+Die Forschungsdatenplattform liest ihre Daten seit Dezember 2026 aus der Plattform DaSCH. Objekte ohne frei nutzbares Bild zeigen ein Platzhalterbild. Der Platzhalter ersetzt keine Bildbeschreibung. Die Metadaten bleiben als Text zugänglich. Originaldateien (Bilder, PDF, CSV, GeoJSON) lädt Ihr Browser direkt von DaSCH. Für die Angebote von DaSCH gilt diese Erklärung nicht.
+
 Die Dokumentationsplattform enthält einige Ressourcen (PDF-Dateien etc.), die nicht auf Barrierefreiheit hin optimiert worden sind.
 
 ## Erstellung der Erklärung zur Barrierefreiheit
 
-Die Erklärung wurde am 5. März 2024 auf Grundlage der Barrierefreiheitserklärungen der Stiftung «Zugang für Alle» und der ETH Zürich verfasst und am 4. Dezember 2026 aktualisiert.
+Die Erklärung wurde am 5. März 2024 auf Grundlage der Barrierefreiheitserklärungen der Stiftung «Zugang für Alle» und der ETH Zürich verfasst und am 14. Dezember 2026 aktualisiert.
 
 ## Feedback und Kontaktinformationen
 
-Für Feedback und etwaige Mängel in Bezug auf die Einhaltung der Anforderungen an Barrierefreiheit können Sie sich per Mail an uns wenden: [info@stadtgeschichtebasel.ch](mailto:info@stadtgeschichtebasel.ch)
+Für Feedback und etwaige Mängel in Bezug auf die Einhaltung der Anforderungen an Barrierefreiheit können Sie sich per Mail an uns wenden: [info@stadtgeschichtebasel.ch](mailto:info@stadtgeschichtebasel.ch). Die Adresse bleibt voraussichtlich bis Ende 2031 erreichbar.

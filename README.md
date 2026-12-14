@@ -31,7 +31,7 @@ This release contains source code only. It holds no research data, collection me
 - **Static Site Generator**: Fast, scalable, minimal-maintenance architecture using Jekyll.
 - **Interactive Metadata Exploration**: Timelines, filters, annotations, and visualizations.
 - **Inclusive Metadata Practices**: Based on our [Manual for Creating Non-Discriminatory Metadata](https://maehr.github.io/diskriminierungsfreie-metadaten/).
-- **Accessibility-First Design**: Compliant with [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/), designed with [Neurodiversity Design System](https://neurodiversity.design/) guidelines in mind.
+- **Accessibility-First Design**: Built with [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) as a target, without a conformance claim, and designed with [Neurodiversity Design System](https://neurodiversity.design/) guidelines in mind.
 - **Open Standards**: Schema.org, Open Graph, EDTF support, and reusable modular components.
 
 ### 🔧 Project-Specific Extensions to CollectionBuilder
