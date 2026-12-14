@@ -9,7 +9,7 @@ credits: true
 
 ## Einleitung
 
-Das Team der Stadt.Geschichte.Basel ist der Überzeugung, dass der Zugang zu Informationen und Kommunikation ein grundlegendes Menschenrecht ist. Stadt.Geschichte.Basel verpflichtet sich daher, ein barrierefreies Webangebot zu gestalten: Alle Inhalte und Dienstleistungen des Webangebots von Stadt.Geschichte.Basel sollen möglichst einfach und uneingeschränkt für Besucher\*innen mit unterschiedlichen Fähigkeiten oder Einschränkungen zugänglich sein.
+Das Team der Stadt.Geschichte.Basel ist der Überzeugung, dass der Zugang zu Informationen und Kommunikation ein grundlegendes Menschenrecht ist. Stadt.Geschichte.Basel hat sich daher während des Projekts um ein barrierefreies Webangebot bemüht: Alle Inhalte und Dienstleistungen des Webangebots von Stadt.Geschichte.Basel sollten möglichst einfach und uneingeschränkt für Besucher\*innen mit unterschiedlichen Fähigkeiten oder Einschränkungen zugänglich sein.
 
 Die Erklärung ist ausserdem eine Dokumentation der Schritte, die bereits im Bereich Barrierefreiheit umgesetzt wurden. Seit Beginn des Projektes wurde darauf geachtet, Webseite und Inhalte mit der Barrierefreiheitserklärung abzugleichen.
 
@@ -17,7 +17,7 @@ Das Projekt Stadt.Geschichte.Basel endet am 31. Dezember 2026. Diese Erklärung 
 
 ## Geltungsbereich
 
-Diese Barrierefreiheitserklärung gilt als Selbstverpflichtung grundsätzlich für alle von Stadt.Geschichte.Basel konzipierten Websites, das heisst für das Portal [stadtgeschichtebasel.ch](https://www.stadtgeschichtebasel.ch/){:target="\_blank" rel="noopener noreferrer"} (im Folgenden: «Portal»), für die Forschungsdatenplattform [forschung.stadtgeschichtebasel.ch](https://forschung.stadtgeschichtebasel.ch/){:target="\_blank" rel="noopener noreferrer"} (im Folgenden «Forschungsdatenplattform») sowie für die Dokumentationsplattform [dokumentation.stadtgeschichtebasel.ch](https://dokumentation.stadtgeschichtebasel.ch/){:target="\_blank" rel="noopener noreferrer"} (im Folgenden «Dokumentationsplattform»).
+Diese Barrierefreiheitserklärung gilt für alle von Stadt.Geschichte.Basel konzipierten Websites, das heisst für das Portal [stadtgeschichtebasel.ch](https://www.stadtgeschichtebasel.ch/){:target="\_blank" rel="noopener noreferrer"} (im Folgenden: «Portal»), für die Forschungsdatenplattform [forschung.stadtgeschichtebasel.ch](https://forschung.stadtgeschichtebasel.ch/){:target="\_blank" rel="noopener noreferrer"} (im Folgenden «Forschungsdatenplattform») sowie für die Dokumentationsplattform [dokumentation.stadtgeschichtebasel.ch](https://dokumentation.stadtgeschichtebasel.ch/){:target="\_blank" rel="noopener noreferrer"} (im Folgenden «Dokumentationsplattform»).
 
 ## Standards und Richtlinien
 
