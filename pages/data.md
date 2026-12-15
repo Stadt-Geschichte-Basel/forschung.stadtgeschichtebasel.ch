@@ -20,7 +20,7 @@ Das Datenmodell enthält kein `subject`-Feld. Stadt.Geschichte.Basel hat beschlo
 
 ### Identifikatoren
 
-Alle Objekte auf der Plattform haben einen eindeutigen Identifkator. Die Identifikatoren der Objekte sind Teil der öffentlichen URL, zum Beispiel `items/abb01313.html`. Die Plattform kennt drei Schemata. Die Annotation der Forschungsdaten, die Teil der Buchpublikationen sind, ist so konzipiert, dass jedes Metadatenobjekt eine fünfstellige Zahl zugewiesen bekommt, die mit dem Präfix `abb` als Identifikator fungiert, z.B. `abb01313`. Dieses Metadatenobjekt enthält ein oder mehrere untergeordnete Medienobjekte mit eigenen Identifikatoren, jeweils mit dem Präfix `m`. Dabei verwenden beide Objekttypen dieselbe fünfstellige Zahl nach dem Präfix, also z.B. `m01313` für `abb01313`. Wenn ein Metadatenobjekt mehr als ein untergeordnetes Medienobjekt hat, werden die Identifkatoren der untergeordneten Objekte um eine fortlaufende Nummerierung ergänzt: `m01313_1`, `m01313_2` usw.
+Alle Objekte auf der Plattform haben einen eindeutigen Identifkator. Die Identifikatoren der Objekte sind Teil der öffentlichen URL, zum Beispiel `items/abb10039.html`. Die Plattform kennt drei Schemata. Die Annotation der Forschungsdaten, die Teil der Buchpublikationen sind, ist so konzipiert, dass jedes Metadatenobjekt eine fünfstellige Zahl zugewiesen bekommt, die mit dem Präfix `abb` als Identifikator fungiert, z.B. `abb01313`. Dieses Metadatenobjekt enthält ein oder mehrere untergeordnete Medienobjekte mit eigenen Identifikatoren, jeweils mit dem Präfix `m`. Dabei verwenden beide Objekttypen dieselbe fünfstellige Zahl nach dem Präfix, also z.B. `m01313` für `abb01313`. Wenn ein Metadatenobjekt mehr als ein untergeordnetes Medienobjekt hat, werden die Identifkatoren der untergeordneten Objekte um eine fortlaufende Nummerierung ergänzt: `m01313_1`, `m01313_2` usw.
 
 Für die nicht aus den neun Bänden stammenden Datensätze wurden abweichende Identifikatoren vergeben, dies betrifft hauptsächlich die Data Stories und mit ihnen verbundende Inhalte. Die Data Stories als solche erhalten IDs nach dem Schema `ds-[Titel]` für das Metadatenobjekt der Data Story und `m-[Titel]` für das jeweils untergeordnete Medienobjekt. Die Medien aus den Data Stories erhalten dementsprechend Identifikatoren nach dem Muster `ds-[Titel]-[n]` und `m-[Titel]_[n]`.
 
@@ -30,7 +30,26 @@ Die folgende Grafik veranschaulicht das Datenmodell mit Metadatenfeldern für ei
 
 ### Persistente Identifikatoren und IIIF
 
-Jedes Objekt hat einen persistenten Identifikator (ARK) bei DaSCH, dazu einen ARK für die aktuelle Version. Beide Links stehen im Quellenkasten jeder Objektseite. Objekte mit Bildern haben ausserdem ein IIIF-Manifest, das sich in IIIF-fähigen Viewern öffnen lässt. Die drei Werte stehen auch in den Spalten `ark`, `ark_version` und `iiif_manifest` der Metadatendateien.
+Jedes Objekt hat einen persistenten Identifikator (ARK) bei DaSCH. Der ARK bleibt gültig, auch wenn sich die Adresse dieser Plattform ändert. Dazu kommt ein ARK mit Zeitstempel. Er bezeichnet eine bestimmte Version des Objekts bei DaSCH. Beide Links stehen im Quellenkasten jeder Objektseite.
+
+Metadatenobjekte mit öffentlich zugänglichen Bildern haben ausserdem ein IIIF-Manifest. Es enthält die Bilder der untergeordneten Medienobjekte in ihrer Reihenfolge und lässt sich in IIIF-fähigen Viewern öffnen. Metadatenobjekte ohne öffentliches Bild, zum Beispiel mit nur einer PDF- oder CSV-Datei, haben kein Manifest.
+
+### Metadatendateien (CSV und JSON)
+
+Die Dateien `metadata.csv` und `metadata.json` enthalten eine Zeile pro Objekt. Sie umfassen die Metadatenobjekte und ihre untergeordneten Medienobjekte. Die JSON-Datei enthält die Liste unter dem Schlüssel `objects`.
+
+- `objectid`: Identifikator des Objekts.
+- `parentid`: bei Medienobjekten der `objectid` des übergeordneten Metadatenobjekts, bei Metadatenobjekten leer.
+- `title`, `description`, `coverage`, `isPartOf`, `creator`, `publisher`, `source`, `date`, `type`, `format`, `extent`, `language`: beschreibende Metadaten gemäss Datenmodell. Viele Felder sind nur bei Medienobjekten gefüllt.
+- `relation`: verwandte Ressourcen, zum Beispiel Quellcode oder Metadaten auf Zenodo und GitHub.
+- `rights` und `license`: Rechteangabe als Text und Lizenz oder Rechteerklärung als URL. Beide stehen bei den Medienobjekten und gelten für das jeweilige Medienobjekt. Prüfen Sie beide Felder, bevor Sie eine Datei weiterverwenden.
+- `object_location`: Adresse der Originaldatei bei DaSCH. Das Feld ist leer, wenn keine öffentliche Datei vorliegt, zum Beispiel bei urheberrechtlich geschützten Bildern, von denen nur die Metadaten erscheinen.
+- `image_alt_text`: Alternativtext, nur für wenige Objekte vorhanden.
+- `ark`, `ark_version` und `iiif_manifest`: siehe oben. `iiif_manifest` ist nur bei Metadatenobjekten mit öffentlichen Bildern gefüllt.
+- `object_thumb`: Adresse der Vorschau.
+- `reference_url`: Adresse der Objektseite. Bei Medienobjekten endet sie auf `#` und den `objectid`.
+
+Mehrere Werte in einem Feld (`isPartOf`, `creator`, `publisher`, `source`, `relation`) stehen in der CSV-Datei getrennt durch `;` und in der JSON-Datei als Liste. Ein Semikolon innerhalb eines Werts steht als `&#59`. Links in Textfeldern haben die Form `[Text](URL)`. Leere Felder sind leer.
 
 ### EDTF
 
