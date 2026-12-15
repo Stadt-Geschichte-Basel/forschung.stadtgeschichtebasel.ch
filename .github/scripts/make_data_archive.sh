@@ -10,7 +10,12 @@ rm -rf "$OUT" "$OUT.tar.gz" "$OUT.tar.gz.sha256"
 mkdir -p "$OUT/_data" "$OUT/objects"
 
 cp _data/sgb-metadata-csv.csv _data/sgb-metadata-json.json "$OUT/_data/"
-cp -R objects/manifests objects/thumbs "$OUT/objects/"
+cp -R objects/manifests "$OUT/objects/"
+# The export creates objects/thumbs only after the first PDF thumbnail.
+mkdir -p "$OUT/objects/thumbs"
+if [ -d objects/thumbs ]; then
+  cp -R objects/thumbs/. "$OUT/objects/thumbs/"
+fi
 cp -R _site "$OUT/_site"
 
 # Original files of all public PDFs. The site only links to them on DaSCH.

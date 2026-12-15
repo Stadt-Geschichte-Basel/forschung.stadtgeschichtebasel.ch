@@ -743,6 +743,7 @@ _layouts:
       de: "Zeige Sammlung als Tabelle"
     views:
       en: "Views"
+      es: "Vistas"
       de: "Ansichten der Sammlung"
     switch-view:
       en: "Switch view"

@@ -162,7 +162,7 @@ cd source/<folder>
 
 # 2. Copy the data into the source tree.
 cp -R ../../sgb-data-archive/_data/. _data/
-cp -R ../../sgb-data-archive/objects/. objects/
+cp -R ../../sgb-data-archive/objects/manifests ../../sgb-data-archive/objects/thumbs objects/
 
 # 3. Build with Docker.
 docker run --rm -e JEKYLL_ENV=production -v "$PWD":/srv -w /srv ruby:3.3.14 sh -c \
