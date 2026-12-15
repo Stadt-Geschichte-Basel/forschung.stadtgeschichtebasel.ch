@@ -4,13 +4,15 @@ Thank you for your interest in contributing to the Stadt.Geschichte.Basel resear
 
 We welcome contributions from the community to help improve our digital research platform. This project is built on [CollectionBuilder-CSV](https://collectionbuilder.github.io/) and extended with features specific to historical research and Basel's history.
 
+> [!IMPORTANT]
+> The project ends on 31 December 2026. After that date, nobody maintains this repository, and nobody reviews issues or pull requests. Forks are welcome. The [MIT License](LICENSE) allows reuse of the code. The research data stays at [DaSCH project 0856](https://app.dasch.swiss/project/OVf9fHCnT5qRzQc0ZRW_TQ/data).
+
 ## Project Resources
 
 - **Website**: [forschung.stadtgeschichtebasel.ch](https://forschung.stadtgeschichtebasel.ch)
 - **Main Project**: [Stadt.Geschichte.Basel](https://stadtgeschichtebasel.ch)
 - **Documentation**: See the [README.md](README.md) and [docs/](docs/) folder
 - **Issue Tracker**: [GitHub Issues](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/discussions)
 - **CollectionBuilder Documentation**: [CB-Docs](https://collectionbuilder.github.io/cb-docs/)
 
 ## Getting Started
@@ -50,8 +52,7 @@ Have an idea for improvement?
 
 For general questions about using the platform:
 
-- Use [GitHub Discussions](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/discussions) for general questions
-- Use [Issues](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/issues) only for bug reports and feature requests
+- Use [Issues](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/issues) for questions, bug reports and feature requests. GitHub Discussions is not enabled.
 
 ### Documentation Improvements
 
@@ -76,9 +77,9 @@ We welcome [Pull Requests](https://help.github.com/en/articles/about-pull-reques
 ### Making Changes
 
 1. **Follow coding conventions** (see below)
-2. **Write clear commit messages** describing what and why
+2. **Write Conventional Commit messages** (for example `feat: add a column`). The `prek` commit-msg hook checks them
 3. **Test your changes** locally before submitting
-4. **Run checks**: `npm run check` (Prettier, Ruff, ty)
+4. **Run checks**: `npm run check` (Prettier, Ruff, ty) and `uv run pytest`
 5. **Update documentation** if you change functionality
 6. **Keep changes focused**: one feature/fix per PR
 
@@ -137,7 +138,7 @@ npm run format
 
 # 6. Commit and push
 git add .
-git commit -m "Add: brief description of changes"
+git commit -m "feat: describe the change"
 git push origin feature/your-feature-name
 
 # 7. Create a Pull Request on GitHub
@@ -162,7 +163,8 @@ This project follows these conventions to maintain code quality and readability:
 
 ### Metadata
 
-- **Multi-valued fields**: Use `;` as separator (e.g., `subject1;subject2`)
+- **Collection data**: The collection data comes from [DaSCH project 0856](https://app.dasch.swiss/project/OVf9fHCnT5qRzQc0ZRW_TQ/data). Do not edit `_data/sgb-metadata-*` by hand. `npm run populate` generates these files and overwrites them. Report metadata errors in an issue.
+- **Multi-valued fields**: Use `;` as separator (e.g., `value1;value2`)
 - **Date formats**: Support EDTF (Extended Date/Time Format)
 - **Language codes**: Use ISO 639-2 codes
 
@@ -177,7 +179,7 @@ This project follows these conventions to maintain code quality and readability:
 
 - **Main branch**: Production-ready code only
 - **Feature branches**: Use descriptive names (e.g., `feature/add-timeline`)
-- **Meaningful commits**: Use conventional commit messages when possible
+- **Meaningful commits**: Use [Conventional Commits](https://www.conventionalcommits.org/)
 
 ## Areas Where You Can Help
 
@@ -187,7 +189,7 @@ This project follows these conventions to maintain code quality and readability:
 - **Accessibility**: Test and improve WCAG compliance
 - **Translations**: German, Spanish, English localization
 - **Testing**: Manual testing of features across browsers
-- **Data quality**: Metadata improvements and validation
+- **Data quality**: Report metadata errors in an issue. Fixes happen at DaSCH
 
 ### Technical Contributions
 
@@ -199,13 +201,13 @@ This project follows these conventions to maintain code quality and readability:
 ## Code Review Process
 
 1. **Automated checks** run on all PRs (formatting, builds)
-2. **Maintainer review** typically within 1 week
+2. **Maintainer review** on a best-effort basis until 31 December 2026
 3. **Discussion and iteration** as needed
 4. **Approval and merge** once all checks pass and review is complete
 
 ## Questions or Need Help?
 
-- **General questions**: Use [GitHub Discussions](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/discussions)
+- **General questions**: Open an [Issue](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/issues)
 - **Bug reports**: Open an [Issue](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/issues)
 - **Contribution questions**: Comment on the relevant issue or PR
 

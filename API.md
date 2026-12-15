@@ -5,12 +5,14 @@ This document describes the APIs and data interfaces used in the forschung.stadt
 ## Table of Contents
 
 - [Overview](#overview)
+- [Migration note](#migration-note)
+- [Public data](#public-data)
 - [DaSCH DSP-API](#dasch-dsp-api)
 - [Data Processing Pipeline](#data-processing-pipeline)
 - [Internal APIs](#internal-apis)
 - [JSON Data Feeds](#json-data-feeds)
 - [Schema.org Integration](#schemaorg-integration)
-- [OAI-PMH Endpoint](#oai-pmh-endpoint)
+- [OAI-PMH static repository](#oai-pmh-static-repository)
 
 ## Overview
 
@@ -24,7 +26,7 @@ graph TB
     D -->|Build| E[Web Platform]
     E -->|Client-side| F[JavaScript APIs]
     F -->|Search| G[Lunr.js]
-    E -->|Harvesting| H[OAI-PMH Endpoint]
+    E -->|Static file| H[OAI-PMH static repository]
 
     style A fill:#e8b4b8,stroke:#3a1e3e
     style E fill:#e8b4b8,stroke:#3a1e3e
@@ -36,7 +38,54 @@ graph TB
 - **DaSCH DSP-API**: Primary source for collection metadata
 - **Jekyll Data Files**: Static JSON/CSV files generated from the DSP-API
 - **JavaScript APIs**: Client-side data access through Lunr.js and custom scripts
-- **OAI-PMH**: Metadata harvesting endpoint for external systems
+- **OAI-PMH**: A static repository file (`/oai.xml`). It is not a live endpoint
+
+## Migration note
+
+- **v0.9.0** is the last Omeka-based version. It read the collection from an Omeka S instance. It is source code only and cannot rebuild the site after the instance closes.
+- **v1.0.0** reads the collection from [DaSCH](https://www.dasch.swiss/) project 0856. Its export script `.github/workflows/process_data.py` replaces the Omeka S export.
+- The CSV and JSON files keep the CollectionBuilder column names. Omeka S property names no longer apply.
+- The data model has no `subject` field.
+- The columns `ark`, `ark_version` and `iiif_manifest` are new. They exist only in versions that include PR #298.
+
+## Public data
+
+The site publishes these files. All are static.
+
+| URL path                             | Content                                                                    |
+| ------------------------------------ | -------------------------------------------------------------------------- |
+| `/assets/data/metadata.csv`          | Download of all records as CSV                                             |
+| `/assets/data/metadata.json`         | Download of all records as JSON, in the form `{"objects": [...]}`          |
+| `/objects/manifests/<objectid>.json` | IIIF Presentation 3.0 manifest of one parent (parents with a public image) |
+| `/assets/data/datapackage.json`      | Frictionless data package description (CollectionBuilder template)         |
+
+### Identifier relationships
+
+- `objectid` is the identifier of a record. It is part of the item URL, for example `/items/abb01313.html`.
+- `parentid` is the `objectid` of the parent of a child record. It is empty for parents.
+- A child record has the item URL of its parent and the anchor `#<objectid>`. This is the `reference_url` of the public downloads.
+- `ark` is the persistent DaSCH identifier of the record. It resolves to DaSCH, not to this site.
+- `ark_version` is `ark` plus `.` and a version timestamp. It identifies one fixed version of the record.
+- `iiif_manifest` is the manifest URL of a parent. Each child with a public image is one canvas of the manifest of its parent.
+
+A new import at DaSCH can create new UUIDs and new ARKs. The export then writes the new ARKs. Old ARKs can fail. Only DaSCH can prevent this.
+
+### Licenses
+
+The `license` column holds a license URI. Parent records have an empty `license`. Child records can have these values:
+
+| Value                                                | Meaning                                                   |
+| ---------------------------------------------------- | --------------------------------------------------------- |
+| `https://creativecommons.org/publicdomain/mark/1.0/` | Public Domain Mark 1.0                                    |
+| `https://creativecommons.org/publicdomain/zero/1.0/` | CC0 1.0                                                   |
+| `https://creativecommons.org/licenses/by/4.0/`       | CC BY 4.0                                                 |
+| `https://creativecommons.org/licenses/by-sa/4.0/`    | CC BY-SA 4.0                                              |
+| `https://creativecommons.org/licenses/by-nc-sa/4.0/` | CC BY-NC-SA 4.0                                           |
+| `https://creativecommons.org/licenses/by-nc-nd/4.0/` | CC BY-NC-ND 4.0                                           |
+| `http://rightsstatements.org/vocab/InC/1.0/`         | In Copyright                                              |
+| `http://rightsstatements.org/vocab/InC-RUU/1.0/`     | In Copyright, rights-holder unlocatable or unidentifiable |
+
+The DaSCH license list defines these values. A value can have no record. The `rights` column holds the free rights text. The manifests use the `license` as `rights` only when all canvases have the same valid URI. They change `https://creativecommons.org/` to `http://creativecommons.org/` for this.
 
 ## DaSCH DSP-API
 
@@ -46,6 +95,7 @@ The platform reads the collection from the project "Stadt.Geschichte.Basel" (sho
 - Project IRI: `http://rdfh.ch/projects/OVf9fHCnT5qRzQc0ZRW_TQ`
 - Ontology: `SGB` with the classes `Parent`, `Image`, `Document`, `Text` and `ResourceWithoutMedia`
 - Each resource has an ARK, for example `https://ark.dasch.swiss/ark:/72163/1/0856/...`
+- The project ARK is `https://ark.dasch.swiss/ark:/72163/1/0856`. It resolves to the DaSCH project page. Write it without a trailing slash.
 
 ### Authentication
 
@@ -115,13 +165,24 @@ Links in formatted text become Markdown links, `[label](url)`. In multi-value fi
 
 The export adds three columns to the CSV and JSON files:
 
-- `ark`: the persistent ARK of the record at DaSCH.
-- `ark_version`: the ARK of the current version of the record.
+- `ark`: the persistent ARK of the record at DaSCH. It is the value of `knora-api:arkUrl`. The export copies it and never builds it.
+- `ark_version`: the ARK of the current version of the record, `knora-api:versionArkUrl`. It is the `ark` plus `.` and a timestamp.
 - `iiif_manifest`: the URL of the IIIF Presentation manifest. Only parent records have this column filled.
 
-The columns are empty when DaSCH gives no value. Item pages hide an empty row.
-Each manifest is a IIIF Presentation 3.0 JSON file. It lists the viewable images of the parent and its children.
-Open the manifest URL in a IIIF viewer, or use the IIIF logo on the item page.
+The export stops when a resource has no ARK or an ARK with a wrong prefix. `ark_version` is empty when DaSCH gives no version ARK. `iiif_manifest` is empty for children and for parents without a viewable image. Item pages hide an empty row.
+
+An ARK resolves in two steps. The resolver `ark.dasch.swiss` redirects to `https://app.dasch.swiss/resource/0856/<uuid>`. A version ARK adds `?version=<timestamp>`. Thus an ARK leads to DaSCH and not to this site. Item pages cite the page URL under "Bevorzugte Zitierung".
+
+#### Manifests
+
+- The script writes one manifest for each parent with at least one viewable image, to `objects/manifests/<objectid>.json`. The folder is generated at build time and is not in git.
+- The manifest `id` is `{SITE_URL}/objects/manifests/<objectid>.json`. `SITE_URL` defaults to `https://forschung.stadtgeschichtebasel.ch`.
+- The manifest follows IIIF Presentation 3.0. Each viewable child image is one canvas, in natural order of `objectid`.
+- A child image is viewable when anonymous users have the permission `V` and DaSCH gives its width and height. A restricted image, a hidden image or an image without size gets no canvas.
+- Images come from the DaSCH IIIF image service (`ImageService3`, profile `level2`). The manifest holds no image files.
+- Canvas ids are not resolvable URLs. IIIF Presentation 3.0 allows this.
+- Metadata and the German labels follow `_data/config-metadata.csv`. The ARK is a link.
+- Open the manifest URL in a IIIF viewer, or use the IIIF logo on the item page.
 
 ### Media URLs
 
@@ -194,105 +255,94 @@ A stopped export never deploys partial data.
 
 ### Output Files
 
-#### CSV Metadata File
+The script writes two internal files. They are generated, they are not in git and they hold all 25 columns:
 
-Location: `_data/sgb-metadata-csv.csv`
+- `_data/sgb-metadata-csv.csv` (CSV, lists joined with `;`)
+- `_data/sgb-metadata-json.json` (JSON array of records, lists as arrays)
 
-Contains all item metadata in CSV format for Jekyll processing.
+The scripts for the public downloads read these files. `npm run clean` removes them.
 
-**Key Columns**:
+#### Columns of the internal files
 
-- `objectid`: Unique identifier (e.g., `abb01313`)
-- `title`: Item title
-- `description`: Item description
-- `creator`: Creator/author
-- `date`: Date of creation
-- `temporal`: Historical period
-- `type`: Media type
-- `format`: File format
-- `filename`: Media filename
+| Column             | Content                                                                |
+| ------------------ | ---------------------------------------------------------------------- |
+| `objectid`         | Identifier of the record (`abb01313`, `m01313`)                        |
+| `parentid`         | `objectid` of the parent. Empty for parents                            |
+| `title`            | Title                                                                  |
+| `description`      | Description                                                            |
+| `coverage`         | Period (source field `temporal`). Allowed values are in the README     |
+| `isPartOf`         | Publications that contain the item (list)                              |
+| `creator`          | Creators (list)                                                        |
+| `publisher`        | Responsible institutions (list)                                        |
+| `source`           | Source and catalogue links (list)                                      |
+| `date`             | Date in EDTF format                                                    |
+| `type`             | Media type, in title case                                              |
+| `format`           | Format, for example `image/jpeg`                                       |
+| `extent`           | Extent                                                                 |
+| `language`         | Language code                                                          |
+| `relation`         | Links to related resources (list)                                      |
+| `rights`           | Free rights text                                                       |
+| `license`          | License URI. Empty for parents                                         |
+| `display_template` | Item layout of the site, for example `image`, `pdf`, `compound_object` |
+| `object_location`  | URL of the original file at DaSCH. Empty without anonymous access      |
+| `image_small`      | URL of the medium preview image                                        |
+| `image_thumb`      | URL of the thumbnail                                                   |
+| `image_alt_text`   | Alternative text, from `hasAbstract`. Empty when DaSCH has no text     |
+| `ark`              | ARK of the record                                                      |
+| `ark_version`      | ARK of the current version                                             |
+| `iiif_manifest`    | Manifest URL. Parents with a viewable image only                       |
 
-#### JSON Metadata File
+#### Public downloads
 
-Location: `_data/sgb-metadata-json.json`
+The files `/assets/data/metadata.csv` and `/assets/data/metadata.json` hold the fields of `metadata-export-fields` in `_data/theme.yml`. These are `objectid`, `parentid`, `title`, `description`, `relation`, `coverage`, `isPartOf`, `creator`, `publisher`, `source`, `date`, `type`, `format`, `extent`, `language`, `rights`, `license`, `image_alt_text`, `ark`, `ark_version` and `iiif_manifest`. They add these fields:
 
-Contains metadata in JSON format for JavaScript processing.
+- `object_thumb`: the absolute URL of `image_thumb`
+- `object_location`: the URL of the original file at DaSCH. The header appears once
+- `reference_url`: the item URL. A parent gives `/items/<objectid>.html`. A child gives `/items/<parentid>.html#<objectid>`
 
-**Structure**:
+The public files omit `display_template`, `image_small` and `image_thumb`. The JSON file keeps empty values, for example an empty `parentid`.
+
+Example of a parent record in `metadata.json` (shortened):
 
 ```json
-[
-  {
-    "objectid": "abb01313",
-    "title": "Example Item",
-    "description": "Item description",
-    "date": "1950-01-15",
-    "temporal": "20. Jahrhundert",
-    "filename": "abb01313.jpg",
-    "type": "Image",
-    "format": "image/jpeg"
-  }
-]
+{
+  "objects": [
+    {
+      "objectid": "abb01313",
+      "parentid": "",
+      "title": "Example Item",
+      "coverage": "20. Jahrhundert",
+      "ark": "https://ark.dasch.swiss/ark:/72163/1/0856/<id>",
+      "ark_version": "https://ark.dasch.swiss/ark:/72163/1/0856/<id>.<timestamp>",
+      "iiif_manifest": "https://forschung.stadtgeschichtebasel.ch/objects/manifests/abb01313.json",
+      "object_location": "",
+      "reference_url": "https://forschung.stadtgeschichtebasel.ch/items/abb01313.html"
+    }
+  ]
+}
 ```
 
 ## Internal APIs
 
-The platform provides several JavaScript-based APIs for client-side functionality.
+The site uses these generated files for client-side functions. They are not a stable interface.
 
-### Lunr.js Search Index
+### Search
 
-Location: `assets/data/lunr-index.json` (generated during build)
-
-**Purpose**: Full-text search functionality
-
-**Usage**:
+- `assets/js/lunr-store.js` defines the array `store` with the searchable records. The fields come from `_data/config-search.csv`.
+- The browser builds the Lunr.js index from `store` when the page loads. The site has no prebuilt index file.
 
 ```javascript
-// Initialize Lunr index
-const idx = lunr.Index.load(indexData);
-
-// Search
+// In the page, after lunr.min.js and lunr-store.js
 const results = idx.search("query");
 ```
 
-### Data JSON
+### Table data
 
-Location: `assets/data/metadata.json`
+`assets/js/metadata.min.json` feeds the table page. It has the form `{"objects": [...]}`.
 
-**Purpose**: Client-side access to all metadata
+### Timeline data
 
-**Usage**:
-
-```javascript
-fetch("/assets/data/metadata.json")
-  .then((response) => response.json())
-  .then((data) => {
-    // Process metadata
-    data.forEach((item) => {
-      console.log(item.title);
-    });
-  });
-```
-
-### Timeline Data
-
-Location: `assets/data/timeline-data.json` (generated for timeline page)
-
-**Purpose**: Date-sorted items for timeline visualization
-
-**Structure**:
-
-```json
-[
-  {
-    "objectid": "abb01313",
-    "title": "Example",
-    "date": "1950-01-15",
-    "year": 1950,
-    "temporal": "20. Jahrhundert"
-  }
-]
-```
+`assets/data/timelinejs.json` holds the records with a `date`, in the format of TimelineJS.
 
 ## JSON Data Feeds
 
@@ -304,7 +354,7 @@ The platform exposes several JSON endpoints for integration with external system
 https://forschung.stadtgeschichtebasel.ch/assets/data/metadata.json
 ```
 
-**Format**: Array of objects with full metadata
+**Format**: JSON object with the array `objects`. Each entry holds the fields of the [public downloads](#public-downloads).
 
 **Use Cases**:
 
@@ -384,74 +434,19 @@ Use [Google's Rich Results Test](https://search.google.com/test/rich-results) to
 https://forschung.stadtgeschichtebasel.ch/items/abb01313.html
 ```
 
-## OAI-PMH Endpoint
+## OAI-PMH static repository
 
-The platform can optionally expose an OAI-PMH endpoint for metadata harvesting.
-
-### Endpoint URL
+The template can generate an OAI-PMH static repository file:
 
 ```
-https://forschung.stadtgeschichtebasel.ch/oai-pmh/
+https://forschung.stadtgeschichtebasel.ch/oai.xml
 ```
 
-### Supported Verbs
+- The build generates this file only in the production environment (`utilities/oai.xml`).
+- The front matter holds a placeholder gateway URL and the admin e-mail of the CollectionBuilder team. The project registered no OAI-PMH gateway.
+- The site answers no OAI-PMH requests (`verb=...`). The path `/oai-pmh/` does not exist.
 
-#### Identify
-
-```http
-GET /oai-pmh/?verb=Identify
-```
-
-Returns information about the repository.
-
-#### ListMetadataFormats
-
-```http
-GET /oai-pmh/?verb=ListMetadataFormats
-```
-
-Returns available metadata formats (Dublin Core, JSON-LD).
-
-#### ListRecords
-
-```http
-GET /oai-pmh/?verb=ListRecords&metadataPrefix=oai_dc
-```
-
-Returns all records in the specified format.
-
-#### GetRecord
-
-```http
-GET /oai-pmh/?verb=GetRecord&identifier=abb01313&metadataPrefix=oai_dc
-```
-
-Returns a single record.
-
-### Metadata Formats
-
-- **oai_dc**: Dublin Core (default)
-- **json-ld**: JSON-LD with Schema.org
-
-### Example Request
-
-```bash
-curl "https://forschung.stadtgeschichtebasel.ch/oai-pmh/?verb=ListRecords&metadataPrefix=oai_dc"
-```
-
-### Configuration
-
-OAI-PMH settings in `_config.yml`:
-
-```yaml
-oai-pmh:
-  enabled: true
-  repository_name: "Stadt.Geschichte.Basel Research Data"
-  admin_email: "your-email@example.com"
-  base_url: "https://forschung.stadtgeschichtebasel.ch"
-```
-
-See [docs/oai-pmh.md](docs/oai-pmh.md) for more details.
+See [docs/oai-pmh.md](docs/oai-pmh.md) for the format.
 
 ## Rate Limiting and Best Practices
 
@@ -471,14 +466,7 @@ See [docs/oai-pmh.md](docs/oai-pmh.md) for more details.
 
 ## CORS and Cross-Origin Access
 
-The platform allows cross-origin access to JSON data feeds:
-
-```yaml
-# _config.yml
-headers:
-  "Access-Control-Allow-Origin": "*"
-  "Access-Control-Allow-Methods": "GET, OPTIONS"
-```
+GitHub Pages sends the header `access-control-allow-origin: *` for static files, for example `/assets/data/metadata.json`. The repository sets no CORS headers of its own. If the hosting changes, the new host must send this header.
 
 ## Authentication and Security
 
@@ -512,7 +500,7 @@ See [README.md#data-model](README.md#data-model) for the complete data model wit
 | `objectid`        | String | Unique identifier                         | `abb01313`                       |
 | `title`           | String | Item title                                | `"Spalentor, Basel"`             |
 | `date`            | String | Date in EDTF format                       | `1950-01-15`                     |
-| `temporal`        | String | Historical period (German)                | `20. Jahrhundert`                |
+| `coverage`        | String | Historical period (German)                | `20. Jahrhundert`                |
 | `object_location` | String | URL of the original file on DaSCH         | `https://ingest.dasch.swiss/...` |
 | `type`            | String | Media type (Image, Text, Video, etc.)     | `Image`                          |
 | `format`          | String | MIME type                                 | `image/jpeg`                     |
@@ -573,11 +561,8 @@ end
 For API-related questions:
 
 - **Issues**: [GitHub Issues](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/discussions)
 - **Documentation**: Check [docs/](docs/) folder for technical details
 
 ---
-
-**Last updated**: 2025-11-11
 
 Have suggestions for improving this documentation? [Contribute!](CONTRIBUTING.md)

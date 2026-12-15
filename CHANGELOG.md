@@ -2,7 +2,9 @@
 
 All notable changes to this project are documented here.
 
-## v1.0.0 (2026-12-14)
+## Unreleased (planned v1.0.0)
+
+<!-- Replace this heading with "## v1.0.0 (<release date>)" at release. Keep the ARK and IIIF entries only if PR #298 is merged before the release. -->
 
 This is the first release that reads its data from DaSCH. The platform no longer uses the Omeka S instance.
 This release contains source code only. It holds no research data. The build needs access to the public DaSCH DSP-API.
@@ -14,11 +16,14 @@ This release contains source code only. It holds no research data. The build nee
 ### Features
 
 - Read collection from DaSCH DSP-API (#293)
+- Add DaSCH ARKs, version ARKs and IIIF manifests to the data export, the item pages and the public downloads (#297, #298)
+- Open PDF thumbnails in child modals in the browser (#298)
 
 ### Documentation
 
 - Address open review comments from #293
 - Remove the test-phase notice from the home page
+- Describe archive and reuse, software and data citation, and the security status
 
 ## v0.9.0 (2026-12-09)
 
