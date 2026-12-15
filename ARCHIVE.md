@@ -46,8 +46,11 @@ They do not contain the packages.
 ### Data archive
 
 The data archive holds the generated data and the rendered site.
-Keep it in a separate deposit.
-Link it to the software release.
+Attach it to the GitHub release of the same tag, as a separate file (for example `sgb-data-archive.tar.gz` with its `SHA256SUMS`).
+The Git tag and its source zip stay source-only.
+Zenodo archives only the source zip of a GitHub release. It does not archive release assets.
+Thus also deposit the data archive on Zenodo, or accept that GitHub alone keeps it.
+Link both records to each other.
 
 The data archive has this layout:
 
@@ -278,7 +281,8 @@ The exports hold the references as they were at the last export.
 2. Run the export again (`npm run populate`) or start the deploy workflow on `main`.
 3. Build the site with `JEKYLL_ENV=production`.
 4. Create and check the data archive as described above.
-5. Deposit the data archive in a long-term repository. Link it to the software release.
+5. Create the release for the tag. Attach the data archive and its `SHA256SUMS` as release assets.
+6. Deposit the data archive on Zenodo as well, if a second DOI is wanted. Link it to the software release.
 
 Do not build the data archive from an older export.
 

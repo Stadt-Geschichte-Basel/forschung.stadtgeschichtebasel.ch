@@ -7,7 +7,7 @@ All notable changes to this project are documented here.
 <!-- Replace this heading with "## v1.0.0 (<release date>)" at release. Keep the ARK and IIIF entries only if PR #298 is merged before the release. -->
 
 This is the first release that reads its data from DaSCH. The platform no longer uses the Omeka S instance.
-This release contains source code only. It holds no research data. The build needs access to the public DaSCH DSP-API.
+The source archive contains source code only. It holds no research data. The data archive is a separate file attached to the release (see ARCHIVE.md). The build needs access to the public DaSCH DSP-API.
 
 ### ⚠ BREAKING CHANGES
 
