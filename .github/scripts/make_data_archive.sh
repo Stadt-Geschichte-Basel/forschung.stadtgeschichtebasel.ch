@@ -34,6 +34,14 @@ with open(out / "_data" / "sgb-metadata-csv.csv", encoding="utf-8", newline="") 
         for row in csv.DictReader(handle)
         if row["format"] == "application/pdf" and row["object_location"]
     ]
+missing = [
+    row["objectid"]
+    for row in rows
+    if not row["image_thumb"].startswith("objects/thumbs/")
+    or not (out / row["image_thumb"]).is_file()
+]
+if missing:
+    raise SystemExit(f"PDFs without a preview in the archive: {', '.join(missing)}")
 for row in rows:
     data = urllib.request.urlopen(row["object_location"], timeout=120).read()
     if not data.startswith(b"%PDF"):

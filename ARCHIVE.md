@@ -119,8 +119,8 @@ bash .github/scripts/make_data_archive.sh
 ```
 
 The script needs Python 3 (standard library only), `git` and `sha256sum` or `shasum`.
-Compare the number of files in `objects/thumbs/` and `objects/pdf/` with the PDF rows of the CSV.
-The script prints both numbers.
+The script stops if a public PDF has no thumbnail in the archive.
+It prints the number of PDFs and thumbnails at the end.
 
 Check the archive in the folder that holds `sgb-data-archive.tar.gz`, after the copy to its final place:
 
