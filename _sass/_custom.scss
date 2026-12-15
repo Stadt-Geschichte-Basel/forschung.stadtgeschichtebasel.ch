@@ -503,3 +503,45 @@ table td:last-child {
         border-bottom-right-radius: .25rem;
     }
 }
+
+/* Accessibility: links inside muted text keep an underline, so color is not the only cue. */
+.text-muted a {
+    text-decoration: underline;
+}
+
+/* Accessibility: reflow at 320 CSS px. Long German words wrap, and large controls shrink. */
+h1, h2, h3, h4, h5, h6 {
+    overflow-wrap: break-word;
+}
+
+.btn[class*="tagcloud"] {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 575.98px) {
+    /* Timeline: stack the year above its items instead of a two-column table. */
+    #timeline,
+    #timeline tbody,
+    #timeline tr,
+    #timeline th,
+    #timeline td {
+        display: block;
+        width: 100%;
+    }
+
+    #timeline .figure {
+        display: block;
+    }
+
+    #timeline .card-body .h5 {
+        overflow-wrap: anywhere;
+    }
+
+    /* The row inside a cell has negative margins. Match them with the cell padding. */
+    #timeline td {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+}

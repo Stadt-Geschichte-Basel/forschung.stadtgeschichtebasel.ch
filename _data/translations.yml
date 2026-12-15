@@ -259,6 +259,10 @@ _includes:
           es: "Elemento"
           de: "Element"
       compound-item-modal-gallery.html:
+        close:
+          en: "Close"
+          es: "Cerrar"
+          de: "Schliessen"
         previous:
           en: "Previous Item"
           es: "Elemento Anterior"
@@ -722,14 +726,14 @@ _layouts:
       es: "Tabla"
       de: "Tabelle"
     view-objects:
-      en: "Show object view"
-      de: "Zeige Objektansicht"
+      en: "Show objects"
+      de: "Zeige Objekte"
     view-timeline:
       en: "Show objects on timeline"
       de: "Zeige Objekte auf einer Zeitachse"
     view-subjects:
       en: "Show list of subjects"
-      de: "Zeige Liste mit Schlagwörtern"
+      de: "Zeige Liste der Themen"
     view-eras:
       en: "Show list of eras"
       de: "Zeige Liste der Epochen"
@@ -737,6 +741,9 @@ _layouts:
       en: "Show collection as table"
       es: "Mostrar colección como tabla"
       de: "Zeige Sammlung als Tabelle"
+    views:
+      en: "Views"
+      de: "Ansichten der Sammlung"
     switch-view:
       en: "Switch view"
       es: "Cambiar Vista"

@@ -13,11 +13,12 @@ custom-foot: js/browse-js.html
         class="btn-group btn-group-toggle d-flex justify-content-center"
         data-toggle="buttons"
         role="group"
+        aria-label="{{ site.data.translations['_layouts']['browse.html'].views[site.lang] | default: 'Views' }}"
       >
         <a
           href="{{ '/browse.html' | relative_url }}"
           class="btn btn-primary btn-lg active"
-          aria-pressed="true"
+          aria-current="page"
           aria-label="{{ site.data.translations['_layouts']['browse.html'].view-objects[site.lang] | default: 'Show object view' }}"
         >
           {{ site.data.translations._layouts['browse.html'].objects[site.lang] | default: 'Objects' }}

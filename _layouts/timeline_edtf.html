@@ -35,11 +35,11 @@ custom-foot: js/timeline-js.html
         class="btn-group btn-group-toggle d-flex justify-content-center"
         data-toggle="buttons"
         role="group"
+        aria-label="{{ site.data.translations['_layouts']['browse.html'].views[site.lang] | default: 'Views' }}"
       >
         <a
           href="{{ '/browse.html' | relative_url }}"
           class="btn btn-outline-primary btn-lg"
-          aria-pressed="true"
           aria-label="{{ site.data.translations['_layouts']['browse.html'].view-objects[site.lang] | default: 'Show object view' }}"
         >
           {{ site.data.translations._layouts['browse.html'].objects[site.lang] | default: 'Objects' }}
@@ -47,6 +47,7 @@ custom-foot: js/timeline-js.html
         <a
           href="{{ '/timeline.html' | relative_url }}"
           class="btn btn-primary btn-lg active"
+          aria-current="page"
           aria-label="{{ site.data.translations['_layouts']['browse.html'].view-timeline[site.lang] | default: 'Show objects on timeline' }}"
         >
           {{ site.data.translations._layouts['browse.html'].timeline[site.lang] | default: 'Timeline' }}
@@ -173,7 +174,7 @@ custom-foot: js/timeline-js.html
       {% assign year = date | split: ':' %}
       <tr id="y{{ year[1] }}" data-numericyear="{{ year[2] }}">
         <th>
-          <h3>{{ year[0] }}</h3>
+          <h2 class="h3">{{ year[0] }}</h2>
         </th>
         <td>
           <div class="row">

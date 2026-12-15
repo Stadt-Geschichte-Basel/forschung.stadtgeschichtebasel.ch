@@ -56,6 +56,12 @@ Die Forschungsdatenplattform nutzt über CollectionBuilder verschiedene Komponen
 - [Leaflet](https://leafletjs.com/examples/accessibility/){:target="\_blank" rel="noopener noreferrer"}
 - [DataTables](https://datatables.net/forums/discussion/comment/239997/#Comment_239997){:target="\_blank" rel="noopener noreferrer"}
 
+### Prüfung zum Abschlussstand
+
+Zum Abschluss wurden auf der Forschungsdatenplattform stichprobenartig Seiten geprüft. Dazu gehören die Startseite, Sammlung, Zeitachse, Tabelle, Epochen, Suche und Datenseite. Ausserdem wurden Objektseiten mit Bild, PDF, CSV, GeoJSON und ohne Bild samt den zugehörigen Dialogen geprüft.
+
+Die Prüfung nutzte die automatische Regelprüfung axe-core mit den WCAG-2.2-AA-Regeln, die Bedienung per Tastatur und eine Ansicht mit 320 CSS-Pixeln Breite. Automatische Prüfungen finden nur einen Teil der Barrieren. Eine manuelle Prüfung mit Screenreadern fand nicht statt.
+
 ### Nicht barrierefreie Funktionen
 
 Die nachstehend aufgeführten Inhalte sind aus den angegebenen Gründen nicht vollständig barrierefrei:
@@ -69,6 +75,17 @@ Auf der Forschungsdatenplattform ist die Darstellung tabellarischer Daten mit Da
 Die Forschungsdatenplattform liest ihre Daten seit Dezember 2026 aus der Plattform DaSCH. Objekte ohne frei nutzbares Bild zeigen ein Platzhalterbild. Der Platzhalter ersetzt keine Bildbeschreibung. Die Metadaten bleiben als Text zugänglich. Originaldateien (Bilder, PDF, CSV, GeoJSON) lädt Ihr Browser direkt von DaSCH. Für die Angebote von DaSCH gilt diese Erklärung nicht.
 
 Die Dokumentationsplattform enthält einige Ressourcen (PDF-Dateien etc.), die nicht auf Barrierefreiheit hin optimiert worden sind.
+
+#### Bekannte Einschränkungen externer Dienste und Betrachter
+
+Die folgenden Einschränkungen liegen bei Diensten und Komponenten von Drittanbietern. Das Projekt kann sie nicht beheben.
+
+- **Bildbeschreibungen:** Für die meisten Bilder liegt in den Metadaten kein eigener Alternativtext vor. Die Plattform verwendet ersatzweise die Beschreibung oder den Titel des Objekts. Das Projekt hat keine Alternativtexte nachträglich ergänzt.
+- **Originaldateien von DaSCH:** Bilder, PDF-Dateien, CSV-Dateien und GeoJSON-Dateien liefert DaSCH aus. PDF-Dateien sind nicht zwingend barrierefrei aufbereitet. Die Metadaten stehen auf jeder Objektseite als Text, ausserdem als CSV- und JSON-Export auf der Seite «Daten».
+- **IIIF-Manifeste:** Ein IIIF-Manifest ist eine maschinenlesbare Datei. Wie barrierefrei ein IIIF-Viewer ist, in dem Sie ein Manifest öffnen, bestimmt der jeweilige Viewer.
+- **Vollbildansicht von Bildern:** Die Schaltflächen der Vollbildansicht (Spotlight) sind nicht fokussierbar und haben keine Beschriftung. Das Bild in der Vollbildansicht hat keinen Alternativtext. Die Esc-Taste schliesst die Ansicht. Die Dialogansicht, die Metadaten und der Download der Originaldatei bleiben nutzbar.
+- **Karten bei GeoJSON-Dateien:** Die Karten nutzen Leaflet und Kartenkacheln von Esri oder swisstopo. Die Bedienung per Tastatur kann eingeschränkt sein. Als Alternative steht die GeoJSON-Datei zum Download bereit.
+- **CSV-Tabellen in Dialogen:** DataTables stellt diese Tabellen dar (siehe oben). Als Alternative steht die CSV-Datei zum Download bereit.
 
 ## Erstellung der Erklärung zur Barrierefreiheit
 

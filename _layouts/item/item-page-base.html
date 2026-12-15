@@ -18,26 +18,20 @@ item-meta: true
       {% endif %}
     {%- endif %}
   </div>
-  <h2 class="mb-3">
-    {{ page.title }}
-    {% unless page.display_template == 'record' %}
-      <div class="d-flex justify-content-center mt-2">
-        <a href="#metadata" class="ms-5 btn btn-sm btn-outline-dark small">
-          {{-
-            site.data.translations._layouts.item['item-page-base.html']['item-info'][site.lang]
-            | default: 'Item Info'
-          }}
-          <svg
-            class="bi icon-sprite"
-            role="img"
-            aria-label="{{ site.data.translations['_layouts']['item']['item-page-base.html']['jump-to'][site.lang] | default: 'Jump to item info'}}"
-          >
-            <use xlink:href="{{ '/assets/lib/cb-icons.svg' | relative_url }}#arrow-down"/>
-          </svg>
-        </a>
-      </div>
-    {% endunless %}
-  </h2>
+  <h1 class="h2 mb-3">{{ page.title }}</h1>
+  {% unless page.display_template == 'record' %}
+    <div class="d-flex justify-content-center mb-3">
+      <a href="#metadata" class="ms-5 btn btn-sm btn-outline-dark small">
+        {{-
+          site.data.translations._layouts.item['item-page-base.html']['item-info'][site.lang]
+          | default: 'Item Info'
+        }}
+        <svg class="bi icon-sprite" aria-hidden="true">
+          <use xlink:href="{{ '/assets/lib/cb-icons.svg' | relative_url }}#arrow-down"/>
+        </svg>
+      </a>
+    </div>
+  {% endunless %}
 
   <div class="row justify-content-center">
     <div class="col-12 col-md-10">
