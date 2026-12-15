@@ -39,3 +39,7 @@ __pycache__/
 .venv/
 venv/
 
+
+# Data archive built by .github/scripts/make_data_archive.sh
+sgb-data-archive/
+sgb-data-archive.tar.gz*

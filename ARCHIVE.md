@@ -46,9 +46,9 @@ They do not contain the packages.
 ### Data archive
 
 The data archive is complete. It holds the whole rendered site, all generated data and all public PDF files.
-Build it from the CI artifacts of the final deploy run.
+The release workflow builds it in CI, only when a release is published.
 Do not build it on a local machine. A local build can differ from the defined software state (Ruby, gems, Python).
-Attach it to the GitHub release of the same tag, as a separate file (for example `sgb-data-archive.tar.gz` with its `SHA256SUMS`).
+The workflow attaches it to the GitHub release of the same tag, as the separate file `sgb-data-archive.tar.gz` with a `.sha256` file.
 The Git tag and its source zip stay source-only.
 Zenodo archives only the source zip of a GitHub release. It does not archive release assets.
 Thus also deposit the data archive on Zenodo, or accept that GitHub alone keeps it.
@@ -96,58 +96,31 @@ It holds no file that DaSCH withholds from anonymous users.
 
 ## Create the data archive
 
-Run these steps after the final deploy.
-The deploy run must build the final export. Check the run first (see "Final rebuild before the archive").
-The GitHub CLI (`gh`), Python 3 (standard library only) and `sha256sum` or `shasum` are the only tools needed.
+The workflow `.github/workflows/release.yml` creates the data archive.
+It runs only when a GitHub release is published, or when you start it by hand with a release tag.
+Normal pushes and pull requests create no data archive.
+The workflow checks out the release tag, runs the export, builds the site with `JEKYLL_ENV=production`, and runs `.github/scripts/make_data_archive.sh`.
+Then it attaches `sgb-data-archive.tar.gz` and `sgb-data-archive.tar.gz.sha256` to the release.
+
+The archive comes from this CI run, not from a local build.
+`PROVENANCE.txt` in the archive names the run and the commit.
+The export fails closed. If DaSCH is not available, the workflow stops and attaches nothing.
+Thus publish the release before the DaSCH project closes.
+
+The release workflow builds its own site. It does not reuse the artifacts of the deploy workflow, which expire after one day.
+Publish the release after the final deploy, so that the archive and the live site hold the same data.
+
+To build the archive by hand, run the export and the production build first. Then run the script from the repository root:
 
 ```bash
-RUN=0000000000  # replace with the run ID of the final deploy: gh run list --workflow jekyll.yml
-REPO=Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch
-OUT=sgb-data-archive
-rm -rf ci "$OUT" && gh run download "$RUN" --repo "$REPO" --dir ci
-
-mkdir -p "$OUT/_data" "$OUT/_site"
-cp ci/sgb-metadata-csv/sgb-metadata-csv.csv ci/sgb-metadata-json/sgb-metadata-json.json "$OUT/_data/"
-cp -R ci/objects "$OUT/objects"
-rm -f "$OUT/objects/README.md"
-tar -xf ci/github-pages/artifact.tar -C "$OUT/_site"
-
-python3 - "$OUT" <<'EOF'
-import csv
-import sys
-import urllib.request
-from pathlib import Path
-
-out = Path(sys.argv[1])
-target = out / "objects" / "pdf"
-target.mkdir(parents=True, exist_ok=True)
-with open(out / "_data" / "sgb-metadata-csv.csv", encoding="utf-8", newline="") as handle:
-    rows = [
-        row
-        for row in csv.DictReader(handle)
-        if row["format"] == "application/pdf" and row["object_location"]
-    ]
-for row in rows:
-    data = urllib.request.urlopen(row["object_location"], timeout=120).read()
-    if not data.startswith(b"%PDF"):
-        raise SystemExit(f"Not a PDF: {row['objectid']}")
-    (target / f"{row['objectid']}.pdf").write_bytes(data)
-print(f"Saved {len(rows)} PDFs")
-EOF
-
-{
-  echo "deploy run: $(gh run view "$RUN" --repo "$REPO" --json url,headSha,createdAt --jq '.url + " " + .headSha + " " + .createdAt')"
-  echo "created: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "DaSCH project: 0856"
-} > "$OUT/PROVENANCE.txt"
-SUM=$(command -v sha256sum || echo "shasum -a 256")
-(cd "$OUT" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 $SUM > SHA256SUMS)
-tar -czf "$OUT.tar.gz" "$OUT"
+npm run populate
+JEKYLL_ENV=production bundle exec jekyll build
+bash .github/scripts/make_data_archive.sh
 ```
 
+The script needs Python 3 (standard library only), `git` and `sha256sum` or `shasum`.
 Compare the number of files in `objects/thumbs/` and `objects/pdf/` with the PDF rows of the CSV.
-The export makes one thumbnail for each public PDF. Both folders must hold the same number of files.
-macOS `tar` adds `._*` files. Set `COPYFILE_DISABLE=1` before the last command on macOS.
+The script prints both numbers.
 
 Check the archive in the folder that holds `sgb-data-archive.tar.gz`, after the copy to its final place:
 
@@ -284,9 +257,9 @@ The exports hold the references as they were at the last export.
 
 1. Update the Figures references in DaSCH (see the comment in issue #279 and sgb-figures#33).
 2. Start the deploy workflow on `main`. It runs the export and the production build.
-3. Wait for the deploy run to finish. Note its run ID. The archive uses exactly this run.
-4. Create and check the data archive from the artifacts of this run, as described above.
-5. Create the release for the tag. Attach the data archive and its `SHA256SUMS` as release assets.
+3. Wait for the deploy run to finish.
+4. Publish the release for the tag. The release workflow builds the data archive and attaches it.
+5. Check the archive as described above.
 6. Deposit the data archive on Zenodo as well, if a second DOI is wanted. Link it to the software release.
 
 Do not build the data archive from an older export.
@@ -299,13 +272,8 @@ It uploads the artifacts `sgb-metadata-csv`, `sgb-metadata-json` and `objects`.
 The job `build` downloads them and builds the site.
 It uploads the rendered site as the artifact `github-pages`.
 
-GitHub keeps all four artifacts for 90 days.
-The workflow sets this period for all four artifacts.
-After the final deploy, download the artifacts of that run within 90 days:
-
-```bash
-gh run download <run-id> --repo Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch
-```
+The artifacts only pass data between the jobs. The workflow keeps them for one day.
+The data archive is not made from them. The release workflow makes it (see "Create the data archive").
 
 The pull request check (`ci.yml`) builds the site from the fixture export.
 It fails when the build has no item pages.
@@ -318,7 +286,7 @@ On 15 December 2026, these checks ran on a clean copy of the source tree (Git `H
 - `JEKYLL_ENV=production bundle exec jekyll build` without exports. It exits with code 0 and builds no item pages.
 - The same build after `uv run tests/fixture_export.py`. It builds 9 item pages.
 - A build with the full export (2862 records, 853 manifests, 217 thumbnails). It writes 1323 item pages.
-- An earlier version of the data archive script built the archive from a local build. A rebuild from it matched the preserved `_site/` except for `sitemap.xml`. The current script uses the CI artifacts instead. It has not run yet.
+- An earlier version of the data archive script built the archive from a local build. A rebuild from it matched the preserved `_site/` except for `sitemap.xml`.
 - `python3 -m http.server` on the preserved `_site/`. The home page, the browse page, an item page, a manifest, a style sheet and a thumbnail returned status 200. A removed thumbnail returned 404.
 
-Not tested: the current archive script (`gh run download` on a real deploy run, the PDF download and its size), and the CI workflow changes on GitHub.
+Not tested: the release workflow on GitHub, and the CI workflow changes on GitHub. On 15 December 2026, a local run of the archive script made a 929 MB file (the PDF originals are 882 MB of it). GitHub allows 2 GiB for each release asset.

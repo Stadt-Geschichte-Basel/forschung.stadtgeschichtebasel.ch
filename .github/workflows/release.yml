@@ -1,0 +1,54 @@
+name: Attach data archive to release
+
+# Build the data archive only when a release is published.
+# The archive holds the complete rendered site, the exports, the manifests and the PDFs.
+# Zenodo archives only the source zip. This workflow does not change it.
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to build and attach to
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  DSP_API_URL: https://api.dasch.swiss
+  DSP_PROJECT_SHORTCODE: '0856'
+  DSP_ONTOLOGY_NAME: SGB
+  DSP_INGEST_URL: https://ingest.dasch.swiss
+  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+jobs:
+  data-archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TAG }}
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: ruby/setup-ruby@v1.343.0
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+          cache-version: 0
+      - name: Export from DaSCH
+        run: uv run .github/workflows/process_data.py
+      - name: Build site
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+      - name: Build data archive
+        run: bash .github/scripts/make_data_archive.sh
+      - name: Attach to release
+        run: gh release upload "$TAG" sgb-data-archive.tar.gz sgb-data-archive.tar.gz.sha256 --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
