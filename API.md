@@ -105,8 +105,23 @@ curl "https://api.dasch.swiss/admin/projects/shortcode/0856"
 | `rights`         | `hasRights`                                   |
 | `license`        | `hasLicenseList`                              |
 | `image_alt_text` | `hasAbstract`                                 |
+| `ark`            | ARK of the resource (all records)             |
+| `ark_version`    | ARK of the resource with version timestamp    |
+| `iiif_manifest`  | URL of the IIIF manifest (parents only)       |
 
 Links in formatted text become Markdown links, `[label](url)`. In multi-value fields, plain values come before links.
+
+### ARK and IIIF columns
+
+The export adds three columns to the CSV and JSON files:
+
+- `ark`: the persistent ARK of the record at DaSCH.
+- `ark_version`: the ARK of the current version of the record.
+- `iiif_manifest`: the URL of the IIIF Presentation manifest. Only parent records have this column filled.
+
+The columns are empty when DaSCH gives no value. Item pages hide an empty row.
+Each manifest is a IIIF Presentation 3.0 JSON file. It lists the viewable images of the parent and its children.
+Open the manifest URL in a IIIF viewer, or use the IIIF logo on the item page.
 
 ### Media URLs
 

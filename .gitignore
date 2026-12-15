@@ -19,6 +19,7 @@ Gemfile.lock
 # objects/
 # PDF thumbnails rendered by the export (collection media, not source code)
 objects/thumbs/
+objects/manifests/
 
 # Ignore node_modules directory to avoid committing binary files
 node_modules/

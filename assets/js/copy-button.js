@@ -1,0 +1,13 @@
+// Copy the data-copy value of a button to the clipboard.
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-copy]");
+  if (!button) return;
+  navigator.clipboard.writeText(button.dataset.copy).then(() => {
+    const note = document.createElement("span");
+    note.className = "small ms-1";
+    note.setAttribute("role", "status");
+    note.textContent = button.dataset.copied;
+    button.after(note);
+    setTimeout(() => note.remove(), 2000);
+  });
+});

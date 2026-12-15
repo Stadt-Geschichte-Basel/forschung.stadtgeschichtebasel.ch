@@ -29,6 +29,32 @@
         :
       </dt>
       <dd>{{ page.url | absolute_url }}#{{ child.objectid }}</dd>
+      {% if child.ark != blank %}
+        <dt>
+          {{
+            site.data.translations._includes.item.child['citation-box.html'].ark[site.lang]
+            | default: 'Persistent Identifier (ARK)'
+          -}}
+          :
+        </dt>
+        <dd>
+          <a href="{{ child.ark }}">{{ child.ark }}</a>
+          {% include helpers/copy-button.html text=child.ark %}
+        </dd>
+      {% endif %}
+      {% if child.ark_version != blank %}
+        <dt>
+          {{
+            site.data.translations._includes.item.child['citation-box.html']['ark-version'][site.lang]
+            | default: 'This Version (ARK)'
+          -}}
+          :
+        </dt>
+        <dd>
+          <a href="{{ child.ark_version }}">{{ child.ark_version }}</a>
+          {% include helpers/copy-button.html text=child.ark_version %}
+        </dd>
+      {% endif %}
     </dl>
   </div>
 </div>

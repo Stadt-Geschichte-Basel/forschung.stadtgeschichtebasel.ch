@@ -26,6 +26,48 @@
         :
       </dt>
       <dd>{{ page.url | absolute_url }}</dd>
+      {% if page.ark != blank %}
+        <dt>
+          {{
+            site.data.translations._includes.item['citation-box.html'].ark[site.lang]
+            | default: 'Persistent Identifier (ARK)'
+          -}}
+          :
+        </dt>
+        <dd>
+          <a href="{{ page.ark }}">{{ page.ark }}</a>
+          {% include helpers/copy-button.html text=page.ark %}
+        </dd>
+      {% endif %}
+      {% if page.ark_version != blank %}
+        <dt>
+          {{
+            site.data.translations._includes.item['citation-box.html']['ark-version'][site.lang]
+            | default: 'This Version (ARK)'
+          -}}
+          :
+        </dt>
+        <dd>
+          <a href="{{ page.ark_version }}">{{ page.ark_version }}</a>
+          {% include helpers/copy-button.html text=page.ark_version %}
+        </dd>
+      {% endif %}
+      {% if page.iiif_manifest != blank %}
+        <dt>
+          {{
+            site.data.translations._includes.item['citation-box.html']['iiif-manifest'][site.lang]
+            | default: 'IIIF Manifest'
+          -}}
+          :
+        </dt>
+        <dd>
+          <a href="{{ page.iiif_manifest }}?manifest={{ page.iiif_manifest }}">
+            <img src="{{ '/assets/img/iiif-logo.svg' | relative_url }}" alt="IIIF-Manifest" height="20">
+          </a>
+          <a href="{{ page.iiif_manifest }}">{{ page.iiif_manifest }}</a>
+          {% include helpers/copy-button.html text=page.iiif_manifest %}
+        </dd>
+      {% endif %}
     </dl>
   </div>
 </div>
