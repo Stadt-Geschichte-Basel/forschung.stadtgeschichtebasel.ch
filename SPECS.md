@@ -1,9 +1,5 @@
 # SPECS: DaSCH ARK identifiers and IIIF manifests
 
-Specification for issue
-[#297](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/issues/297).
-Status: draft for review. Evidence date: 2026-12-15.
-
 ## 1. Summary
 
 The export script `.github/workflows/process_data.py` gets three new columns:
@@ -44,7 +40,8 @@ A probe of the anonymous DSP-API for project `0856` on 2026-12-15 found these fa
 - `knora-api:fileValueAsUrl` contains `:443`, but the `id` in `info.json` does not.
   The existing function `iiif_base()` removes `:443`. Manifests must use that form.
 - Each still-image file value has `stillImageFileValueHasDimX` and
-  `stillImageFileValueHasDimY`. These values agree with `info.json`.
+  `stillImageFileValueHasDimY`. For the one image the probe checked, these values agree
+  with `info.json`.
 - `iiif.dasch.swiss` sends CORS headers. The site sends
   `access-control-allow-origin: *` for its JSON files.
 
@@ -204,12 +201,12 @@ Manifest properties:
 | ------------------- | --------------------------------------------------------------------------------------- |
 | `@context`          | `http://iiif.io/api/presentation/3/context.json`                                        |
 | `label`             | `{"de": [parent.title]}`                                                                |
-| `summary`           | `{"de": [parent.description]}`, if not empty                                            |
+| `summary`           | `{"de": [parent.description]}`, if not empty. Apply the value rules below.              |
 | `metadata`          | parent fields from the list below                                                       |
 | `requiredStatement` | label `Rechte`, value: the different `rights` texts of the canvases, joined with `<br>` |
 | `rights`            | the `license` of the canvases, if all canvases have the same valid URI                  |
 | `homepage`          | `{SITE_URL}/items/{parent}.html`, `type: Text`, `format: text/html`                     |
-| `thumbnail`         | `{service of the first image}/full/!300,300/0/default.jpg` with its service             |
+| `thumbnail`         | `image_thumb` of the first canvas child. `iiif_size()` makes this size safe.            |
 | `provider`          | Stadt.Geschichte.Basel, `type: Agent`, homepage `https://stadtgeschichtebasel.ch/`      |
 | `items`             | one canvas for each image                                                               |
 
@@ -251,8 +248,13 @@ Value rules:
   `<a href="url">text</a>`. IIIF allows the `a` and `br` tags.
 - Show the ARK as a link.
 
-A valid license URI starts with `http://creativecommons.org/`,
-`https://creativecommons.org/` or `http://rightsstatements.org/vocab/`.
+The IIIF validator schema (`schema/iiif_3_0.json` in `IIIF/presentation-validator`)
+accepts only `http://creativecommons.org/licenses/`,
+`http://creativecommons.org/publicdomain/` and `http://rightsstatements.org/vocab/`.
+All CC URIs in the license list use `https`. Thus `build_manifest()` must change
+`https://creativecommons.org/` to `http://creativecommons.org/` in `rights`. The
+`license` column keeps the `https` form. A license URI is valid if it matches one of
+the three prefixes after this change.
 
 A complete example for a parent with one image:
 
@@ -500,10 +502,7 @@ Add these tests to `tests/test_process_data.py`. Add `arkUrl` and `versionArkUrl
    The ARK goes to DaSCH, not to this site. This spec keeps the page URL.
 2. **Re-import on DaSCH.** A new import gives new UUIDs and new ARKs. The export then
    writes the new ARKs, and old ARKs can break. Only DaSCH can prevent this.
-3. **CC URI form.** The license list uses `https://creativecommons.org/...`. The IIIF
-   validator can expect `http://`. If it reports an error, change `https` to `http` in
-   `build_manifest()` for CC URIs only.
-4. **DaSCH manifests.** dsp-api PR #4408 adds an IIIF image service property. If DaSCH
+3. **DaSCH manifests.** dsp-api PR #4408 adds an IIIF image service property. If DaSCH
    later serves manifests for `linkToParentObject` structures, replace section 5.4 with
    a link to them.
 
