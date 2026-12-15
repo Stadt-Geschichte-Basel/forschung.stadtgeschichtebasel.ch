@@ -45,16 +45,19 @@ jobs:
         with:
           name: sgb-metadata-csv
           path: _data/sgb-metadata-csv.csv
+          retention-days: 90
       - name: Upload sgb-metadata-json.json
         uses: actions/upload-artifact@v5
         with:
           name: sgb-metadata-json
           path: _data/sgb-metadata-json.json
+          retention-days: 90
       - name: Upload objects folder
         uses: actions/upload-artifact@v5
         with:
           name: objects
           path: objects
+          retention-days: 90
 
   build:
     needs: data-processing

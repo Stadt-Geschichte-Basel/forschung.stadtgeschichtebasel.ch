@@ -291,7 +291,7 @@ The job `build` downloads them and builds the site.
 It uploads the rendered site as the artifact `github-pages`.
 
 GitHub keeps all four artifacts for 90 days.
-The workflow sets this period for `github-pages`; the default is one day.
+The workflow sets this period for all four artifacts.
 After the final deploy, download the artifacts of that run within 90 days:
 
 ```bash
