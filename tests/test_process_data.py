@@ -568,6 +568,40 @@ def test_metadata_value_html() -> None:
     assert p.join_values(["a", "<span>b</span>"]) == "<span>a<br/>b</span>"
 
 
+def test_html_value_drops_unsafe_link_schemes() -> None:
+    assert p.html_value("[L](javascript:alert(1))") == "<span>L</span>"
+    assert p.html_value("[L](JaVaScRiPt:alert(1))") == "<span>L</span>"
+    assert p.html_value("[L](data:text/html,x)") == "<span>L</span>"
+    assert p.html_value("[L](java\tscript:x)") == "[L](java\tscript:x)"
+    assert p.html_value("[M](mailto:a@x.org)") == '<span><a href="mailto:a@x.org">M</a></span>'
+    assert p.html_value("[R](/items/a.html#b)") == '<span><a href="/items/a.html#b">R</a></span>'
+    assert p.html_value("[Q](https://x.org/?a=1&b=2)") == (
+        '<span><a href="https://x.org/?a=1&amp;b=2">Q</a></span>'
+    )
+
+
+def test_save_manifests_keeps_other_files(tmp_path: Path) -> None:
+    target = tmp_path / "objects"
+    (target / "thumbs").mkdir(parents=True)
+    (target / "thumbs" / "a.jpg").write_text("x")
+    (target / "old.json").write_text("{}")
+    (tmp_path / "objects.tmp").mkdir()
+    p.save_manifests({"new": {"id": 1}}, str(target), protected=())
+    assert sorted(f.name for f in target.iterdir()) == ["new.json", "thumbs"]
+    assert (target / "thumbs" / "a.jpg").exists()
+    assert (tmp_path / "objects.tmp").exists()
+    assert [f.name for f in tmp_path.iterdir() if f.name.startswith(".manifests-")] == []
+
+
+def test_save_manifests_rejects_overlap_with_thumbnails(tmp_path: Path) -> None:
+    thumbs = tmp_path / "objects" / "thumbs"
+    thumbs.mkdir(parents=True)
+    for target in (tmp_path / "objects", thumbs):
+        with pytest.raises(ValueError):
+            p.save_manifests({"new": {}}, str(target), protected=(str(thumbs),))
+    assert thumbs.exists()
+
+
 def test_save_manifests_removes_stale(tmp_path: Path) -> None:
     (tmp_path / "old.json").write_text("{}")
     p.save_manifests({"new": {"id": "ä"}}, str(tmp_path))
