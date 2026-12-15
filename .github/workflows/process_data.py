@@ -13,6 +13,7 @@ import json
 import logging
 import os
 import re
+import shutil
 import time
 import unicodedata
 import xml.etree.ElementTree as ET
@@ -39,7 +40,7 @@ THUMBS_DIR = os.getenv("THUMBS_DIR", "objects/thumbs")
 SITE_URL = os.getenv("SITE_URL", "https://forschung.stadtgeschichtebasel.ch").rstrip(
     "/"
 )
-MANIFESTS_DIR = os.getenv("MANIFESTS_DIR", "objects/manifests")
+MANIFESTS_DIR = os.getenv("MANIFESTS_DIR", "objects/manifests").strip("/")
 ARK_PREFIX = f"https://ark.dasch.swiss/ark:/72163/1/{DSP_PROJECT_SHORTCODE}/"
 PDF_THUMB_SIZE = 800
 
@@ -90,10 +91,9 @@ MANIFEST_METADATA = (
     ("type", "Typ"),
     ("language", "Sprache"),
 )
-LICENSE_PREFIXES = (
-    "http://creativecommons.org/licenses/",
-    "http://creativecommons.org/publicdomain/",
-    "http://rightsstatements.org/vocab/",
+LICENSE_URI = re.compile(
+    r"http://creativecommons\.org/(licenses/[a-z-]+/[0-9.]+|publicdomain/(mark|zero)/1\.0)/"
+    r"|http://rightsstatements\.org/vocab/[A-Za-z-]+/1\.0/"
 )
 PROVIDER_URL = "https://stadtgeschichtebasel.ch/"
 PLACEHOLDER_IMAGE_PATHS = {
@@ -556,7 +556,7 @@ def iiif_rights(licenses: set[str]) -> str:
     uri = next(iter(licenses)).replace(
         "https://creativecommons.org/", "http://creativecommons.org/"
     )
-    return uri if uri.startswith(LICENSE_PREFIXES) else ""
+    return uri if LICENSE_URI.fullmatch(uri) else ""
 
 
 def build_manifest(
@@ -568,10 +568,11 @@ def build_manifest(
     """
     if not images:
         return None
-    manifest_id = f"{SITE_URL}/objects/manifests/{parent['objectid']}.json"
+    base = f"{SITE_URL}/{MANIFESTS_DIR}"
+    manifest_id = f"{base}/{parent['objectid']}.json"
     canvases = []
     for child, service, width, height in images:
-        canvas_id = f"{SITE_URL}/objects/manifests/{parent['objectid']}/canvas/{child['objectid']}"
+        canvas_id = f"{base}/{parent['objectid']}/canvas/{child['objectid']}"
         canvas: JsonObject = {
             "id": canvas_id,
             "type": "Canvas",
@@ -661,15 +662,20 @@ def build_manifest(
 
 
 def save_manifests(manifests: dict[str, JsonObject], directory: str) -> None:
-    """Replaces all manifest files in a directory. Stops on a write error."""
+    """Replaces all manifest files in a directory. Stops on a write error.
+
+    Writes to a temporary directory first, so a failure keeps the old files.
+    """
     path = Path(directory)
-    path.mkdir(parents=True, exist_ok=True)
-    for stale in path.glob("*.json"):
-        stale.unlink()
+    temp = path.with_name(f"{path.name}.tmp")
+    shutil.rmtree(temp, ignore_errors=True)
+    temp.mkdir(parents=True)
     for objectid, manifest in manifests.items():
-        (path / f"{objectid}.json").write_text(
+        (temp / f"{objectid}.json").write_text(
             json.dumps(manifest, ensure_ascii=False), encoding="utf-8"
         )
+    shutil.rmtree(path, ignore_errors=True)
+    temp.rename(path)
 
 
 def natural_key(text: str) -> list[int | str]:

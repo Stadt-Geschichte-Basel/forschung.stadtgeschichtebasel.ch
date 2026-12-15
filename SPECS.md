@@ -185,13 +185,13 @@ Add `build_manifest(parent: Record, images: list[tuple[Record, str, int, int]]) 
 
 Identifiers:
 
-| Resource        | `id`                                                   |
-| --------------- | ------------------------------------------------------ |
-| Manifest        | `{SITE_URL}/objects/manifests/{parent}.json`           |
-| Canvas          | `{SITE_URL}/objects/manifests/{parent}/canvas/{child}` |
-| Annotation page | canvas id + `/page`                                    |
-| Annotation      | canvas id + `/page/image`                              |
-| Image body      | `{service}/full/max/0/default.jpg`                     |
+| Resource        | `id`                                                 |
+| --------------- | ---------------------------------------------------- |
+| Manifest        | `{SITE_URL}/{MANIFESTS_DIR}/{parent}.json`           |
+| Canvas          | `{SITE_URL}/{MANIFESTS_DIR}/{parent}/canvas/{child}` |
+| Annotation page | canvas id + `/page`                                  |
+| Annotation      | canvas id + `/page/image`                            |
+| Image body      | `{service}/full/max/0/default.jpg`                   |
 
 Canvas ids are not resolvable. IIIF Presentation 3.0 allows this.
 
@@ -242,10 +242,12 @@ Leave out empty fields.
 
 Value rules:
 
-- Join list values with `<br>`.
+- Join list values with `<br/>`. Change a newline to `<br/>`.
 - Change `&#59` back to `;`. `multi_text()` adds this escape for the CSV only.
 - Escape `<`, `>` and `&` in the text. Then change Markdown links `[text](url)` to
   `<a href="url">text</a>`. IIIF allows the `a` and `br` tags.
+- IIIF reads a value as HTML only if it is well-formed XML that starts with `<`. Thus wrap a value
+  that has markup or an escape in one `<span>`. Leave plain values as they are.
 - Show the ARK as a link.
 
 The IIIF validator schema (`schema/iiif_3_0.json` in `IIIF/presentation-validator`)
@@ -254,7 +256,9 @@ accepts only `http://creativecommons.org/licenses/`,
 All CC URIs in the license list use `https`. Thus `build_manifest()` must change
 `https://creativecommons.org/` to `http://creativecommons.org/` in `rights`. The
 `license` column keeps the `https` form. A license URI is valid if it matches one of
-the three prefixes after this change.
+the supported forms after this change: `licenses/<code>/<version>/` and
+`publicdomain/mark|zero/1.0/` of Creative Commons, or `vocab/<code>/1.0/` of
+RightsStatements.org.
 
 A complete example for a parent with one image:
 
@@ -361,8 +365,8 @@ The example leaves out `thumbnail` and most metadata to keep it short.
 3. After the children of a parent are sorted, call `build_manifest()`.
 4. If it returns a manifest, set `iiif_manifest` of the parent record to the manifest
    `id`. Otherwise set an empty string.
-5. Add `save_manifests(manifests, directory)`. It deletes all `*.json` files in the
-   directory, then writes one file for each manifest. Use `ensure_ascii=False`.
+5. Add `save_manifests(manifests, directory)`. It writes one file for each manifest to a
+   temporary directory. Then it replaces the old directory, so a failed write keeps the old files. Use `ensure_ascii=False`.
 6. In `main()`, call `save_manifests()` after `build_records()` and before
    `save_to_files()`.
 
@@ -397,7 +401,7 @@ Change `_includes/item/citation-box.html` (parent pages). Add these rows after
 | IIIF-Manifest                    | IIIF logo with link, manifest URL as link, copy button |
 
 Change `_includes/item/child/citation-box.html` (child modals) in the same way, with
-`child.ark` and `child.ark_version`. Child modals show no manifest row.
+`child.ark` and `child.ark_version`. Child modals of images show the manifest row of the parent.
 
 Rules for the links:
 
@@ -477,7 +481,7 @@ Add these tests to `tests/test_process_data.py`. Add `arkUrl` and `versionArkUrl
 ### 7.3 Checks after deploy
 
 1. Open three manifest URLs in Mirador and Universal Viewer.
-2. Send `curl -sI` to five ARKs. Each must give `302`, then `200`.
+2. Send `curl -sIL` to five ARKs. Each must give `302`, then `200` after the redirect.
 3. Download `/assets/data/metadata.csv` and `/assets/data/metadata.json`. Make sure
    that the three columns are there.
 

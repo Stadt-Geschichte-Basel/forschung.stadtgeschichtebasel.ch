@@ -548,6 +548,7 @@ def test_manifest_rights() -> None:
     )
     assert p.iiif_rights({"http://rightsstatements.org/vocab/InC/1.0/"})
     assert p.iiif_rights({"http://rightsstatements.org/vocab/InC/1.0/", "x"}) == ""
+    assert p.iiif_rights({"http://creativecommons.org/licenses/nope"}) == ""
     assert p.iiif_rights({"not a uri"}) == ""
     assert p.iiif_rights({""}) == ""
 
@@ -566,6 +567,13 @@ def test_save_manifests_removes_stale(tmp_path: Path) -> None:
     p.save_manifests({"new": {"id": "ä"}}, str(tmp_path))
     assert [f.name for f in tmp_path.iterdir()] == ["new.json"]
     assert "ä" in (tmp_path / "new.json").read_text(encoding="utf-8")
+
+
+def test_save_manifests_keeps_old_files_on_error(tmp_path: Path) -> None:
+    (tmp_path / "old.json").write_text("{}")
+    with pytest.raises(TypeError):
+        p.save_manifests({"new": {"id": object()}}, str(tmp_path))
+    assert (tmp_path / "old.json").exists()
 
 
 def test_csv_columns_order() -> None:
