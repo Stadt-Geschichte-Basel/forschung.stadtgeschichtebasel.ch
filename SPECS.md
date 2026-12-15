@@ -444,22 +444,22 @@ makes them for each deploy.
 Add these tests to `tests/test_process_data.py`. Add `arkUrl` and `versionArkUrl` to
 `tests/fixtures/dsp_resources.json`, with values copied from the live API.
 
-| Test                                         | Expected result                                                 |
-| -------------------------------------------- | --------------------------------------------------------------- |
-| `test_ark_urls_read_from_api`                | Both columns hold the API values                                |
-| `test_missing_ark_stops_export`              | `ValueError`                                                    |
-| `test_wrong_ark_prefix_stops_export`         | `ValueError`                                                    |
-| `test_missing_version_ark_is_empty`          | `ark_version == ""`                                             |
-| `test_manifest_single_image`                 | Required keys, `ImageService3`, no `:443`, dimensions           |
-| `test_manifest_canvas_order`                 | `m1_2` comes before `m1_10`                                     |
-| `test_restricted_image_has_no_canvas`        | An `RV` image and a hidden image give no canvas                 |
-| `test_parent_without_images_has_no_manifest` | `None`, empty `iiif_manifest`                                   |
-| `test_image_without_dimensions_skipped`      | No canvas, one warning                                          |
-| `test_manifest_rights`                       | Same URIs give `rights`. Different or invalid URIs give none.   |
-| `test_metadata_value_html`                   | Markdown link becomes `<a>`, `&#59` becomes `;`, `<` is escaped |
-| `test_save_manifests_removes_stale`          | Old files are deleted                                           |
-| `test_csv_columns_order`                     | The three columns come last                                     |
-| `test_manifest_urls_match_files`             | Each `iiif_manifest` value has a written file                   |
+| Test                                         | Expected result                                                             |
+| -------------------------------------------- | --------------------------------------------------------------------------- |
+| `test_ark_urls_read_from_api`                | Both columns hold the API values                                            |
+| `test_missing_ark_stops_export`              | `ValueError`                                                                |
+| `test_wrong_ark_prefix_stops_export`         | `ValueError`                                                                |
+| `test_missing_version_ark_is_empty`          | `ark_version == ""`                                                         |
+| `test_manifest_single_image`                 | Required keys, `ImageService3`, no `:443`, dimensions                       |
+| `test_manifest_canvas_order`                 | `m1_2` comes before `m1_10`                                                 |
+| `test_restricted_image_has_no_canvas`        | An `RV` image and a hidden image give no canvas                             |
+| `test_parent_without_images_has_no_manifest` | `None`, empty `iiif_manifest`                                               |
+| `test_image_without_dimensions_skipped`      | No canvas, one warning                                                      |
+| `test_manifest_rights`                       | Same URIs give `rights`, CC as `http`. Different or invalid URIs give none. |
+| `test_metadata_value_html`                   | Markdown link becomes `<a>`, `&#59` becomes `;`, `<` is escaped             |
+| `test_save_manifests_removes_stale`          | Old files are deleted                                                       |
+| `test_csv_columns_order`                     | The three columns come last                                                 |
+| `test_manifest_urls_match_files`             | Each `iiif_manifest` value has a written file                               |
 
 ### 7.2 Checks before merge
 
