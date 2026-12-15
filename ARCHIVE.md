@@ -45,7 +45,9 @@ They do not contain the packages.
 
 ### Data archive
 
-The data archive holds the generated data and the rendered site.
+The data archive is complete. It holds the whole rendered site, all generated data and all public PDF files.
+Build it from the CI artifacts of the final deploy run.
+Do not build it on a local machine. A local build can differ from the defined software state (Ruby, gems, Python).
 Attach it to the GitHub release of the same tag, as a separate file (for example `sgb-data-archive.tar.gz` with its `SHA256SUMS`).
 The Git tag and its source zip stay source-only.
 Zenodo archives only the source zip of a GitHub release. It does not archive release assets.
@@ -56,15 +58,16 @@ The data archive has this layout:
 
 ```text
 sgb-data-archive/
-  PROVENANCE.txt            source commit, creation time, DaSCH project
+  PROVENANCE.txt            source commit, deploy run, creation time, DaSCH project
   SHA256SUMS                checksums of all other files
   _data/
     sgb-metadata-csv.csv    export, one row per record
     sgb-metadata-json.json  same export as JSON
   objects/
     manifests/*.json        IIIF manifests, one per parent record
-    thumbs/*.jpg            first page of public PDFs (page 1, 800 px)
-  _site/                    rendered site (JEKYLL_ENV=production)
+    thumbs/*.jpg            first page of each public PDF (page 1, 800 px)
+    pdf/<objectid>.pdf      original of each public PDF, from DaSCH
+  _site/                    complete rendered site (artifact github-pages)
 ```
 
 The minimum file set to rebuild the site is:
@@ -75,80 +78,82 @@ The minimum file set to rebuild the site is:
 4. `objects/thumbs/` (without it, the PDF previews are missing).
 
 The minimum to inspect the site is `_site/` alone.
-The size on 15 December 2026 was 128 MB (41 MB compressed).
-`_site/` is 105 MB of this.
+The PDF originals are not part of the site. The site links to them on DaSCH.
+Without `objects/pdf/`, the PDF links stop working when DaSCH closes.
 
 ### Rule for in-copyright media
 
-Do not add in-copyright media to any archive.
+Do not add snapshots of in-copyright images to any archive.
 Records of in-copyright images that are metadata-only on DaSCH keep the placeholder `assets/img/placeholder.svg`.
 Do not replace the placeholder with a snapshot.
 
-`objects/thumbs/` holds only page-1 renders of PDFs that anonymous users may download from DaSCH.
+`objects/thumbs/` holds page-1 renders of PDFs that anonymous users may download from DaSCH.
 It holds no image from `iiif.dasch.swiss`.
-On 15 December 2026 it held 217 files.
-Four of them belong to PDFs with the rights statement `InC` ("In Copyright, Stadt.Geschichte.Basel").
-The script below removes these four from the data archive and from the copy of `_site/` in it.
-The live site still shows them.
-A site rebuilt from the data archive shows a broken preview for these four PDFs.
-To keep them, delete the Python filter from the script.
+The archive keeps all of them, also the four of PDFs with the rights statement `InC` ("In Copyright, Stadt.Geschichte.Basel").
+The project owns the rights of these four. Remove them if this changes.
+`objects/pdf/` holds only PDFs with a public `object_location`.
+It holds no file that DaSCH withholds from anonymous users.
 
 ## Create the data archive
 
-Run these commands in the source tree after the final export and build.
-The export and the build must use the same data.
+Run these steps after the final deploy.
+The deploy run must build the final export. Check the run first (see "Final rebuild before the archive").
+The GitHub CLI (`gh`), Python 3 (standard library only) and `sha256sum` or `shasum` are the only tools needed.
 
 ```bash
-npm run populate
-JEKYLL_ENV=production bundle exec jekyll build
-```
+RUN=0000000000  # replace with the run ID of the final deploy: gh run list --workflow jekyll.yml
+REPO=Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch
+OUT=sgb-data-archive
+rm -rf ci "$OUT" && gh run download "$RUN" --repo "$REPO" --dir ci
 
-Then run this script from the repository root.
-It writes the archive to the parent folder, outside the source tree.
-It needs Python 3 (standard library only) and `shasum`.
+mkdir -p "$OUT/_data" "$OUT/_site"
+cp ci/sgb-metadata-csv/sgb-metadata-csv.csv ci/sgb-metadata-json/sgb-metadata-json.json "$OUT/_data/"
+cp -R ci/objects "$OUT/objects"
+rm -f "$OUT/objects/README.md"
+tar -xf ci/github-pages/artifact.tar -C "$OUT/_site"
 
-```bash
-OUT=../sgb-data-archive
-mkdir -p "$OUT/_data" "$OUT/objects"
-cp _data/sgb-metadata-csv.csv _data/sgb-metadata-json.json "$OUT/_data/"
-cp -R objects/manifests objects/thumbs "$OUT/objects/"
-cp -R _site "$OUT/_site"
 python3 - "$OUT" <<'EOF'
 import csv
 import sys
+import urllib.request
 from pathlib import Path
 
 out = Path(sys.argv[1])
-with open("_data/sgb-metadata-csv.csv", encoding="utf-8", newline="") as handle:
-    rows = list(csv.DictReader(handle))
-names = {
-    Path(row["image_thumb"]).name
-    for row in rows
-    if row["image_thumb"].startswith("objects/thumbs/")
-    and (
-        "rightsstatements.org/vocab/InC" in row["license"]
-        or "in copyright" in row["rights"].lower()
-    )
-}
-for name in sorted(names):
-    for folder in ("objects/thumbs", "_site/objects/thumbs"):
-        (out / folder / name).unlink(missing_ok=True)
-print(f"Removed {len(names)} thumbnails of in-copyright records")
+target = out / "objects" / "pdf"
+target.mkdir(parents=True, exist_ok=True)
+with open(out / "_data" / "sgb-metadata-csv.csv", encoding="utf-8", newline="") as handle:
+    rows = [
+        row
+        for row in csv.DictReader(handle)
+        if row["format"] == "application/pdf" and row["object_location"]
+    ]
+for row in rows:
+    data = urllib.request.urlopen(row["object_location"], timeout=120).read()
+    if not data.startswith(b"%PDF"):
+        raise SystemExit(f"Not a PDF: {row['objectid']}")
+    (target / f"{row['objectid']}.pdf").write_bytes(data)
+print(f"Saved {len(rows)} PDFs")
 EOF
+
 {
-  echo "source commit: $(git rev-parse HEAD)"
+  echo "deploy run: $(gh run view "$RUN" --repo "$REPO" --json url,headSha,createdAt --jq '.url + " " + .headSha + " " + .createdAt')"
   echo "created: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
   echo "DaSCH project: 0856"
 } > "$OUT/PROVENANCE.txt"
-(cd "$OUT" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 shasum -a 256 > SHA256SUMS)
-tar -czf "$OUT.tar.gz" -C "$(dirname "$OUT")" "$(basename "$OUT")"
+SUM=$(command -v sha256sum || echo "shasum -a 256")
+(cd "$OUT" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 $SUM > SHA256SUMS)
+tar -czf "$OUT.tar.gz" "$OUT"
 ```
+
+Compare the number of files in `objects/thumbs/` and `objects/pdf/` with the PDF rows of the CSV.
+The export makes one thumbnail for each public PDF. Both folders must hold the same number of files.
+macOS `tar` adds `._*` files. Set `COPYFILE_DISABLE=1` before the last command on macOS.
 
 Check the archive in the folder that holds `sgb-data-archive.tar.gz`, after the copy to its final place:
 
 ```bash
 mkdir check && tar -xzf sgb-data-archive.tar.gz -C check
-(cd check/sgb-data-archive && shasum -a 256 -c SHA256SUMS | grep -v ': OK')
+(cd check/sgb-data-archive && (sha256sum -c SHA256SUMS 2>/dev/null || shasum -a 256 -c SHA256SUMS) | grep -v ': OK')
 ```
 
 The second command must print nothing.
@@ -278,9 +283,9 @@ Rebuild the site after the DaSCH Figures references are updated.
 The exports hold the references as they were at the last export.
 
 1. Update the Figures references in DaSCH (see the comment in issue #279 and sgb-figures#33).
-2. Run the export again (`npm run populate`) or start the deploy workflow on `main`.
-3. Build the site with `JEKYLL_ENV=production`.
-4. Create and check the data archive as described above.
+2. Start the deploy workflow on `main`. It runs the export and the production build.
+3. Wait for the deploy run to finish. Note its run ID. The archive uses exactly this run.
+4. Create and check the data archive from the artifacts of this run, as described above.
 5. Create the release for the tag. Attach the data archive and its `SHA256SUMS` as release assets.
 6. Deposit the data archive on Zenodo as well, if a second DOI is wanted. Link it to the software release.
 
@@ -313,7 +318,7 @@ On 15 December 2026, these checks ran on a clean copy of the source tree (Git `H
 - `JEKYLL_ENV=production bundle exec jekyll build` without exports. It exits with code 0 and builds no item pages.
 - The same build after `uv run tests/fixture_export.py`. It builds 9 item pages.
 - A build with the full export (2862 records, 853 manifests, 217 thumbnails). It writes 1323 item pages.
-- The data archive from the script above (213 thumbnails after the filter), unpacked into a clean source tree and rebuilt. The result matches the preserved `_site/` except for `sitemap.xml`.
+- An earlier version of the data archive script built the archive from a local build. A rebuild from it matched the preserved `_site/` except for `sitemap.xml`. The current script uses the CI artifacts instead. It has not run yet.
 - `python3 -m http.server` on the preserved `_site/`. The home page, the browse page, an item page, a manifest, a style sheet and a thumbnail returned status 200. A removed thumbnail returned 404.
 
-Not tested: `gh run download` on a real deploy run, and the CI workflow changes on GitHub.
+Not tested: the current archive script (`gh run download` on a real deploy run, the PDF download and its size), and the CI workflow changes on GitHub.
