@@ -284,6 +284,10 @@ _includes:
           en: "View on YouTube"
           es: "Ver en YouTube"
           de: "Auf YouTube ansehen"
+        dasch:
+          en: "View at DaSCH"
+          es: "Ver en DaSCH"
+          de: "Bei DaSCH ansehen"
         link-to-object:
           en: "Link to Object"
           es: "Enlace al Objeto"

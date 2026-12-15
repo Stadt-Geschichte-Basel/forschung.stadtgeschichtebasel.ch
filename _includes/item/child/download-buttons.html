@@ -39,6 +39,19 @@
       -}}
     </a>
   {%- endif -%}
+  {%- if child.display_template == 'pdf' and child.ark != blank and child.object_location != blank -%}
+    <a
+      target="_blank"
+      rel="noopener"
+      href="{{ child.ark }}"
+      class="btn btn-outline-primary d-flex align-items-center"
+    >
+      {{-
+        site.data.translations._includes.item.child['download-buttons.html'].dasch[site.lang]
+        | default: 'View at DaSCH'
+      -}}
+    </a>
+  {%- endif %}
   {%- if child.object_location and child.object_location != '' -%}
     <a
       target="_blank"
