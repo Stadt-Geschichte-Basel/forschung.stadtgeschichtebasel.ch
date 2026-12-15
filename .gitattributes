@@ -1,0 +1,5 @@
+# Lockfiles are generated. Keep LF line endings on every platform.
+# Hide them from language statistics and collapse them in diffs.
+Gemfile.lock text eol=lf linguist-generated
+package-lock.json text eol=lf linguist-generated
+uv.lock text eol=lf linguist-generated
