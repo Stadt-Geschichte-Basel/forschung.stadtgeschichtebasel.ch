@@ -14,6 +14,7 @@ import logging
 import os
 import re
 import shutil
+import tempfile
 import time
 import unicodedata
 import xml.etree.ElementTree as ET
@@ -510,6 +511,26 @@ def resource_to_record(
     return {column: record[column] for column in COLUMNS}
 
 
+SAFE_LINK_SCHEMES = ("http", "https", "mailto")
+
+
+def is_safe_link(url: str) -> bool:
+    """Returns whether a link URL is relative, an anchor, or http, https or mailto."""
+    if re.search(r"[\x00-\x20\x7f]", url):
+        return False
+    scheme = re.match(r"([^:/?#]*):", url)
+    return scheme is None or scheme.group(1).lower() in SAFE_LINK_SCHEMES
+
+
+def link_to_anchor(match: re.Match[str]) -> str:
+    """Returns an `<a>` for a Markdown link, or only its text for an unsafe URL."""
+    text, url = match.group(1), match.group(2)
+    # The URL is already escaped. `&` only starts the entities this function writes.
+    if not is_safe_link(url.replace("&amp;", "&")):
+        return text
+    return f'<a href="{url}">{text}</a>'
+
+
 def html_value(text: str) -> str:
     """Returns text for a IIIF value: escaped, with Markdown links as `<a>`.
 
@@ -521,7 +542,7 @@ def html_value(text: str) -> str:
     escaped = escaped.replace('"', "&quot;")
     # Link text may hold one level of brackets, the URL one level of parentheses.
     link = r"\[((?:[^\[\]]|\[[^\]]*\])*)\]\(((?:[^()\s]|\([^()\s]*\))*)\)"
-    html = re.sub(link, r'<a href="\2">\1</a>', escaped).replace("\n", "<br/>")
+    html = re.sub(link, link_to_anchor, escaped).replace("\n", "<br/>")
     return f"<span>{html}</span>" if html != text else html
 
 
@@ -663,21 +684,35 @@ def build_manifest(
     return manifest
 
 
-def save_manifests(manifests: dict[str, JsonObject], directory: str) -> None:
-    """Replaces all manifest files in a directory. Stops on a write error.
+def save_manifests(
+    manifests: dict[str, JsonObject],
+    directory: str,
+    protected: tuple[str, ...] = (THUMBS_DIR,),
+) -> None:
+    """Replaces the manifest files in a directory. Stops on a write error.
 
-    Writes to a temporary directory first, so a failure keeps the old files.
+    Writes to a unique staging directory first, so a failure keeps the old files.
+    Deletes only `*.json` files in the target. Rejects a target that is, or holds,
+    another output folder.
     """
-    path = Path(directory)
-    temp = path.with_name(f"{path.name}.tmp")
-    shutil.rmtree(temp, ignore_errors=True)
-    temp.mkdir(parents=True)
-    for objectid, manifest in manifests.items():
-        (temp / f"{objectid}.json").write_text(
-            json.dumps(manifest, ensure_ascii=False), encoding="utf-8"
-        )
-    shutil.rmtree(path, ignore_errors=True)
-    temp.rename(path)
+    path = Path(directory).resolve()
+    for other in protected:
+        other_path = Path(other).resolve()
+        if path == other_path or path in other_path.parents or path == Path.cwd():
+            raise ValueError(f"MANIFESTS_DIR {directory} overlaps {other}")
+    path.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(prefix=".manifests-", dir=path.parent))
+    try:
+        for objectid, manifest in manifests.items():
+            (staging / f"{objectid}.json").write_text(
+                json.dumps(manifest, ensure_ascii=False), encoding="utf-8"
+            )
+        for old in path.glob("*.json"):
+            old.unlink()
+        for new in staging.iterdir():
+            new.replace(path / new.name)
+    finally:
+        shutil.rmtree(staging, ignore_errors=True)
 
 
 def natural_key(text: str) -> list[int | str]:
