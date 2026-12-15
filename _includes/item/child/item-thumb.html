@@ -1,8 +1,21 @@
 {% comment %}
   Add a thumbnail image or icon based on format for a child item, with a object_location link (if available).
 {% endcomment %}
-{% if child.object_location and child.object_location != '' -%}
-  <a href="{{ child.object_location | relative_url }}" target="_blank" rel="noopener">
+{% assign thumb_link = child.object_location %}
+{% if child.display_template == 'pdf' and thumb_link contains '/assets/' -%}
+  {%- comment -%}
+    The ingest URL forces a download. The IIIF file URL opens the PDF in the browser.
+  {%- endcomment -%}
+  {%- assign parts = thumb_link | split: '/' -%}
+  {%- assign thumb_link = 'https://iiif.dasch.swiss/'
+    | append: parts[4]
+    | append: '/'
+    | append: parts[6]
+    | append: '.pdf/file'
+  -%}
+{%- endif %}
+{% if thumb_link and thumb_link != '' -%}
+  <a href="{{ thumb_link | relative_url }}" target="_blank" rel="noopener">
 {%- endif %}
 {% if child.image_thumb or child.image_small %}
   <img
@@ -17,4 +30,4 @@
   </svg>
   <span class="visually-hidden">{{ child.title | escape }} - {{ child.format }}</span>
 {% endif %}
-{% if child.object_location and child.object_location != '' %}</a>{% endif %}
+{% if thumb_link and thumb_link != '' %}</a>{% endif %}
