@@ -558,6 +558,12 @@ def test_metadata_value_html() -> None:
     assert value == (
         '<span><a href="https://x.org/a">A; [4]</a> &lt;b&gt;<br/>z</span>'
     )
+    assert p.html_value("[W](https://x.org/a_(b)) c") == (
+        '<span><a href="https://x.org/a_(b)">W</a> c</span>'
+    )
+    assert p.html_value('[L](https://x.org/a"b)') == (
+        '<span><a href="https://x.org/a&quot;b">L</a></span>'
+    )
     assert p.html_value("plain") == "plain"
     assert p.join_values(["a", "<span>b</span>"]) == "<span>a<br/>b</span>"
 

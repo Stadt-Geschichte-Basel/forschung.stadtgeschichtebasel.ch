@@ -518,7 +518,9 @@ def html_value(text: str) -> str:
     """
     text = text.replace("&#59", ";")
     escaped = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-    link = r"\[((?:[^\[\]]|\[[^\]]*\])*)\]\(([^)\s]*)\)"
+    escaped = escaped.replace('"', "&quot;")
+    # Link text may hold one level of brackets, the URL one level of parentheses.
+    link = r"\[((?:[^\[\]]|\[[^\]]*\])*)\]\(((?:[^()\s]|\([^()\s]*\))*)\)"
     html = re.sub(link, r'<a href="\2">\1</a>', escaped).replace("\n", "<br/>")
     return f"<span>{html}</span>" if html != text else html
 

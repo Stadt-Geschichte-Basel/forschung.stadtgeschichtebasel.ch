@@ -29,7 +29,7 @@
         :
       </dt>
       <dd>{{ page.url | absolute_url }}#{{ child.objectid }}</dd>
-      {% if child.ark != blank %}
+      {% if child.ark and child.ark != '' %}
         <dt>
           {{
             site.data.translations._includes.item.child['citation-box.html'].ark[site.lang]
@@ -42,7 +42,7 @@
           {% include helpers/copy-button.html text=child.ark %}
         </dd>
       {% endif %}
-      {% if child.ark_version != blank %}
+      {% if child.ark_version and child.ark_version != '' %}
         <dt>
           {{
             site.data.translations._includes.item.child['citation-box.html']['ark-version'][site.lang]
@@ -55,7 +55,7 @@
           {% include helpers/copy-button.html text=child.ark_version %}
         </dd>
       {% endif %}
-      {% if page.iiif_manifest != blank and child.display_template == 'image' %}
+      {% if page.iiif_manifest and page.iiif_manifest != '' and child.display_template == 'image' %}
         <dt>
           {{
             site.data.translations._includes.item.child['citation-box.html']['iiif-manifest'][site.lang]
