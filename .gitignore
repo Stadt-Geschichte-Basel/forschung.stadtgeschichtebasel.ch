@@ -14,6 +14,10 @@ vendor/
 # temporarily ignore gemfile.lock
 Gemfile.lock
 
+# Generated DaSCH exports (research data, not source code). Created by process_data.py.
+_data/sgb-metadata-csv.csv
+_data/sgb-metadata-json.json
+
 # Ignore objects directory to avoid committing binary files (other than demo files)
 # if you would like to commit your objects to github, delete the line below!
 # objects/

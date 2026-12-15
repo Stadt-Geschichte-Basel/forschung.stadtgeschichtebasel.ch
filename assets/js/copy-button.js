@@ -4,8 +4,9 @@ document.addEventListener("click", (event) => {
   if (!button) return;
   navigator.clipboard.writeText(button.dataset.copy).then(
     () => {
+      button.parentNode.querySelectorAll(".copy-note").forEach((n) => n.remove());
       const note = document.createElement("span");
-      note.className = "small ms-1";
+      note.className = "copy-note small ms-1";
       note.setAttribute("role", "status");
       note.textContent = button.dataset.copied;
       button.after(note);
