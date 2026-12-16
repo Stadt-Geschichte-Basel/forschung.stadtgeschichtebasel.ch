@@ -350,7 +350,7 @@ _includes:
       items:
         en: "Items"
         es: "Elementos"
-        de: "Objekte"
+        de: "Sammlung"
     browse-buttons.html:
       previous:
         en: "Previous"

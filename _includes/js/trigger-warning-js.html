@@ -18,5 +18,12 @@
 
     // Add event listener to the button
     document.getElementById('proceedButton').addEventListener('click', hideWarning);
+
+    // The warning opens without a trigger element. Move focus to the start of the page when it closes.
+    // Otherwise the next Tab goes to the footer. Escape also counts as a dismissal.
+    document.getElementById('triggerWarning').addEventListener('hidden.bs.modal', function () {
+      localStorage.setItem('triggerWarningDismissed', 'true');
+      document.querySelector('#skip-to-content a')?.focus();
+    });
   };
 </script>

@@ -53,6 +53,9 @@
                 <a
                   class="nav-link{% if page.url == nav.stub %} active{% endif %}"
                   href="{{ nav.stub | relative_url }}"
+                  {% if page.url == nav.stub %}
+                    aria-current="page"
+                  {% endif %}
                 >
                   {{- nav.display_name -}}
                 </a>

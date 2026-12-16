@@ -14,7 +14,10 @@
     },
     "aria": {
         "sortAscending": ": aktivieren, um Spalte aufsteigend zu sortieren",
-        "sortDescending": ": aktivieren, um Spalte absteigend zu sortieren"
+        "sortDescending": ": aktivieren, um Spalte absteigend zu sortieren",
+        "orderable": ": aktivieren, um zu sortieren",
+        "orderableReverse": ": aktivieren, um die Sortierung umzukehren",
+        "orderableRemove": ": aktivieren, um die Sortierung zu entfernen"
     },
     "select": {
         "rows": {
