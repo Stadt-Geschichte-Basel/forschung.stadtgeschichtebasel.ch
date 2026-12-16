@@ -304,13 +304,23 @@ It fails when the build has no item pages.
 
 ## What was tested
 
-On 15 December 2026, these checks ran on a clean copy of the source tree (Git `HEAD` plus the working-tree changes, without exports):
+Date: 16 December 2026. Computer: macOS, Apple silicon. Container: `ruby:3.3.14` on `aarch64`.
 
-- The Docker rebuild steps above, word for word, on `ruby:3.3.14` for `aarch64` and `x86_64` (frozen lock file). Both builds exit with code 0 and write 1323 item pages. The lock file stayed unchanged.
-- `JEKYLL_ENV=production bundle exec jekyll build` without exports. It exits with code 0 and builds no item pages.
-- The same build after `uv run tests/fixture_export.py`. It builds 9 item pages.
-- A build with the full export (2862 records, 853 manifests, 217 thumbnails). It writes 1323 item pages.
-- An earlier version of the archive script built the archive from a local build. A rebuild from it matched the preserved `_site/` except for `sitemap.xml`.
-- `python3 -m http.server` on the preserved `_site/`. The home page, the browse page, an item page, a manifest, a style sheet and a thumbnail returned status 200. A removed thumbnail returned 404.
+Tested locally:
 
-Not tested: the release workflow on GitHub, and the CI workflow changes on GitHub. On 15 December 2026, a local run of the archive script made a 929 MB file (the PDF originals are 882 MB of it). GitHub allows 2 GiB for each release asset.
+- The archive script in the container, with the real export (2862 records) and a production build with the frozen lock file. It wrote a 928 MB archive with 217 PDFs and 217 thumbnails. It printed "Wrote and checked".
+- The external checksum, the unpacked archive and the 5466 internal checksums. All were OK.
+- `ARCHIVE.md` in the archive is identical to the file in the repository.
+- Failure handling: the script stops with exit code 1 when `_site/index.html` is missing. A changed file in the unpacked archive fails `SHA256SUMS`. A changed archive fails the `.sha256` file.
+- `python3 -m http.server` on the unpacked `_site/`: the home page, the browse page, an item page, a manifest and a thumbnail returned status 200. A thumbnail that does not exist returned 404.
+- The rebuild steps above on `ruby:3.3.14`, from a clean copy of the committed source plus `_data/`, `objects/manifests/` and `objects/thumbs/` of the archive. The build exited with code 0. Only `sitemap.xml` differed from the preserved `_site/` (the `lastmod` dates).
+- `uv run pytest` (59 tests) and `npm run check`. Both passed.
+- The workflow file with `actionlint`. It reported no problem.
+- Earlier tests (15 December 2026): the Docker rebuild on `aarch64` and `x86_64` (1323 item pages with the full export), the build without export (no item pages) and the build with the fixture export (9 item pages).
+
+Not tested:
+
+- The release workflow on GitHub: the trigger on a published release, the skip of a pre-release, a re-run, the checkout of the tag and `gh release upload`. Only a published release starts it.
+- The export step in the workflow with `uv run --locked`. The local run used the export that was already in the tree.
+- The size limit on GitHub. The archive has 928 MB. GitHub allows 2 GiB for each release asset.
+- The collective Zenodo deposit. It happens by hand at project closure.
