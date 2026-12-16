@@ -4,7 +4,7 @@
 {% assign copy_tr = site.data.translations._includes.item['citation-box.html'] %}
 <button
   type="button"
-  class="btn btn-sm btn-outline-secondary ms-1 py-0"
+  class="btn btn-sm btn-outline-primary ms-1 py-0"
   data-copy="{{ include.text | escape }}"
   data-copied="{{ copy_tr.copied[site.lang] | default: 'Kopiert' | escape }}"
   aria-label="{{ copy_tr.copy[site.lang] | default: 'Kopieren' | escape }}"
