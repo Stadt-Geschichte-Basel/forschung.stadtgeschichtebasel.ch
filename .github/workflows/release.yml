@@ -1,16 +1,12 @@
-name: Attach data archive to release
+name: Attach website archive to release
 
-# Build the data archive only when a release is published.
+# Build the research website archive when a final release is published (not a pre-release).
 # The archive holds the complete rendered site, the exports, the manifests and the PDFs.
-# Zenodo archives only the source zip. This workflow does not change it.
+# To repeat a failed run, use "Re-run" on the workflow run in the Actions tab.
+# Zenodo archives only the source zip. This workflow does not change it. See ARCHIVE.md.
 on:
   release:
     types: [published]
-  workflow_dispatch:
-    inputs:
-      tag:
-        description: Release tag to build and attach to
-        required: true
 
 permissions:
   contents: write
@@ -20,15 +16,18 @@ env:
   DSP_PROJECT_SHORTCODE: '0856'
   DSP_ONTOLOGY_NAME: SGB
   DSP_INGEST_URL: https://ingest.dasch.swiss
-  TAG: ${{ github.event.release.tag_name || inputs.tag }}
+  RELEASE_TAG: ${{ github.event.release.tag_name }}
+  # Install the gems of Gemfile.lock only
+  BUNDLE_FROZEN: 'true'
 
 jobs:
-  data-archive:
+  website-archive:
+    if: ${{ !github.event.release.prerelease }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ env.RELEASE_TAG }}
       - uses: astral-sh/setup-uv@v7
         with:
           enable-cache: true
@@ -41,14 +40,14 @@ jobs:
           bundler-cache: true
           cache-version: 0
       - name: Export from DaSCH
-        run: uv run .github/workflows/process_data.py
+        run: uv run --locked .github/workflows/process_data.py
       - name: Build site
         run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
-      - name: Build data archive
-        run: bash .github/scripts/make_data_archive.sh
+      - name: Build and check the website archive
+        run: bash .github/scripts/make_archive.sh
       - name: Attach to release
-        run: gh release upload "$TAG" sgb-data-archive.tar.gz sgb-data-archive.tar.gz.sha256 --clobber
+        run: gh release upload "$RELEASE_TAG" sgb-research-archive.tar.gz sgb-research-archive.tar.gz.sha256 --clobber
         env:
           GH_TOKEN: ${{ github.token }}

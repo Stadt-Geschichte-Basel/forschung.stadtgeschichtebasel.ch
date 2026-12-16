@@ -7,11 +7,13 @@ This repository holds the software only.
 ## Contents
 
 - [What the archives contain](#what-the-archives-contain)
-- [Create the data archive](#create-the-data-archive)
-- [Rebuild from a preserved copy](#rebuild-from-a-preserved-copy)
+- [Create the website archive](#create-the-website-archive)
+- [Verify the website archive](#verify-the-website-archive)
+- [Rebuild from preserved inputs](#rebuild-from-preserved-inputs)
 - [Serve a preserved site](#serve-a-preserved-site)
 - [What still depends on DaSCH](#what-still-depends-on-dasch)
-- [Final rebuild before the archive](#final-rebuild-before-the-archive)
+- [Zenodo and long-term deposit](#zenodo-and-long-term-deposit)
+- [Final release](#final-release)
 - [Deploy workflow and artifacts](#deploy-workflow-and-artifacts)
 - [What was tested](#what-was-tested)
 
@@ -43,22 +45,22 @@ The lock files pin all versions.
 They do not contain the packages.
 `bundle install` downloads the gems from rubygems.org.
 
-### Data archive
+### Website archive
 
-The data archive is complete. It holds the whole rendered site, all generated data and all public PDF files.
-The release workflow builds it in CI, only when a release is published.
+The website archive is complete. It holds the whole rendered site, all generated data and all public PDF files.
+The release workflow builds it in CI, only when a final release is published. It skips a pre-release.
 Do not build it on a local machine. A local build can differ from the defined software state (Ruby, gems, Python).
-The workflow attaches it to the GitHub release of the same tag, as the separate file `sgb-data-archive.tar.gz` with a `.sha256` file.
+The workflow attaches it to the GitHub release of the same tag, as the file `sgb-research-archive.tar.gz` with the checksum file `sgb-research-archive.tar.gz.sha256`.
 The Git tag and its source zip stay source-only.
 Zenodo archives only the source zip of a GitHub release. It does not archive release assets.
-Thus also deposit the data archive on Zenodo, or accept that GitHub alone keeps it.
-Link both records to each other.
+See [Zenodo and long-term deposit](#zenodo-and-long-term-deposit) for the plan for the website archive.
 
-The data archive has this layout:
+The website archive has this layout:
 
 ```text
-sgb-data-archive/
-  PROVENANCE.txt            source commit, deploy run, creation time, DaSCH project
+sgb-research-archive/
+  ARCHIVE.md                this guide
+  PROVENANCE.txt            repository, release tag, commit, CI run, creation time (UTC), tools, upstream sources
   SHA256SUMS                checksums of all other files
   _data/
     sgb-metadata-csv.csv    export, one row per record
@@ -67,12 +69,14 @@ sgb-data-archive/
     manifests/*.json        IIIF manifests, one per parent record
     thumbs/*.jpg            first page of each public PDF (page 1, 800 px)
     pdf/<objectid>.pdf      original of each public PDF, from DaSCH
-  _site/                    complete rendered site (artifact github-pages)
+  _site/                    complete rendered site
 ```
+
+The folders `_data/` and `objects/` have the same names as in the source tree. Thus you can copy them into a source tree to rebuild.
 
 The minimum file set to rebuild the site is:
 
-1. The source archive (it includes `Gemfile.lock`).
+1. The source archive of the tag in `PROVENANCE.txt` (it includes `Gemfile.lock`).
 2. `_data/sgb-metadata-csv.csv` and `_data/sgb-metadata-json.json`.
 3. `objects/manifests/` (without it, the manifest links return 404).
 4. `objects/thumbs/` (without it, the PDF previews are missing).
@@ -94,44 +98,52 @@ The project owns the rights of these four. Remove them if this changes.
 `objects/pdf/` holds only PDFs with a public `object_location`.
 It holds no file that DaSCH withholds from anonymous users.
 
-## Create the data archive
+## Create the website archive
 
-The workflow `.github/workflows/release.yml` creates the data archive.
-It runs only when a GitHub release is published, or when you start it by hand with a release tag.
-Normal pushes and pull requests create no data archive.
-The workflow checks out the release tag, runs the export, builds the site with `JEKYLL_ENV=production`, and runs `.github/scripts/make_data_archive.sh`.
-Then it attaches `sgb-data-archive.tar.gz` and `sgb-data-archive.tar.gz.sha256` to the release.
+The workflow `.github/workflows/release.yml` creates the website archive.
+It runs only when a GitHub release is published, and not for a pre-release.
+It has no manual trigger. Normal pushes and pull requests create no website archive.
+The workflow checks out the release tag, runs the export with the locked Python packages (`uv.lock`), builds the site with the locked gems (`Gemfile.lock`) and `JEKYLL_ENV=production`, and runs `.github/scripts/make_archive.sh`.
+The script checks the archive before it ends. Then the workflow attaches `sgb-research-archive.tar.gz` and `sgb-research-archive.tar.gz.sha256` to the release.
 
 The archive comes from this CI run, not from a local build.
 `PROVENANCE.txt` in the archive names the run and the commit.
 The export fails closed. If DaSCH is not available, the workflow stops and attaches nothing.
 Thus publish the release before the DaSCH project closes.
 
+To repeat a failed run, use "Re-run all jobs" on the workflow run in the Actions tab.
+The upload replaces files of the same name.
+Publish the final release as a release, not as a pre-release. Changing a pre-release to a release does not start the workflow.
+
 The release workflow builds its own site. It does not reuse the artifacts of the deploy workflow, which expire after one day.
 Publish the release after the final deploy, so that the archive and the live site hold the same data.
 
-To build the archive by hand, run the export and the production build first. Then run the script from the repository root:
+To test the script by hand, run the export and the production build first. Then run the script from the repository root:
 
 ```bash
 npm run populate
 JEKYLL_ENV=production bundle exec jekyll build
-bash .github/scripts/make_data_archive.sh
+bash .github/scripts/make_archive.sh
 ```
 
-The script needs Python 3 (standard library only), `git` and `sha256sum` or `shasum`.
-The script stops if a public PDF has no thumbnail in the archive.
+The script needs Python 3 (standard library only), `git`, Ruby with Bundler, `uv`, and `sha256sum` or `shasum`.
+It stops if a public PDF has no thumbnail in the archive, if a download is not a PDF, or if a check fails.
 It prints the number of PDFs and thumbnails at the end.
 
-Check the archive in the folder that holds `sgb-data-archive.tar.gz`, after the copy to its final place:
+## Verify the website archive
+
+The script runs these checks. You can repeat them in the folder that holds the archive, after the copy to its final place:
 
 ```bash
-mkdir check && tar -xzf sgb-data-archive.tar.gz -C check
-(cd check/sgb-data-archive && (sha256sum -c SHA256SUMS 2>/dev/null || shasum -a 256 -c SHA256SUMS) | grep -v ': OK')
+shasum -a 256 -c sgb-research-archive.tar.gz.sha256
+mkdir check && tar -xzf sgb-research-archive.tar.gz -C check
+(cd check/sgb-research-archive && shasum -a 256 -c SHA256SUMS | grep -v ': OK')
 ```
 
-The second command must print nothing.
+The first command must print `OK`. The last command must print nothing.
+On Linux, use `sha256sum` instead of `shasum -a 256`.
 
-## Rebuild from a preserved copy
+## Rebuild from preserved inputs
 
 A rebuild needs no access to DaSCH.
 It needs Ruby and Bundler only.
@@ -155,14 +167,14 @@ The lock file lists the platforms `ruby`, `x86_64-linux`, `aarch64-linux`, `arm6
 Steps:
 
 ```bash
-# 1. Unpack the source archive and the data archive.
+# 1. Unpack the source archive (the tag in PROVENANCE.txt) and the website archive.
 unzip source-archive.zip -d source        # the folder name inside varies
-tar -xzf sgb-data-archive.tar.gz
+tar -xzf sgb-research-archive.tar.gz
 cd source/<folder>
 
 # 2. Copy the data into the source tree.
-cp -R ../../sgb-data-archive/_data/. _data/
-cp -R ../../sgb-data-archive/objects/manifests ../../sgb-data-archive/objects/thumbs objects/
+cp -R ../../sgb-research-archive/_data/. _data/
+cp -R ../../sgb-research-archive/objects/manifests ../../sgb-research-archive/objects/thumbs objects/
 
 # 3. Build with Docker.
 docker run --rm -e JEKYLL_ENV=production -v "$PWD":/srv -w /srv ruby:3.3.14 sh -c \
@@ -183,7 +195,7 @@ The result is in `_site/`.
 Compare it with the preserved copy:
 
 ```bash
-diff -rq _site ../../sgb-data-archive/_site
+diff -rq _site ../../sgb-research-archive/_site
 ```
 
 Only `sitemap.xml` differs (the `lastmod` dates).
@@ -191,7 +203,7 @@ Only `sitemap.xml` differs (the `lastmod` dates).
 If rubygems.org no longer serves a gem, use the preserved `_site/` instead.
 You can also run `bundle cache --all-platforms` before the final archive.
 It writes 83 gems (115 MB) to `vendor/cache/`.
-Add this folder to the data archive only if you need it.
+This folder is not part of the website archive. Keep it with the source archive if you need it.
 
 ### Build without any data
 
@@ -213,7 +225,7 @@ The preserved `_site/` is static.
 Any web server can serve it:
 
 ```bash
-cd sgb-data-archive/_site
+cd sgb-research-archive/_site
 python3 -m http.server 8000
 ```
 
@@ -250,7 +262,19 @@ These resources do not depend on DaSCH:
 Maps need external tile servers.
 Links to other sites (for example doi.org, Wikidata or the HLS) also need those sites.
 
-## Final rebuild before the archive
+## Zenodo and long-term deposit
+
+The GitHub–Zenodo integration archives the tagged source and keeps its DOIs. This guide does not change it.
+The website archive and its `.sha256` file stay attached to the GitHub release.
+At project closure, the project team deposits the three website archives and their three `.sha256` files by hand in ONE collective Zenodo record.
+The proposed title is "Stadt.Geschichte.Basel – Website Archives (2026)".
+The record has one DOI. No website archive has its own DOI.
+The project uses no Zenodo API automation and stores no Zenodo credentials in GitHub Actions.
+The DOI of the collective record does not exist yet.
+The decision is in [issue 213](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues/213#issuecomment-7763428466).
+The three website archives are `sgb-portal-archive.tar.gz` (portal), `sgb-documentation-archive.tar.gz` (documentation) and `sgb-research-archive.tar.gz` (this repository).
+
+## Final release
 
 Rebuild the site after the DaSCH Figures references are updated.
 The exports hold the references as they were at the last export.
@@ -258,11 +282,11 @@ The exports hold the references as they were at the last export.
 1. Update the Figures references in DaSCH (see the comment in issue #279 and sgb-figures#33).
 2. Start the deploy workflow on `main`. It runs the export and the production build.
 3. Wait for the deploy run to finish.
-4. Publish the release for the tag. The release workflow builds the data archive and attaches it.
-5. Check the archive as described above.
-6. Deposit the data archive on Zenodo as well, if a second DOI is wanted. Link it to the software release.
+4. Publish the final release for the tag (not as a pre-release). The release workflow builds the website archive and attaches it.
+5. Check the archive as described in [Verify the website archive](#verify-the-website-archive).
+6. At project closure, deposit the archive in the collective Zenodo record (see [Zenodo and long-term deposit](#zenodo-and-long-term-deposit)).
 
-Do not build the data archive from an older export.
+Do not build the website archive from an older export.
 
 ## Deploy workflow and artifacts
 
@@ -273,7 +297,7 @@ The job `build` downloads them and builds the site.
 It uploads the rendered site as the artifact `github-pages`.
 
 The artifacts only pass data between the jobs. The workflow keeps them for one day.
-The data archive is not made from them. The release workflow makes it (see "Create the data archive").
+The website archive is not made from them. The release workflow makes it (see "Create the website archive").
 
 The pull request check (`ci.yml`) builds the site from the fixture export.
 It fails when the build has no item pages.
@@ -286,7 +310,7 @@ On 15 December 2026, these checks ran on a clean copy of the source tree (Git `H
 - `JEKYLL_ENV=production bundle exec jekyll build` without exports. It exits with code 0 and builds no item pages.
 - The same build after `uv run tests/fixture_export.py`. It builds 9 item pages.
 - A build with the full export (2862 records, 853 manifests, 217 thumbnails). It writes 1323 item pages.
-- An earlier version of the data archive script built the archive from a local build. A rebuild from it matched the preserved `_site/` except for `sitemap.xml`.
+- An earlier version of the archive script built the archive from a local build. A rebuild from it matched the preserved `_site/` except for `sitemap.xml`.
 - `python3 -m http.server` on the preserved `_site/`. The home page, the browse page, an item page, a manifest, a style sheet and a thumbnail returned status 200. A removed thumbnail returned 404.
 
 Not tested: the release workflow on GitHub, and the CI workflow changes on GitHub. On 15 December 2026, a local run of the archive script made a 929 MB file (the PDF originals are 882 MB of it). GitHub allows 2 GiB for each release asset.

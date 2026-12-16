@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
-# Build the data archive from the export and the production build in the current tree.
+# Build the research website archive from the export and the production build in the current tree.
 # Run it after "npm run populate" and "JEKYLL_ENV=production bundle exec jekyll build".
 # The release workflow runs it. See ARCHIVE.md.
-# Output: sgb-data-archive.tar.gz and sgb-data-archive.tar.gz.sha256 in the current folder.
+# Output: sgb-research-archive.tar.gz and sgb-research-archive.tar.gz.sha256 in the current folder.
+# The script checks the archive before it ends. A failed check stops it with a non-zero exit code.
 set -euo pipefail
 
-OUT=sgb-data-archive
+OUT=sgb-research-archive
 rm -rf "$OUT" "$OUT.tar.gz" "$OUT.tar.gz.sha256"
 mkdir -p "$OUT/_data" "$OUT/objects"
 
+test -f _site/index.html || { echo "_site/index.html is missing. Build the site first." >&2; exit 1; }
 cp _data/sgb-metadata-csv.csv _data/sgb-metadata-json.json "$OUT/_data/"
 cp -R objects/manifests "$OUT/objects/"
 # The export creates objects/thumbs only after the first PDF thumbnail.
@@ -17,6 +19,7 @@ if [ -d objects/thumbs ]; then
   cp -R objects/thumbs/. "$OUT/objects/thumbs/"
 fi
 cp -R _site "$OUT/_site"
+cp ARCHIVE.md "$OUT/ARCHIVE.md"
 
 # Original files of all public PDFs. The site only links to them on DaSCH.
 python3 - "$OUT" <<'EOF'
@@ -57,14 +60,27 @@ else
   RUN_INFO="local build"
 fi
 {
-  echo "source commit: $(git rev-parse HEAD)"
-  echo "workflow run: $RUN_INFO"
-  echo "created: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  echo "DaSCH project: 0856"
+  echo "repository: ${GITHUB_REPOSITORY:-$(git config --get remote.origin.url || echo unknown)}"
+  echo "release tag: ${RELEASE_TAG:-$(git describe --tags --always)}"
+  echo "commit: $(git rev-parse HEAD)"
+  echo "CI run: $RUN_INFO"
+  echo "created (UTC): $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+  echo "tools: Ruby $(ruby -e 'print RUBY_VERSION'), $(bundle --version), Jekyll $(bundle exec jekyll --version | awk '{print $2}'), $(python3 --version), $(uv --version 2>/dev/null || echo 'uv not installed')"
+  echo "upstream sources: DaSCH project 0856 (https://app.dasch.swiss/project/OVf9fHCnT5qRzQc0ZRW_TQ/data); DSP-API https://api.dasch.swiss; original files https://ingest.dasch.swiss"
 } > "$OUT/PROVENANCE.txt"
 
 SUM=$(command -v sha256sum || echo "shasum -a 256")
 (cd "$OUT" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 $SUM > SHA256SUMS)
 COPYFILE_DISABLE=1 tar -czf "$OUT.tar.gz" "$OUT"
 $SUM "$OUT.tar.gz" > "$OUT.tar.gz.sha256"
-echo "Wrote $OUT.tar.gz"
+
+# Check the finished archive: the external checksum, the unpacked files and the internal checksums.
+$SUM -c "$OUT.tar.gz.sha256"
+CHECK=$(mktemp -d)
+trap 'rm -rf "$CHECK"' EXIT
+tar -xzf "$OUT.tar.gz" -C "$CHECK"
+(cd "$CHECK/$OUT" && $SUM -c SHA256SUMS > /dev/null)
+for required in ARCHIVE.md PROVENANCE.txt SHA256SUMS _site/index.html _data/sgb-metadata-csv.csv objects/manifests; do
+  test -e "$CHECK/$OUT/$required" || { echo "Missing in the archive: $required" >&2; exit 1; }
+done
+echo "Wrote and checked $OUT.tar.gz"

@@ -40,6 +40,6 @@ __pycache__/
 venv/
 
 
-# Data archive built by .github/scripts/make_data_archive.sh
-sgb-data-archive/
-sgb-data-archive.tar.gz*
+# Website archive built by .github/scripts/make_archive.sh
+sgb-research-archive/
+sgb-research-archive.tar.gz*

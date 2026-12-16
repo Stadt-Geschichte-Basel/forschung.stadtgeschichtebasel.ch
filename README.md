@@ -20,7 +20,7 @@ This repository is the archive of the **source code** of the research data platf
 - **This repository**: the Jekyll site, the export script `.github/workflows/process_data.py`, the tests and the documentation. It holds no research data, no media and no credentials.
 - **The research data**: [DaSCH project 0856](https://app.dasch.swiss/project/OVf9fHCnT5qRzQc0ZRW_TQ/data) is the authoritative source. The export script reads it anonymously and builds the CSV and JSON files.
 - **The built site**: [forschung.stadtgeschichtebasel.ch](https://forschung.stadtgeschichtebasel.ch) shows the data. Its images and files load from DaSCH servers.
-- **Code archives**: [Zenodo](https://doi.org/10.5281/zenodo.24995571) and [Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch) keep copies of the code.
+- **Code archives**: [Zenodo](https://doi.org/10.5281/zenodo.24995571) (the GitHub–Zenodo integration archives the source only) and [Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch) keep copies of the code.
 
 ### Versions
 
@@ -106,7 +106,7 @@ The collection data is maintained in the project [Stadt.Geschichte.Basel at DaSC
 
 Version 1.0.0 is the planned final release of this software. The platform reads its data from [DaSCH](https://www.dasch.swiss/) (issue #240). Version 0.9.0 was the last Omeka-based version. This project gives no promise of future maintenance or support.
 
-The source archive (Git tag and Zenodo) contains source code only. It holds no research data, collection media or credentials. The final data archive (exports, manifests, thumbnails and the rendered site) is a separate file attached to the GitHub release; see [ARCHIVE.md](ARCHIVE.md). It includes only site assets, such as logos and screenshots. The test fixtures in `tests/fixtures/` hold trimmed DaSCH responses, with a few collection titles and descriptions. The build needs access to the public DaSCH DSP-API. Visitors load images and files directly from DaSCH servers. The export renders PDF thumbnails into `objects/thumbs/`.
+The source archive (Git tag and Zenodo) contains source code only. It holds no research data, collection media or credentials. The final website archive `sgb-research-archive.tar.gz` (exports, manifests, thumbnails, public PDFs and the rendered site) is a separate file attached to the GitHub release, with its `.sha256` file; see [ARCHIVE.md](ARCHIVE.md). At project closure, the project team deposits it by hand in one collective Zenodo record together with the website archives of the portal and the documentation. The website archive gets no DOI of its own. It includes only site assets, such as logos and screenshots. The test fixtures in `tests/fixtures/` hold trimmed DaSCH responses, with a few collection titles and descriptions. The build needs access to the public DaSCH DSP-API. Visitors load images and files directly from DaSCH servers. The export renders PDF thumbnails into `objects/thumbs/`.
 
 ## ⚙️ Features
 
