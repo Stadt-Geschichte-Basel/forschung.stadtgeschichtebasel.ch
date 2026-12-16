@@ -88,7 +88,7 @@ Cite the software and the research data separately.
 
 ### More documents
 
-- [Accessibility statement](pages/accessibility.md) (German; live at `/barrierefreiheitserklaerung.html`)
+- [Accessibility statement](pages/accessibility.md) (German; live at [`/barrierefreiheitserklaerung.html`](https://forschung.stadtgeschichtebasel.ch/barrierefreiheitserklaerung.html)). It covers this platform only. It records the final check of 16 December 2026 and the known barriers with alternatives.
 - [SETUP.md](SETUP.md) and [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
 - [SECURITY.md](SECURITY.md)
 - [ARCHIVE.md](ARCHIVE.md)
@@ -113,7 +113,7 @@ The source archive (Git tag and Zenodo) contains source code only. It holds no r
 - **Static Site Generator**: Fast, scalable, minimal-maintenance architecture using Jekyll.
 - **Interactive Metadata Exploration**: Timelines, filters, annotations, and visualizations.
 - **Inclusive Metadata Practices**: Based on our [Manual for Creating Non-Discriminatory Metadata](https://maehr.github.io/diskriminierungsfreie-metadaten/).
-- **Accessibility-First Design**: Built with [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) as a target, without a conformance claim, and designed with [Neurodiversity Design System](https://neurodiversity.design/) guidelines in mind.
+- **Accessibility**: [WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/) level AA is the target. The project makes no conformance claim. The design follows the [Neurodiversity Design System](https://neurodiversity.design/) guidelines. The [accessibility statement](pages/accessibility.md) lists the tests and the known barriers.
 - **Open Standards**: Schema.org, Open Graph, EDTF support, and reusable modular components.
 
 ### 🔧 Project-Specific Extensions to CollectionBuilder
