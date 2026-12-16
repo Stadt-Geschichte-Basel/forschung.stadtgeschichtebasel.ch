@@ -385,6 +385,12 @@ table.dataTable.fixedHeader-floating,table.dataTable.fixedHeader-locked {
     border-radius: .25rem;
 }
 
+// DataTables keeps a zero-height copy of the header in the scroll body.
+// Hide it, so that keyboard focus and screen readers skip the copied sort buttons.
+.dt-scroll-body thead {
+    visibility: hidden;
+}
+
 thead, tbody, th {
     border: none !important;
 }
