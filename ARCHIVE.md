@@ -198,7 +198,8 @@ Compare it with the preserved copy:
 diff -rq _site ../../sgb-research-archive/_site
 ```
 
-Only `sitemap.xml` differs (the `lastmod` dates).
+In a rebuild on the same day, only `sitemap.xml` differs (the `lastmod` dates).
+A rebuild on another day also differs in the build date: the page comments, the generated citations and `assets/data/collection-info.json` hold it.
 
 If rubygems.org no longer serves a gem, use the preserved `_site/` instead.
 You can also run `bundle cache --all-platforms` before the final archive.
@@ -313,7 +314,7 @@ Tested locally:
 - `ARCHIVE.md` in the archive is identical to the file in the repository.
 - Failure handling: the script stops with exit code 1 when `_site/index.html` is missing. A changed file in the unpacked archive fails `SHA256SUMS`. A changed archive fails the `.sha256` file.
 - `python3 -m http.server` on the unpacked `_site/`: the home page, the browse page, an item page, a manifest and a thumbnail returned status 200. A thumbnail that does not exist returned 404.
-- The rebuild steps above on `ruby:3.3.14`, from a clean copy of the committed source plus `_data/`, `objects/manifests/` and `objects/thumbs/` of the archive. The build exited with code 0. Only `sitemap.xml` differed from the preserved `_site/` (the `lastmod` dates).
+- The rebuild steps above on `ruby:3.3.14`, from a clean copy of the committed source plus `_data/`, `objects/manifests/` and `objects/thumbs/` of the archive. The build exited with code 0. Only `sitemap.xml` differed from the preserved `_site/` (the `lastmod` dates). The rebuild ran on the same day as the archive.
 - `uv run pytest` (59 tests) and `npm run check`. Both passed.
 - The workflow file with `actionlint`. It reported no problem.
 - Earlier tests (15 December 2026): the Docker rebuild on `aarch64` and `x86_64` (1323 item pages with the full export), the build without export (no item pages) and the build with the fixture export (9 item pages).
