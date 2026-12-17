@@ -63,7 +63,7 @@
         <dd>
           {% assign iiif_path = page.iiif_manifest | remove_first: 'https://forschung.stadtgeschichtebasel.ch' %}
           {% assign iiif_url = iiif_path | absolute_url %}
-          <a href="{{ iiif_url }}">
+          <a href="{{ iiif_url }}?manifest={{ iiif_url }}">
             <img src="{{ '/assets/img/iiif-logo.svg' | relative_url }}" alt="IIIF-Manifest" height="20">
           </a>
           <a href="{{ iiif_url }}">{{ iiif_url }}</a>
