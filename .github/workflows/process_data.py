@@ -13,6 +13,8 @@ import json
 import logging
 import os
 import re
+import shutil
+import tempfile
 import time
 import unicodedata
 import xml.etree.ElementTree as ET
@@ -36,6 +38,11 @@ DSP_INGEST_URL = os.getenv("DSP_INGEST_URL", "https://ingest.dasch.swiss").rstri
 CSV_PATH = os.getenv("CSV_PATH", "_data/sgb-metadata-csv.csv")
 JSON_PATH = os.getenv("JSON_PATH", "_data/sgb-metadata-json.json")
 THUMBS_DIR = os.getenv("THUMBS_DIR", "objects/thumbs")
+SITE_URL = os.getenv("SITE_URL", "https://forschung.stadtgeschichtebasel.ch").rstrip(
+    "/"
+)
+MANIFESTS_DIR = os.getenv("MANIFESTS_DIR", "objects/manifests").strip("/")
+ARK_PREFIX = f"https://ark.dasch.swiss/ark:/72163/1/{DSP_PROJECT_SHORTCODE}/"
 PDF_THUMB_SIZE = 800
 
 PARENT_CLASS = "Parent"
@@ -68,7 +75,28 @@ COLUMNS = (
     "image_small",
     "image_thumb",
     "image_alt_text",
+    "ark",
+    "ark_version",
+    "iiif_manifest",
 )
+# Manifest metadata: record field and German label, as in _data/config-metadata.csv.
+MANIFEST_METADATA = (
+    ("objectid", "Identifikator"),
+    ("ark", "ARK"),
+    ("creator", "Ersteller*in"),
+    ("date", "Datum"),
+    ("coverage", "Epoche"),
+    ("isPartOf", "Gehört zu"),
+    ("source", "Quelle"),
+    ("publisher", "Verantwortliche Gedächtnisinstitution"),
+    ("type", "Typ"),
+    ("language", "Sprache"),
+)
+LICENSE_URI = re.compile(
+    r"http://creativecommons\.org/(licenses/[a-z-]+/[0-9.]+|publicdomain/(mark|zero)/1\.0)/"
+    r"|http://rightsstatements\.org/vocab/[A-Za-z-]+/1\.0/"
+)
+PROVIDER_URL = "https://stadtgeschichtebasel.ch/"
 PLACEHOLDER_IMAGE_PATHS = {
     "assets/img/no-image.svg",
     "assets/img/placeholder.svg",
@@ -287,6 +315,43 @@ def iiif_base(value: JsonObject) -> str:
     return re.sub(r"^(https://[^/:]+):443/", r"\1/", base)
 
 
+def ark_urls(resource: JsonObject) -> tuple[str, str]:
+    """Returns the ARK and the version ARK of a resource, as the API sends them.
+
+    Never builds an ARK: the check character comes from DaSCH.
+    """
+
+    def read(prop: str) -> str:
+        value = resource.get(prop, "")
+        return str(value.get("@value", "") if isinstance(value, dict) else value)
+
+    ark, version = read("knora-api:arkUrl"), read("knora-api:versionArkUrl")
+    if not ark.startswith(ARK_PREFIX):
+        raise ValueError(f"{resource.get('@id')} has no valid ARK: {ark!r}")
+    if version and not version.startswith(f"{ark}."):
+        raise ValueError(f"{resource.get('@id')} has a mismatching version ARK")
+    return ark, version
+
+
+def viewable_image(resource: JsonObject) -> tuple[str, int, int] | None:
+    """Returns the IIIF service id, width and height of a public image, or None.
+
+    Images with only `RV` get no canvas: their served size can be smaller.
+    """
+    found = as_list(resource.get("knora-api:hasStillImageFileValue"))
+    if not found:
+        return None
+    value = found[0]
+    if anonymous_level(value.get("knora-api:hasPermissions")) < PERMISSION_LEVELS["V"]:
+        return None
+    width = int(value.get("knora-api:stillImageFileValueHasDimX") or 0)
+    height = int(value.get("knora-api:stillImageFileValueHasDimY") or 0)
+    if not width or not height:
+        logging.warning("%s: image has no dimensions", resource.get("@id"))
+        return None
+    return iiif_base(value), width, height
+
+
 def iiif_size(value: JsonObject, limit: str) -> str:
     """Returns a IIIF size that fits `limit` and never upscales.
 
@@ -408,6 +473,7 @@ def resource_to_record(
     resource: JsonObject, labels: dict[str, str], parentid: str = ""
 ) -> Record:
     """Maps a DSP resource to a CollectionBuilder record."""
+    ark, ark_version = ark_urls(resource)
     format_value = list_label(resource, "hasFormatList", labels)
     if parentid:
         display_template = infer_display_template(format_value)
@@ -438,8 +504,215 @@ def resource_to_record(
         "image_small": image_small,
         "image_thumb": image_thumb,
         "image_alt_text": first_text(resource, "hasAbstract"),
+        "ark": ark,
+        "ark_version": ark_version,
+        "iiif_manifest": "",
     }
     return {column: record[column] for column in COLUMNS}
+
+
+SAFE_LINK_SCHEMES = ("http", "https", "mailto")
+
+
+def is_safe_link(url: str) -> bool:
+    """Returns whether a link URL is relative, an anchor, or http, https or mailto."""
+    if re.search(r"[\x00-\x20\x7f]", url):
+        return False
+    scheme = re.match(r"([^:/?#]*):", url)
+    return scheme is None or scheme.group(1).lower() in SAFE_LINK_SCHEMES
+
+
+def link_to_anchor(match: re.Match[str]) -> str:
+    """Returns an `<a>` for a Markdown link, or only its text for an unsafe URL."""
+    text, url = match.group(1), match.group(2)
+    # The URL is already escaped. `&` only starts the entities this function writes.
+    if not is_safe_link(url.replace("&amp;", "&")):
+        return text
+    return f'<a href="{url}">{text}</a>'
+
+
+def html_value(text: str) -> str:
+    """Returns text for a IIIF value: escaped, with Markdown links as `<a>`.
+
+    IIIF reads a value as HTML only if it is well-formed XML that starts with `<`.
+    Thus a value with markup gets one `<span>`, and line breaks are `<br/>`.
+    """
+    text = text.replace("&#59", ";")
+    escaped = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    escaped = escaped.replace('"', "&quot;")
+    # Link text may hold one level of brackets, the URL one level of parentheses.
+    link = r"\[((?:[^\[\]]|\[[^\]]*\])*)\]\(((?:[^()\s]|\([^()\s]*\))*)\)"
+    html = re.sub(link, link_to_anchor, escaped).replace("\n", "<br/>")
+    return f"<span>{html}</span>" if html != text else html
+
+
+def join_values(parts: list[str]) -> str:
+    """Joins IIIF HTML values with line breaks."""
+    if len(parts) == 1:
+        return parts[0]
+    inner = "<br/>".join(
+        re.sub(r"^<span>(.*)</span>$", r"\1", p, flags=re.S) for p in parts
+    )
+    return f"<span>{inner}</span>"
+
+
+def iiif_metadata(record: Record) -> list[JsonObject]:
+    """Returns the manifest metadata entries of a record, without empty fields."""
+    entries = []
+    for key, label in MANIFEST_METADATA:
+        value = record.get(key)
+        parts = value if isinstance(value, list) else [value]
+        parts = [html_value(str(part)) for part in parts if part]
+        if key == "ark" and parts:
+            parts = [f'<span><a href="{record[key]}">{record[key]}</a></span>']
+        if parts:
+            entries.append(
+                {"label": {"de": [label]}, "value": {"de": [join_values(parts)]}}
+            )
+    return entries
+
+
+def iiif_rights(licenses: set[str]) -> str:
+    """Returns one valid license URI for the manifest, or an empty string."""
+    if len(licenses) != 1:
+        return ""
+    uri = next(iter(licenses)).replace(
+        "https://creativecommons.org/", "http://creativecommons.org/"
+    )
+    return uri if LICENSE_URI.fullmatch(uri) else ""
+
+
+def build_manifest(
+    parent: Record, images: list[tuple[Record, str, int, int]]
+) -> JsonObject | None:
+    """Returns a IIIF Presentation 3.0 manifest, or None without images.
+
+    `images` holds child record, service id, width and height, in display order.
+    """
+    if not images:
+        return None
+    base = f"{SITE_URL}/{MANIFESTS_DIR}"
+    manifest_id = f"{base}/{parent['objectid']}.json"
+    canvases = []
+    for child, service, width, height in images:
+        canvas_id = f"{base}/{parent['objectid']}/canvas/{child['objectid']}"
+        canvas: JsonObject = {
+            "id": canvas_id,
+            "type": "Canvas",
+            "label": {"de": [child["title"] or child["objectid"]]},
+            "width": width,
+            "height": height,
+            "metadata": iiif_metadata(child),
+            "items": [
+                {
+                    "id": f"{canvas_id}/page",
+                    "type": "AnnotationPage",
+                    "items": [
+                        {
+                            "id": f"{canvas_id}/page/image",
+                            "type": "Annotation",
+                            "motivation": "painting",
+                            "target": canvas_id,
+                            "body": {
+                                "id": f"{service}/full/max/0/default.jpg",
+                                "type": "Image",
+                                "format": "image/jpeg",
+                                "width": width,
+                                "height": height,
+                                "service": [
+                                    {
+                                        "id": service,
+                                        "type": "ImageService3",
+                                        "profile": "level2",
+                                    }
+                                ],
+                            },
+                        }
+                    ],
+                }
+            ],
+        }
+        if rights := iiif_rights({child["license"]}):
+            canvas["rights"] = rights
+        canvases.append(canvas)
+
+    manifest: JsonObject = {
+        "@context": "http://iiif.io/api/presentation/3/context.json",
+        "id": manifest_id,
+        "type": "Manifest",
+        "label": {"de": [parent["title"] or parent["objectid"]]},
+    }
+    if parent["description"]:
+        manifest["summary"] = {"de": [html_value(parent["description"])]}
+    manifest["metadata"] = iiif_metadata(parent)
+    rights_texts = list(dict.fromkeys(c["rights"] for c, *_ in images if c["rights"]))
+    if rights_texts:
+        manifest["requiredStatement"] = {
+            "label": {"de": ["Rechte"]},
+            "value": {"de": [join_values([html_value(t) for t in rights_texts])]},
+        }
+    if rights := iiif_rights({c["license"] for c, *_ in images}):
+        manifest["rights"] = rights
+    manifest["homepage"] = [
+        {
+            "id": f"{SITE_URL}/items/{parent['objectid']}.html",
+            "type": "Text",
+            "label": {"de": ["Forschungsdatenplattform Stadt.Geschichte.Basel"]},
+            "format": "text/html",
+        }
+    ]
+    if images[0][0]["image_thumb"]:
+        manifest["thumbnail"] = [
+            {"id": images[0][0]["image_thumb"], "type": "Image", "format": "image/jpeg"}
+        ]
+    manifest["provider"] = [
+        {
+            "id": PROVIDER_URL,
+            "type": "Agent",
+            "label": {"de": ["Stadt.Geschichte.Basel"]},
+            "homepage": [
+                {
+                    "id": PROVIDER_URL,
+                    "type": "Text",
+                    "label": {"de": ["Stadt.Geschichte.Basel"]},
+                    "format": "text/html",
+                }
+            ],
+        }
+    ]
+    manifest["items"] = canvases
+    return manifest
+
+
+def save_manifests(
+    manifests: dict[str, JsonObject],
+    directory: str,
+    protected: tuple[str, ...] = (THUMBS_DIR,),
+) -> None:
+    """Replaces the manifest files in a directory. Stops on a write error.
+
+    Writes to a unique staging directory first, so a failure keeps the old files.
+    Deletes only `*.json` files in the target. Rejects a target that is, or holds,
+    another output folder.
+    """
+    path = Path(directory).resolve()
+    for other in protected:
+        other_path = Path(other).resolve()
+        if path == other_path or path in other_path.parents or path == Path.cwd():
+            raise ValueError(f"MANIFESTS_DIR {directory} overlaps {other}")
+    path.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(prefix=".manifests-", dir=path.parent))
+    try:
+        for objectid, manifest in manifests.items():
+            (staging / f"{objectid}.json").write_text(
+                json.dumps(manifest, ensure_ascii=False), encoding="utf-8"
+            )
+        for old in path.glob("*.json"):
+            old.unlink()
+        for new in staging.iterdir():
+            new.replace(path / new.name)
+    finally:
+        shutil.rmtree(staging, ignore_errors=True)
 
 
 def natural_key(text: str) -> list[int | str]:
@@ -504,8 +777,10 @@ def build_records(
     children: list[JsonObject],
     labels: dict[str, str],
     pdf_thumb: Callable[[Record], str] | None = None,
-) -> list[Record]:
-    """Returns each parent record, followed by the records of its children.
+) -> tuple[list[Record], dict[str, JsonObject]]:
+    """Returns the records and the IIIF manifests, by parent identifier.
+
+    The records list each parent, followed by the records of its children.
 
     `pdf_thumb` returns a preview path for a PDF record, or an empty string.
     Rejects duplicate identifiers and children without a known parent.
@@ -513,7 +788,9 @@ def build_records(
     if not parents:
         raise ValueError("No parent resources received")
     parent_ids = {resource["@id"]: identifier(resource) for resource in parents}
-    child_records: dict[str, list[Record]] = {pid: [] for pid in parent_ids.values()}
+    child_records: dict[str, list[tuple[Record, tuple[str, int, int] | None]]] = {
+        pid: [] for pid in parent_ids.values()
+    }
     for resource in children:
         target = link_target(resource)
         if target not in parent_ids:
@@ -524,14 +801,22 @@ def build_records(
             thumb = pdf_thumb(record)
             if thumb:
                 record["image_thumb"] = record["image_small"] = thumb
-        child_records[parentid].append(record)
+        child_records[parentid].append((record, viewable_image(resource)))
 
     records: list[Record] = []
+    manifests: dict[str, JsonObject] = {}
     for resource in sorted(parents, key=lambda r: natural_key(parent_ids[r["@id"]])):
         parent = resource_to_record(resource, labels)
-        kids = sorted(
-            child_records[parent["objectid"]], key=lambda r: natural_key(r["objectid"])
+        pairs = sorted(
+            child_records[parent["objectid"]],
+            key=lambda pair: natural_key(pair[0]["objectid"]),
         )
+        kids = [kid for kid, _ in pairs]
+        images = [(kid, *image) for kid, image in pairs if image]
+        manifest = build_manifest(parent, images)
+        if manifest:
+            parent["iiif_manifest"] = manifest["id"]
+            manifests[parent["objectid"]] = manifest
         records.append(apply_media_preview(parent, kids))
         records.extend(kids)
 
@@ -543,7 +828,7 @@ def build_records(
     }
     if duplicates:
         raise ValueError(f"Duplicate identifiers: {sorted(duplicates)}")
-    return records
+    return records, manifests
 
 
 def normalize_record(record: Record) -> Record:
@@ -570,13 +855,14 @@ def main() -> None:
                 raise ValueError(f"No {class_name} resources received")
 
         children = [r for name in CHILD_CLASSES for r in resources[name]]
-        records = build_records(
+        records, manifests = build_records(
             resources[PARENT_CLASS],
             children,
             labels,
             lambda record: pdf_thumbnail(client, record, THUMBS_DIR),
         )
     prune_thumbnails(records, THUMBS_DIR)
+    save_manifests(manifests, MANIFESTS_DIR)
     save_to_files([normalize_record(record) for record in records], CSV_PATH, JSON_PATH)
 
 

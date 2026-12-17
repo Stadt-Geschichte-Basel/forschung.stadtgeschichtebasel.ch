@@ -221,6 +221,26 @@ _includes:
           en: "Reference Link"
           es: "Enlace de Referencia"
           de: "Referenzlink"
+        ark:
+          en: "Persistent Identifier (ARK)"
+          es: "Identificador persistente (ARK)"
+          de: "Persistenter Identifikator (ARK)"
+        ark-version:
+          en: "This Version (ARK)"
+          es: "Esta versión (ARK)"
+          de: "Diese Version (ARK)"
+        iiif-manifest:
+          en: "IIIF Manifest"
+          es: "Manifiesto IIIF"
+          de: "IIIF-Manifest"
+        copy:
+          en: "Copy"
+          es: "Copiar"
+          de: "Kopieren"
+        copied:
+          en: "Copied"
+          es: "Copiado"
+          de: "Kopiert"
       compound-item-download-buttons.html:
         timeline:
           en: "View on Timeline"
@@ -353,6 +373,26 @@ _includes:
         en: "Reference Link"
         es: "Enlace de Referencia"
         de: "Referenzlink"
+      ark:
+        en: "Persistent Identifier (ARK)"
+        es: "Identificador persistente (ARK)"
+        de: "Persistenter Identifikator (ARK)"
+      ark-version:
+        en: "This Version (ARK)"
+        es: "Esta versión (ARK)"
+        de: "Diese Version (ARK)"
+      iiif-manifest:
+        en: "IIIF Manifest"
+        es: "Manifiesto IIIF"
+        de: "IIIF-Manifest"
+      copy:
+        en: "Copy"
+        es: "Copiar"
+        de: "Kopieren"
+      copied:
+        en: "Copied"
+        es: "Copiado"
+        de: "Kopiert"
     download-buttons.html:
       transcript:
         en: "View Transcript"

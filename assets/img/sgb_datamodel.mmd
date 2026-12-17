@@ -1,0 +1,43 @@
+classDiagram
+    direction LR
+
+    class metadata["metadata object"]
+    class media["media object"]
+
+    metadata "n" --> "m" media
+
+    class media {
+        id &lpar;m01313&rpar;
+        title
+        description
+        [abstract] &lpar;alt attribute for alternative text&rpar;
+        [creator] &lpar;incl. link to Wikidata&rpar;
+        [publisher] &lpar;incl. link to Wikidata&rpar;
+        date &lpar;EDTF&rpar;
+        temporal
+        type
+        format
+        extent
+        [source] &lpar;Source and catalogue link&rpar;
+        language &lpar;ISO 639-1 code&rpar;
+        [relation] &lpar;internal links, further information&rpar;
+        rights
+        license
+        ark
+        ark_version
+    }
+
+    class metadata {
+        id &lpar;abb01313&rpar;
+        title
+        description
+        temporal
+        language &lpar;ISO 639-1 code&rpar;
+        [isPartOf;isPartOf] &lpar;Data DOIs&rpar;
+        ark
+        ark_version
+        iiif_manifest
+    }
+
+style metadata stroke:#777,color:#3A1E3E
+style media fill:#FFFFFF,stroke:#777,color:#3A1E3E

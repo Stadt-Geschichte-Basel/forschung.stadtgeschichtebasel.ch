@@ -206,7 +206,7 @@ def split_classes() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
 
 def test_build_records_orders_parents_then_children_and_sets_preview() -> None:
     parents, children = split_classes()
-    records = p.build_records(parents, list(reversed(children)), LABELS)
+    records, _ = p.build_records(parents, list(reversed(children)), LABELS)
     assert len(records) == len(RESOURCES)
     ids = [r["objectid"] for r in records]
     assert ids.index("ds-seide-07") + 1 == ids.index("m-seide-07_1")
@@ -417,7 +417,7 @@ def test_pdf_thumbnail_failure_returns_empty(tmp_path: Path) -> None:
 def test_pdf_thumbnail_becomes_parent_preview() -> None:
     parents = [resource("abb21535")]
     children = [resource("m21535_2")]
-    records = p.build_records(
+    records, _ = p.build_records(
         parents, children, LABELS, lambda record: "objects/thumbs/x.jpg"
     )
     parent, child = records
@@ -432,3 +432,202 @@ def test_prune_thumbnails_deletes_unused_files(tmp_path: Path) -> None:
         [{"image_thumb": f"{tmp_path}/keep.jpg"}, {"image_thumb": ""}], str(tmp_path)
     )
     assert sorted(f.name for f in tmp_path.iterdir()) == ["keep.jpg"]
+
+
+# --- ARKs and IIIF manifests ---
+def image_resource(
+    objectid: str,
+    parent: dict[str, Any],
+    dim: tuple[int, int] | None = (100, 200),
+    perms: str = PUBLIC,
+) -> dict[str, Any]:
+    """Returns a synthetic image child with a public IIIF file value."""
+    child = json.loads(json.dumps(resource("m10671_1")))
+    child["SGB:hasIdentifier"] = text(objectid)
+    child["SGB:linkToParentObjectValue"]["knora-api:linkValueHasTarget"] = {
+        "@id": parent["@id"]
+    }
+    value = child["knora-api:hasStillImageFileValue"]
+    value["knora-api:hasPermissions"] = perms
+    for key, dimension in zip(("DimX", "DimY"), dim or (None, None), strict=True):
+        value[f"knora-api:stillImageFileValueHas{key}"] = dimension
+    value["knora-api:fileValueAsUrl"] = {
+        "@value": "https://iiif.dasch.swiss:443/0856/x.jpx/full/max/0/default.jpg"
+    }
+    child["knora-api:arkUrl"] = child["knora-api:arkUrl"]
+    return child
+
+
+def manifests_for(*children: dict[str, Any], parent_id: str = "abb10671") -> Any:
+    parent = resource(parent_id)
+    return p.build_records([parent], list(children), LABELS)
+
+
+def test_ark_urls_read_from_api() -> None:
+    res = resource("abb10671")
+    records, _ = p.build_records([res], [resource("m10671_1")], LABELS)
+    assert records[0]["ark"] == res["knora-api:arkUrl"]["@value"]
+    assert records[0]["ark_version"] == res["knora-api:versionArkUrl"]["@value"]
+    assert records[1]["ark"].startswith(p.ARK_PREFIX)
+
+
+def test_missing_ark_stops_export() -> None:
+    broken = {k: v for k, v in resource("abb10671").items() if k != "knora-api:arkUrl"}
+    with pytest.raises(ValueError):
+        p.ark_urls(broken)
+
+
+def test_wrong_ark_prefix_stops_export() -> None:
+    with pytest.raises(ValueError):
+        p.ark_urls({"knora-api:arkUrl": "https://example.org/ark:/1/x"})
+    ark = p.ARK_PREFIX + "x"
+    with pytest.raises(ValueError):
+        p.ark_urls({"knora-api:arkUrl": ark, "knora-api:versionArkUrl": ark + "y"})
+
+
+def test_missing_version_ark_is_empty() -> None:
+    assert p.ark_urls({"knora-api:arkUrl": p.ARK_PREFIX + "x"}) == (
+        p.ARK_PREFIX + "x",
+        "",
+    )
+
+
+def test_manifest_single_image() -> None:
+    parent = resource("abb10671")
+    child = image_resource("m1", parent)
+    records, manifests = p.build_records([parent], [child], LABELS)
+    manifest = manifests["abb10671"]
+    assert records[0]["iiif_manifest"] == manifest["id"]
+    assert manifest["type"] == "Manifest"
+    canvas = manifest["items"][0]
+    assert (canvas["width"], canvas["height"]) == (100, 200)
+    body = canvas["items"][0]["items"][0]["body"]
+    assert body["service"][0]["type"] == "ImageService3"
+    assert ":443" not in json.dumps(manifest)
+    assert body["id"] == "https://iiif.dasch.swiss/0856/x.jpx/full/max/0/default.jpg"
+    assert records[1]["iiif_manifest"] == ""
+
+
+def test_manifest_canvas_order() -> None:
+    parent = resource("abb10671")
+    kids = [image_resource(i, parent) for i in ("m1_10", "m1_2")]
+    _, manifests = p.build_records([parent], kids, LABELS)
+    labels = [c["id"].rsplit("/", 1)[1] for c in manifests["abb10671"]["items"]]
+    assert labels == ["m1_2", "m1_10"]
+
+
+def test_restricted_image_has_no_canvas() -> None:
+    parent = resource("abb10671")
+    rv = image_resource("m1", parent, perms="RV knora-admin:UnknownUser")
+    hidden = image_resource("m2", parent)
+    del hidden["knora-api:hasStillImageFileValue"]
+    assert p.viewable_image(rv) is None
+    assert p.viewable_image(hidden) is None
+    _, manifests = p.build_records([parent], [rv, hidden], LABELS)
+    assert manifests == {}
+
+
+def test_parent_without_images_has_no_manifest() -> None:
+    assert p.build_manifest({"objectid": "x"}, []) is None
+    records, manifests = p.build_records(
+        [resource("abb21535")], [resource("m21535_2")], LABELS
+    )
+    assert manifests == {} and records[0]["iiif_manifest"] == ""
+
+
+def test_image_without_dimensions_skipped(caplog: pytest.LogCaptureFixture) -> None:
+    child = image_resource("m1", resource("abb10671"), dim=None)
+    assert p.viewable_image(child) is None
+    assert len(caplog.records) == 1
+
+
+def test_manifest_rights() -> None:
+    assert (
+        p.iiif_rights({"https://creativecommons.org/licenses/by/4.0/"})
+        == "http://creativecommons.org/licenses/by/4.0/"
+    )
+    assert p.iiif_rights({"http://rightsstatements.org/vocab/InC/1.0/"})
+    assert p.iiif_rights({"http://rightsstatements.org/vocab/InC/1.0/", "x"}) == ""
+    assert p.iiif_rights({"http://creativecommons.org/licenses/nope"}) == ""
+    assert p.iiif_rights({"not a uri"}) == ""
+    assert p.iiif_rights({""}) == ""
+
+
+def test_metadata_value_html() -> None:
+    value = p.html_value("[A&#59 [4]](https://x.org/a) <b>\nz")
+    assert value == (
+        '<span><a href="https://x.org/a">A; [4]</a> &lt;b&gt;<br/>z</span>'
+    )
+    assert p.html_value("[W](https://x.org/a_(b)) c") == (
+        '<span><a href="https://x.org/a_(b)">W</a> c</span>'
+    )
+    assert p.html_value('[L](https://x.org/a"b)') == (
+        '<span><a href="https://x.org/a&quot;b">L</a></span>'
+    )
+    assert p.html_value("plain") == "plain"
+    assert p.join_values(["a", "<span>b</span>"]) == "<span>a<br/>b</span>"
+
+
+def test_html_value_drops_unsafe_link_schemes() -> None:
+    assert p.html_value("[L](javascript:alert(1))") == "<span>L</span>"
+    assert p.html_value("[L](JaVaScRiPt:alert(1))") == "<span>L</span>"
+    assert p.html_value("[L](data:text/html,x)") == "<span>L</span>"
+    assert p.html_value("[L](java\tscript:x)") == "[L](java\tscript:x)"
+    assert p.html_value("[M](mailto:a@x.org)") == '<span><a href="mailto:a@x.org">M</a></span>'
+    assert p.html_value("[R](/items/a.html#b)") == '<span><a href="/items/a.html#b">R</a></span>'
+    assert p.html_value("[Q](https://x.org/?a=1&b=2)") == (
+        '<span><a href="https://x.org/?a=1&amp;b=2">Q</a></span>'
+    )
+
+
+def test_save_manifests_keeps_other_files(tmp_path: Path) -> None:
+    target = tmp_path / "objects"
+    (target / "thumbs").mkdir(parents=True)
+    (target / "thumbs" / "a.jpg").write_text("x")
+    (target / "old.json").write_text("{}")
+    (tmp_path / "objects.tmp").mkdir()
+    p.save_manifests({"new": {"id": 1}}, str(target), protected=())
+    assert sorted(f.name for f in target.iterdir()) == ["new.json", "thumbs"]
+    assert (target / "thumbs" / "a.jpg").exists()
+    assert (tmp_path / "objects.tmp").exists()
+    assert [f.name for f in tmp_path.iterdir() if f.name.startswith(".manifests-")] == []
+
+
+def test_save_manifests_rejects_overlap_with_thumbnails(tmp_path: Path) -> None:
+    thumbs = tmp_path / "objects" / "thumbs"
+    thumbs.mkdir(parents=True)
+    for target in (tmp_path / "objects", thumbs):
+        with pytest.raises(ValueError):
+            p.save_manifests({"new": {}}, str(target), protected=(str(thumbs),))
+    assert thumbs.exists()
+
+
+def test_save_manifests_removes_stale(tmp_path: Path) -> None:
+    (tmp_path / "old.json").write_text("{}")
+    p.save_manifests({"new": {"id": "ä"}}, str(tmp_path))
+    assert [f.name for f in tmp_path.iterdir()] == ["new.json"]
+    assert "ä" in (tmp_path / "new.json").read_text(encoding="utf-8")
+
+
+def test_save_manifests_keeps_old_files_on_error(tmp_path: Path) -> None:
+    (tmp_path / "old.json").write_text("{}")
+    with pytest.raises(TypeError):
+        p.save_manifests({"new": {"id": object()}}, str(tmp_path))
+    assert (tmp_path / "old.json").exists()
+
+
+def test_csv_columns_order() -> None:
+    assert p.COLUMNS[-3:] == ("ark", "ark_version", "iiif_manifest")
+    records, _ = p.build_records([resource("abb10671")], [resource("m10671_1")], LABELS)
+    assert list(records[0]) == list(p.COLUMNS)
+
+
+def test_manifest_urls_match_files(tmp_path: Path) -> None:
+    parent = resource("abb10671")
+    records, manifests = p.build_records(
+        [parent], [image_resource("m1", parent)], LABELS
+    )
+    p.save_manifests(manifests, str(tmp_path))
+    for record in records:
+        if record["iiif_manifest"]:
+            assert (tmp_path / record["iiif_manifest"].rsplit("/", 1)[1]).exists()

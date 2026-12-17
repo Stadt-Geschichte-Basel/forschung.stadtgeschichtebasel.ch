@@ -28,6 +28,10 @@ Die folgende Grafik veranschaulicht das Datenmodell mit Metadatenfeldern für ei
 
 ![Datenmodell](assets/img/sgb_datamodel.svg){:style="max-width: 70%; display: block; margin: auto;"}
 
+### Persistente Identifikatoren und IIIF
+
+Jedes Objekt hat einen persistenten Identifikator (ARK) bei DaSCH, dazu einen ARK für die aktuelle Version. Beide Links stehen im Quellenkasten jeder Objektseite. Objekte mit Bildern haben ausserdem ein IIIF-Manifest, das sich in IIIF-fähigen Viewern öffnen lässt. Die drei Werte stehen auch in den Spalten `ark`, `ark_version` und `iiif_manifest` der Metadatendateien.
+
 ### EDTF
 
 Das [Extended Date Time Format (EDTF)](https://www.loc.gov/standards/datetime/){:target="\_blank"} ist ein auf [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html){:target="\_blank"} aufbauender Standard, der über einfache Datumsangaben hinausgeht und es ermöglicht, komplexe, unsichere, ungefähre oder mehrdeutige Zeitangaben strukturiert und maschinenlesbar festzuhalten. Die wichtigsten Funktionalitäten und Merkmale sind:

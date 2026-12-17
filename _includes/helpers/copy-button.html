@@ -1,0 +1,15 @@
+{% comment %}
+  Copy button. Parameter: text (string to copy). Labels come from the citation-box translations.
+{% endcomment %}
+{% assign copy_tr = site.data.translations._includes.item['citation-box.html'] %}
+<button
+  type="button"
+  class="btn btn-sm btn-outline-primary ms-1 py-0"
+  data-copy="{{ include.text | escape }}"
+  data-copied="{{ copy_tr.copied[site.lang] | default: 'Kopiert' | escape }}"
+  aria-label="{{ copy_tr.copy[site.lang] | default: 'Kopieren' | escape }}"
+>
+  <svg class="bi" width="1em" height="1em" fill="currentColor" aria-hidden="true">
+    <use xlink:href="{{ '/assets/lib/icons/bootstrap-icons.svg' | relative_url }}#clipboard"/>
+  </svg>
+</button>
