@@ -61,10 +61,11 @@
           :
         </dt>
         <dd>
-          <a href="{{ page.iiif_manifest }}?manifest={{ page.iiif_manifest }}">
+          {% assign iiif_path = page.iiif_manifest | remove: site.url %}
+          <a href="{{ iiif_path | relative_url }}?manifest={{ page.iiif_manifest }}">
             <img src="{{ '/assets/img/iiif-logo.svg' | relative_url }}" alt="IIIF-Manifest" height="20">
           </a>
-          <a href="{{ page.iiif_manifest }}">{{ page.iiif_manifest }}</a>
+          <a href="{{ iiif_path | relative_url }}">{{ page.iiif_manifest }}</a>
           {% include helpers/copy-button.html text=page.iiif_manifest %}
         </dd>
       {% endif %}
