@@ -182,7 +182,7 @@ An ARK resolves in two steps. The resolver `ark.dasch.swiss` redirects to `https
 - Images come from the DaSCH IIIF image service (`ImageService3`, profile `level2`). The manifest holds no image files.
 - Canvas ids are not resolvable URLs. IIIF Presentation 3.0 allows this.
 - Metadata and the German labels follow `_data/config-metadata.csv`. The ARK is a link.
-- Open the manifest URL in a IIIF viewer, or use the IIIF logo on the item page.
+- Open the manifest URL in a IIIF viewer, or drag the IIIF logo from the item page into a viewer.
 
 ### Media URLs
 
