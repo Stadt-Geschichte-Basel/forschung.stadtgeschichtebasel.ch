@@ -24,9 +24,35 @@ cp ARCHIVE.md "$OUT/ARCHIVE.md"
 # Original files of all public PDFs. The site only links to them on DaSCH.
 python3 - "$OUT" <<'EOF'
 import csv
+import os
 import sys
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
+
+ATTEMPTS = 4
+DELAY = float(os.environ.get("ARCHIVE_RETRY_DELAY", "2"))
+
+
+def fetch(url: str) -> bytes:
+    """Downloads a file. Retries transient errors, then stops the archive."""
+    request = urllib.request.Request(url, headers={"User-Agent": "archive-builder"})
+    for attempt in range(1, ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=120) as response:
+                return response.read()
+        except urllib.error.HTTPError as error:
+            transient = error.code == 429 or error.code >= 500
+            if not transient:
+                raise SystemExit(f"Download failed ({error.code}): {url}")
+        except (urllib.error.URLError, TimeoutError):
+            pass
+        if attempt == ATTEMPTS:
+            raise SystemExit(f"Download failed after {ATTEMPTS} attempts: {url}")
+        time.sleep(DELAY * 2 ** (attempt - 1))
+    raise SystemExit(f"Download failed: {url}")
+
 
 out = Path(sys.argv[1])
 target = out / "objects" / "pdf"
@@ -46,7 +72,7 @@ missing = [
 if missing:
     raise SystemExit(f"PDFs without a preview in the archive: {', '.join(missing)}")
 for row in rows:
-    data = urllib.request.urlopen(row["object_location"], timeout=120).read()
+    data = fetch(row["object_location"])
     if not data.startswith(b"%PDF"):
         raise SystemExit(f"Not a PDF: {row['objectid']}")
     (target / f"{row['objectid']}.pdf").write_bytes(data)
