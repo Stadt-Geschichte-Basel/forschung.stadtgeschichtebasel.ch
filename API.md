@@ -119,9 +119,9 @@ The export adds three columns to the CSV and JSON files:
 - `ark_version`: the ARK of the current version of the record.
 - `iiif_manifest`: the URL of the IIIF Presentation manifest. Only parent records have this column filled.
 
-The columns are empty when DaSCH gives no value. Item pages hide an empty row.
+The export stops when a resource has no ARK or an ARK with a wrong prefix, so `ark` is never empty. `ark_version` is empty when DaSCH gives no version ARK. `iiif_manifest` is empty for children and for parents without a viewable image. Item pages hide an empty row.
 Each manifest is a IIIF Presentation 3.0 JSON file. It lists the viewable images of the parent and its children.
-Open the manifest URL in a IIIF viewer, or use the IIIF logo on the item page.
+Open the manifest URL in a IIIF viewer, or drag the IIIF logo from the item page into a viewer.
 
 ### Media URLs
 
