@@ -64,12 +64,13 @@
           :
         </dt>
         <dd>
-          {% assign iiif_path = page.iiif_manifest | remove: site.url %}
-          <a href="{{ iiif_path | relative_url }}?manifest={{ page.iiif_manifest }}">
+          {% assign iiif_path = page.iiif_manifest | remove_first: 'https://forschung.stadtgeschichtebasel.ch' %}
+          {% assign iiif_url = iiif_path | absolute_url %}
+          <a href="{{ iiif_url }}">
             <img src="{{ '/assets/img/iiif-logo.svg' | relative_url }}" alt="IIIF-Manifest" height="20">
           </a>
-          <a href="{{ iiif_path | relative_url }}">{{ page.iiif_manifest }}</a>
-          {% include helpers/copy-button.html text=page.iiif_manifest %}
+          <a href="{{ iiif_url }}">{{ iiif_url }}</a>
+          {% include helpers/copy-button.html text=iiif_url %}
         </dd>
       {% endif %}
     </dl>
