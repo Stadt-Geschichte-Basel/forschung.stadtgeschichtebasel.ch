@@ -30,9 +30,9 @@ Die folgende Grafik veranschaulicht das Datenmodell mit Metadatenfeldern für ei
 
 ### Persistente Identifikatoren und IIIF
 
-Jedes Objekt hat einen persistenten Identifikator (ARK) bei DaSCH. Der ARK bleibt gültig, auch wenn sich die Adresse dieser Plattform ändert. Dazu kommt ein ARK mit Zeitstempel. Er bezeichnet eine bestimmte Version des Objekts bei DaSCH. Beide Links stehen im Quellenkasten jeder Objektseite.
+Jedes Objekt hat einen persistenten Identifikator (ARK) bei DaSCH. Der ARK bleibt gültig, auch wenn sich die Adresse dieser Plattform ändert. Dazu kommt ein ARK mit Zeitstempel. Er bezeichnet eine bestimmte Version des Objekts bei DaSCH. Der persistente ARK steht im Quellenkasten jeder Objektseite. Den Versions-ARK zeigt der Quellenkasten nur, wenn DaSCH einen Versions-ARK liefert.
 
-Metadatenobjekte mit öffentlich zugänglichen Bildern haben ausserdem ein IIIF-Manifest. Es enthält die Bilder der untergeordneten Medienobjekte in ihrer Reihenfolge und lässt sich in IIIF-fähigen Viewern öffnen. Metadatenobjekte ohne öffentliches Bild, zum Beispiel mit nur einer PDF- oder CSV-Datei, haben kein Manifest.
+Metadatenobjekte mit öffentlich zugänglichen Bildern haben ausserdem ein IIIF-Manifest. Es enthält die Bilder der untergeordneten Medienobjekte in ihrer Reihenfolge und lässt sich in IIIF-fähigen Viewern öffnen. Ein öffentliches Vorschaubild allein garantiert aber kein Manifest. Bilder mit nur RV-Berechtigung (nur Vorschau) oder ohne Breite und Höhe erscheinen nicht im Manifest. Ein Metadatenobjekt mit nur solchen Bildern hat kein Manifest. Metadatenobjekte ohne öffentliches Bild, zum Beispiel mit nur einer PDF- oder CSV-Datei, haben kein Manifest.
 
 ### Metadatendateien (CSV und JSON)
 

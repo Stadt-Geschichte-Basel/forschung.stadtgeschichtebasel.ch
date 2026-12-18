@@ -21,8 +21,11 @@ copyAnnouncer();
 let showTimer;
 let clearTimer;
 
-function announce(text) {
+function announce(text, button) {
   const region = copyAnnouncer();
+  // An aria-modal dialog hides everything outside it. Keep the region inside the open dialog.
+  const host = button.closest(".modal") ?? document.body;
+  if (region.parentNode !== host) host.append(region);
   clearTimeout(showTimer);
   clearTimeout(clearTimer);
   region.textContent = "";
@@ -44,7 +47,7 @@ function showCopied(button) {
   note.textContent = button.dataset.copied;
   button.after(note);
   setTimeout(() => note.remove(), 2000);
-  announce(button.dataset.copied);
+  announce(button.dataset.copied, button);
 }
 
 // Without clipboard access, offer the text for manual copying.

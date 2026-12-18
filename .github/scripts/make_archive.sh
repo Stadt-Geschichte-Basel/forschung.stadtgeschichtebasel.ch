@@ -7,10 +7,9 @@
 set -euo pipefail
 
 OUT=sgb-research-archive
+test -f _site/index.html || { echo "_site/index.html is missing. Build the site first." >&2; exit 1; }
 rm -rf "$OUT" "$OUT.tar.gz" "$OUT.tar.gz.sha256"
 mkdir -p "$OUT/_data" "$OUT/objects"
-
-test -f _site/index.html || { echo "_site/index.html is missing. Build the site first." >&2; exit 1; }
 cp _data/sgb-metadata-csv.csv _data/sgb-metadata-json.json "$OUT/_data/"
 cp -R objects/manifests "$OUT/objects/"
 # The export creates objects/thumbs only after the first PDF thumbnail.
@@ -24,6 +23,7 @@ cp ARCHIVE.md "$OUT/ARCHIVE.md"
 # Original files of all public PDFs. The site only links to them on DaSCH.
 python3 - "$OUT" <<'EOF'
 import csv
+import http.client
 import os
 import sys
 import time
@@ -46,7 +46,7 @@ def fetch(url: str) -> bytes:
             transient = error.code == 429 or error.code >= 500
             if not transient:
                 raise SystemExit(f"Download failed ({error.code}): {url}")
-        except (urllib.error.URLError, TimeoutError):
+        except (urllib.error.URLError, http.client.HTTPException, ConnectionError, TimeoutError):
             pass
         if attempt == ATTEMPTS:
             raise SystemExit(f"Download failed after {ATTEMPTS} attempts: {url}")
@@ -109,4 +109,6 @@ tar -xzf "$OUT.tar.gz" -C "$CHECK"
 for required in ARCHIVE.md PROVENANCE.txt SHA256SUMS _site/index.html _data/sgb-metadata-csv.csv objects/manifests; do
   test -e "$CHECK/$OUT/$required" || { echo "Missing in the archive: $required" >&2; exit 1; }
 done
+# Same guard as the CI job "Check item pages": Jekyll exits with 0 when the export is missing.
+test -n "$(find "$CHECK/$OUT/_site/items" -name '*.html' 2>/dev/null | head -1)" || { echo "Missing in the archive: item pages in _site/items" >&2; exit 1; }
 echo "Wrote and checked $OUT.tar.gz"
