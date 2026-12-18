@@ -83,7 +83,7 @@ The build and the site depend on these external services:
 
 Cite the software and the research data separately.
 
-- **Software**: cite the Zenodo concept DOI [10.5281/zenodo.24995571](https://doi.org/10.5281/zenodo.24995571). It always points to the latest version. To cite one release, use its version DOI. The version DOI of v0.9.0 is [10.5281/zenodo.24995870](https://doi.org/10.5281/zenodo.24995870). [CITATION.cff](CITATION.cff) holds the metadata.
+- **Software**: cite the Zenodo concept DOI [10.5281/zenodo.24995571](https://doi.org/10.5281/zenodo.24995571). It always points to the latest version. To cite one release, use its version DOI. The version DOI of v0.9.0 is [10.5281/zenodo.24995870](https://doi.org/10.5281/zenodo.24995870). The Software Heritage ID (SWHID) of v0.9.0 is [`swh:1:rel:0cac03ac18cb3a573bdaa717306b4f1addf9a9a5`](https://archive.softwareheritage.org/swh:1:rel:0cac03ac18cb3a573bdaa717306b4f1addf9a9a5). [CITATION.cff](CITATION.cff) holds the metadata.
 - **Research data**: cite DaSCH project 0856 by its ARK [https://ark.dasch.swiss/ark:/72163/1/0856](https://ark.dasch.swiss/ark:/72163/1/0856). Cite one item by the value of its `ark` column. Cite a fixed version of an item by the value of its `ark_version` column.
 
 ### More documents
