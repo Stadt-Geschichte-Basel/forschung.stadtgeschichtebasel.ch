@@ -11,6 +11,88 @@ Open-source code of the **digital research data platform** for [Stadt.Geschichte
 [![Software Heritage](https://archive.softwareheritage.org/badge/origin/https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch)
 [![Latest release](https://img.shields.io/github/v/release/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch?include_prereleases)](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/releases)
 
+## 🗄️ Archive and reuse
+
+This repository is the archive of the **source code** of the research data platform. The research data itself lives at DaSCH. This section tells a future user what to find, cite and reuse.
+
+### What the archive contains
+
+- **This repository**: the Jekyll site, the export script `.github/workflows/process_data.py`, the tests and the documentation. It holds no research data, no media and no credentials.
+- **The research data**: [DaSCH project 0856](https://app.dasch.swiss/project/OVf9fHCnT5qRzQc0ZRW_TQ/data) is the authoritative source. The export script reads it anonymously and builds the CSV and JSON files.
+- **The built site**: [forschung.stadtgeschichtebasel.ch](https://forschung.stadtgeschichtebasel.ch) shows the data. Its images and files load from DaSCH servers.
+- **Code archives**: [Zenodo](https://doi.org/10.5281/zenodo.24995571) (the GitHub–Zenodo integration archives the source only) and [Software Heritage](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch) keep copies of the code.
+
+### Versions
+
+| Version | Data source | Content                                                                                                    |
+| ------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
+| v0.9.0  | Omeka S     | The last Omeka-based version. Source code only. It cannot rebuild the site.                                |
+| v1.0.0  | DaSCH       | The planned final version. It reads data from DaSCH project 0856 (see [Status](#-status-of-this-version)). |
+
+Check the [GitHub releases](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/releases) for the release state. The [CHANGELOG](CHANGELOG.md) lists the changes.
+
+### Public data API
+
+The site is static. It offers these files without a server:
+
+| Resource       | Location                                         | Content                                                            |
+| -------------- | ------------------------------------------------ | ------------------------------------------------------------------ |
+| CSV download   | `/assets/data/metadata.csv`                      | One row for each parent and each child                             |
+| JSON download  | `/assets/data/metadata.json`                     | The same records as `{"objects": [...]}`                           |
+| IIIF manifests | `/objects/manifests/<objectid>.json`             | One IIIF Presentation 3.0 file for each parent with a public image |
+| ARKs           | Columns `ark` and `ark_version` of the downloads | Persistent links that resolve at DaSCH                             |
+
+[API.md](API.md) lists all columns and the field mapping.
+
+### Identifiers and metadata model
+
+- `objectid` identifies a record, for example `abb01313` (parent) or `m01313` (child).
+- `parentid` links a child to its parent. Parents have an empty `parentid`.
+- `ark` is the persistent DaSCH identifier of the record. `ark_version` is the ARK of one fixed version.
+- `iiif_manifest` is the manifest URL of a parent. Children are canvases in the manifest of their parent.
+- An ARK resolves to DaSCH, not to this site. Item pages cite the page URL under "Bevorzugte Zitierung".
+
+The [Data Model](#-data-model) section and [docs/metadata.md](docs/metadata.md) describe the metadata fields.
+
+### Licenses
+
+- **Software**: [MIT License](LICENSE).
+- **Collection items**: each child record has its own license in the `license` column. The value is a license URI, for example Creative Commons or RightsStatements.org. Parent records have an empty `license`.
+- **Rights text**: the `rights` column holds the free text of the rights statement.
+- **Media**: media files are not part of this repository and not under the MIT License.
+
+### Dependencies
+
+The build and the site depend on these external services:
+
+- DaSCH DSP-API (`api.dasch.swiss`) for the metadata
+- DaSCH IIIF image server (`iiif.dasch.swiss`) and ingest server (`ingest.dasch.swiss`) for images and files
+- DaSCH ARK resolver (`ark.dasch.swiss`) for the persistent links
+- GitHub Pages for hosting
+
+[ARCHIVE.md](ARCHIVE.md) explains how to rebuild the site without DaSCH, how to serve a preserved copy, and the full list of dependencies.
+
+### Known limitations
+
+- The project ends on 31 December 2026. No one maintains the site, the data or this repository after that date.
+- Media that DaSCH does not release to anonymous users show a placeholder image and have no file link.
+- The site needs the external services above. If a service stops, images, files, ARK links or a rebuild fail.
+- A new import at DaSCH can create new ARKs. Old ARKs may then fail. Only DaSCH can prevent this.
+
+### How to cite
+
+Cite the software and the research data separately.
+
+- **Software**: cite the Zenodo concept DOI [10.5281/zenodo.24995571](https://doi.org/10.5281/zenodo.24995571). It always points to the latest version. To cite one release, use its version DOI. The version DOI of v0.9.0 is [10.5281/zenodo.24995870](https://doi.org/10.5281/zenodo.24995870). [CITATION.cff](CITATION.cff) holds the metadata.
+- **Research data**: cite DaSCH project 0856 by its ARK [https://ark.dasch.swiss/ark:/72163/1/0856](https://ark.dasch.swiss/ark:/72163/1/0856). Cite one item by the value of its `ark` column. Cite a fixed version of an item by the value of its `ark_version` column.
+
+### More documents
+
+- [Accessibility statement](pages/accessibility.md) (German; live at [`/barrierefreiheitserklaerung.html`](https://forschung.stadtgeschichtebasel.ch/barrierefreiheitserklaerung.html)). It covers this platform only. It records the final check of 16 December 2026 and the known barriers with alternatives.
+- [SETUP.md](SETUP.md) and [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
+- [SECURITY.md](SECURITY.md)
+- [ARCHIVE.md](ARCHIVE.md)
+
 ## 🔎 Overview
 
 Welcome to [Stadt.Geschichte.Basel](https://stadtgeschichtebasel.ch/), a historical research project at the University of Basel in Switzerland, funded with over 9 million Swiss Francs from public and private sources, running from 2017 to 2026. It is a comprehensive digital and print project that aims to present the multifaceted history of Basel from its earliest beginnings to the present day. Visit [Stadt.Geschichte.Basel](https://stadtgeschichtebasel.ch) to see how our digital portal brings Basel's history to life.
@@ -22,16 +104,16 @@ The collection data is maintained in the project [Stadt.Geschichte.Basel at DaSC
 
 ## 📌 Status of this version
 
-Version 1.0.0 is the final release of this software. The platform reads its data from [DaSCH](https://www.dasch.swiss/) (issue #240). Version 0.9.0 was the last Omeka-based version. This project gives no promise of future maintenance or support.
+Version 1.0.0 is the planned final release of this software. The platform reads its data from [DaSCH](https://www.dasch.swiss/) (issue #240). Version 0.9.0 was the last Omeka-based version. This project gives no promise of future maintenance or support.
 
-This release contains source code only. It holds no research data, collection media or credentials. It includes only site assets, such as logos and screenshots. The test fixtures in `tests/fixtures/` hold trimmed DaSCH responses, with a few collection titles and descriptions. The build needs access to the public DaSCH DSP-API. Visitors load images and files directly from DaSCH servers. The export renders PDF thumbnails into `objects/thumbs/`.
+The source archive (Git tag and Zenodo) contains source code only. It holds no research data, collection media or credentials. The final website archive `sgb-research-archive.tar.gz` (exports, manifests, thumbnails, public PDFs and the rendered site) is a separate file attached to the GitHub release, with its `.sha256` file; see [ARCHIVE.md](ARCHIVE.md). At project closure, the project team deposits it by hand in one collective Zenodo record together with the website archives of the portal and the documentation. The website archive gets no DOI of its own. The source archive includes only site assets, such as logos and screenshots. The test fixtures in `tests/fixtures/` hold trimmed DaSCH responses, with a few collection titles and descriptions. The build needs access to the public DaSCH DSP-API. Visitors load images and files directly from DaSCH servers. The export renders PDF thumbnails into `objects/thumbs/`.
 
 ## ⚙️ Features
 
 - **Static Site Generator**: Fast, scalable, minimal-maintenance architecture using Jekyll.
 - **Interactive Metadata Exploration**: Timelines, filters, annotations, and visualizations.
 - **Inclusive Metadata Practices**: Based on our [Manual for Creating Non-Discriminatory Metadata](https://maehr.github.io/diskriminierungsfreie-metadaten/).
-- **Accessibility-First Design**: Built with [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/) as a target, without a conformance claim, and designed with [Neurodiversity Design System](https://neurodiversity.design/) guidelines in mind.
+- **Accessibility**: [WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/) level AA is the target. The project makes no conformance claim. The design follows the [Neurodiversity Design System](https://neurodiversity.design/) guidelines. The [accessibility statement](pages/accessibility.md) lists the tests and the known barriers.
 - **Open Standards**: Schema.org, Open Graph, EDTF support, and reusable modular components.
 
 ### 🔧 Project-Specific Extensions to CollectionBuilder
@@ -277,7 +359,7 @@ npm run check
 npm run format
 
 # Format and commit
-npm run format && git add . && git commit -m "Format code"
+npm run format && git add . && git commit -m "style: format code"
 ```
 
 #### 5. Building for Production
@@ -309,7 +391,7 @@ npm run format
 
 # Commit changes
 git add .
-git commit -m "Add: description of changes"
+git commit -m "feat: describe the change"
 
 # Push to GitHub
 git push origin feature/my-new-feature
@@ -422,6 +504,8 @@ This project has comprehensive documentation to help you get started and contrib
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** - How to contribute to the project
 - **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)** - Common issues and solutions
 - **[API.md](API.md)** - API documentation and data integration guide
+- **[ARCHIVE.md](ARCHIVE.md)** - Preservation, rebuild without DaSCH, serving a preserved copy
+- **[SECURITY.md](SECURITY.md)** - Security status and how to report an issue
 
 ### Technical Documentation
 
@@ -443,13 +527,13 @@ This project has comprehensive documentation to help you get started and contrib
 
 This project is maintained by [@Stadt-Geschichte-Basel](https://github.com/Stadt-Geschichte-Basel). The project ends on 31 December 2026. The repository receives no further support or updates after that date.
 
-| Type                                  | Platforms                                                                                                     |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| 🚨 **Bug Reports**                    | [GitHub Issue Tracker](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/issues)    |
-| 🎁 **Feature Requests**               | [GitHub Issue Tracker](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/issues)    |
-| 🛡 **Report a security vulnerability** | [GitHub Issue Tracker](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/issues)    |
-| 💬 **General Questions**              | [GitHub Discussions](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/discussions) |
-| 📚 **Documentation Issues**           | [GitHub Issue Tracker](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/issues)    |
+| Type                                  | Platforms                                                                                                  |
+| ------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| 🚨 **Bug Reports**                    | [GitHub Issue Tracker](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/issues) |
+| 🎁 **Feature Requests**               | [GitHub Issue Tracker](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/issues) |
+| 🛡 **Report a security vulnerability** | See [SECURITY.md](SECURITY.md)                                                                             |
+| 💬 **General Questions**              | [GitHub Issue Tracker](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/issues) |
+| 📚 **Documentation Issues**           | [GitHub Issue Tracker](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/issues) |
 
 ## 🤝 Contributing
 
@@ -471,6 +555,6 @@ See the full list of [contributors](https://github.com/Stadt-Geschichte-Basel/fo
 ## 📜 License
 
 This codebase is released under the [MIT License](LICENSE).
-**Note:** Content and media objects on [forschung.stadtgeschichtebasel.ch](https://forschung.stadtgeschichtebasel.ch) are _not_ included under this license. See each item's metadata for usage rights.
+**Note:** Content and media objects on [forschung.stadtgeschichtebasel.ch](https://forschung.stadtgeschichtebasel.ch) are _not_ included under this license. See the `license` and `rights` fields of each item.
 
 External libraries under `assets/lib/` are licensed separately.

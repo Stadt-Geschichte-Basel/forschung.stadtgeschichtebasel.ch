@@ -23,12 +23,12 @@ Before you begin, ensure you have the following installed on your system:
    - [Download Git](https://git-scm.com/downloads)
    - Verify installation: `git --version`
 
-2. **Node.js** (version 18.x or higher) and **npm**
+2. **Node.js** (version 22 or higher) and **npm**
 
    - [Download Node.js](https://nodejs.org/)
    - Verify installation: `node --version` and `npm --version`
 
-3. **Ruby** (version 2.7.0 or higher) and **Bundler**
+3. **Ruby** (version in `.ruby-version`, currently 3.3.14) and **Bundler** (version 2.5.22, from `Gemfile.lock`)
 
    - [Download Ruby](https://www.ruby-lang.org/en/downloads/)
    - Verify installation: `ruby --version`
@@ -41,7 +41,7 @@ Before you begin, ensure you have the following installed on your system:
 
 ### Optional but Recommended
 
-- **Python** (version 3.9 or higher) - required for data processing
+- **Python** (version 3.13, set in `.python-version`) - required for data processing. `uv` installs it for you.
 - **Text Editor**: [VS Code](https://code.visualstudio.com/), [Sublime Text](https://www.sublimetext.com/), or your preferred editor
 - **Browser**: Chrome, Firefox, or Safari for testing
 
@@ -268,12 +268,12 @@ npm run format
 ```bash
 # Install the required Ruby version using rbenv or rvm
 # For rbenv:
-rbenv install 2.7.0
-rbenv local 2.7.0
+rbenv install   # reads .ruby-version
+rbenv local 3.3.14
 
 # For rvm:
-rvm install 2.7.0
-rvm use 2.7.0
+rvm install 3.3.14
+rvm use 3.3.14
 ```
 
 #### Issue: Bundle install fails
@@ -346,6 +346,14 @@ npm run populate
 # Check your network access to api.dasch.swiss.
 ```
 
+To build without DaSCH, write a small sample export from the test fixtures:
+
+```bash
+uv run tests/fixture_export.py
+```
+
+The command stops if an export exists. For the full site, restore the preserved data as described in [ARCHIVE.md](ARCHIVE.md).
+
 ### Getting More Help
 
 If you're still having issues:
@@ -385,6 +393,7 @@ Now that your environment is set up:
 | `npm run build`            | Build site for testing                          |
 | `npm run build:production` | Build site with production optimizations        |
 | `npm run populate`         | Fetch and process data from DaSCH               |
+| `npm run populate:fixture` | Write a small sample export without DaSCH       |
 | `npm run clean`            | Remove generated files                          |
 | `npm run format`           | Format code with Prettier                       |
 | `npm run check`            | Check code formatting without making changes    |

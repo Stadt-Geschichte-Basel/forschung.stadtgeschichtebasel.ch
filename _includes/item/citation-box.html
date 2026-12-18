@@ -36,7 +36,8 @@
         </dt>
         <dd>
           <a href="{{ page.ark }}">{{ page.ark }}</a>
-          {% include helpers/copy-button.html text=page.ark %}
+          {% assign copy_label = site.data.translations._includes.item['citation-box.html'].ark[site.lang] %}
+          {% include helpers/copy-button.html text=page.ark label=copy_label %}
         </dd>
       {% endif %}
       {% if page.ark_version and page.ark_version != '' %}
@@ -49,7 +50,8 @@
         </dt>
         <dd>
           <a href="{{ page.ark_version }}">{{ page.ark_version }}</a>
-          {% include helpers/copy-button.html text=page.ark_version %}
+          {% assign copy_label = site.data.translations._includes.item['citation-box.html']['ark-version'][site.lang] %}
+          {% include helpers/copy-button.html text=page.ark_version label=copy_label %}
         </dd>
       {% endif %}
       {% if page.iiif_manifest and page.iiif_manifest != '' %}
@@ -67,7 +69,8 @@
             <img src="{{ '/assets/img/iiif-logo.svg' | relative_url }}" alt="IIIF-Manifest" height="20">
           </a>
           <a href="{{ iiif_url }}">{{ iiif_url }}</a>
-          {% include helpers/copy-button.html text=iiif_url %}
+          {% assign copy_label = site.data.translations._includes.item['citation-box.html']['iiif-manifest'][site.lang] %}
+          {% include helpers/copy-button.html text=iiif_url label=copy_label %}
         </dd>
       {% endif %}
     </dl>

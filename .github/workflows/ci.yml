@@ -43,6 +43,9 @@ jobs:
       - name: Check Python
         run: npm run check:python
 
+      - name: Run tests
+        run: uv run pytest
+
   jekyll:
     needs: [prettier, python]
     runs-on: ubuntu-latest
@@ -50,10 +53,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v5
 
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      # The real exports are not in Git. Build with the offline fixture export.
+      - name: Create fixture export
+        run: uv run tests/fixture_export.py
+
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1.343.0
         with:
-          ruby-version: '3.3'
+          ruby-version: .ruby-version
           bundler-cache: true
           cache-version: 0
 
@@ -61,3 +78,7 @@ jobs:
         run: bundle exec jekyll build
         env:
           JEKYLL_ENV: production
+
+      # Jekyll exits with 0 when the export is missing. Fail on a site without item pages.
+      - name: Check item pages
+        run: test -n "$(find _site/items -name '*.html' 2>/dev/null | head -1)"

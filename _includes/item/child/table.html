@@ -104,6 +104,10 @@
                                   },
                                   // order based on first column
                                   order: [[ 0, "asc" ]],
+                                  // The scroll body holds no focusable element. Make it focusable, so that keyboard users can scroll it.
+                                  initComplete: function () {
+                                      this.api().table().container().querySelector('.dt-scroll-body')?.setAttribute('tabindex', '0');
+                                  },
                               });
                           } else {
                               console.error('No data found or data format is incorrect for {{ table_id }}.');

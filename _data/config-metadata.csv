@@ -6,7 +6,7 @@ relation,Verwandte Ressourcen,,true,DCTERMS.relation,relation
 coverage,Epoche,true,,DCTERMS.coverage,
 isPartOf,Gehört zu,,true,DCTERMS.isPartOf,isPartOf
 creator,Ersteller*in,,true,DCTERMS.creator,creator
-date,Datum <a href='/data.html#edtf'>ℹ️<a>,,,DCTERMS.date,dateCreated
+date,Datum <a href='/data.html#edtf' aria-label='Hinweis zum Datumsformat'>ℹ️</a>,,,DCTERMS.date,dateCreated
 source,Quelle,,true,DCTERMS.source,
 publisher,Verantwortliche Gedächtnisinstitution,,true,DCTERMS.publisher,publisher
 type,Typ,,,DCTERMS.type,

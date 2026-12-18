@@ -74,7 +74,7 @@ organization-logo-nav: assets/img/logo.svg
 # (this is done automatically by gh-pages build)
 #
 # ignore stuff
-exclude: [docs/, Rakefile, README.md, LICENSE, CITATION.cff, CODE_OF_CONDUCT.md, CONTRIBUTING.md, SECURITY.md]
+exclude: [docs/, Rakefile, README.md, LICENSE, CITATION.cff, CODE_OF_CONDUCT.md, CONTRIBUTING.md, SECURITY.md, sgb-research-archive, sgb-research-archive.tar.gz, sgb-research-archive.tar.gz.sha256]
 # compress CSS output
 sass:
   style: compressed

@@ -28,8 +28,8 @@ Your Ruby version is X.X.X, but your Gemfile specified Y.Y.Y
 
 ```bash
 # Install the correct Ruby version
-rbenv install 2.7.0
-rbenv local 2.7.0
+rbenv install   # reads .ruby-version
+rbenv local 3.3.14
 
 # Verify
 ruby --version
@@ -40,8 +40,8 @@ bundle install
 
 ```bash
 # Install the correct Ruby version
-rvm install 2.7.0
-rvm use 2.7.0
+rvm install 3.3.14
+rvm use 3.3.14
 
 # Verify
 ruby --version
@@ -120,7 +120,7 @@ npm install -g npm@latest
 3. **Check Node.js version**:
 
 ```bash
-node --version  # Should be 18.x or higher
+node --version  # Should be 22 or higher
 ```
 
 If your version is too old, [download and install the latest LTS version](https://nodejs.org/).
@@ -144,7 +144,7 @@ pipx install uv
 2. **Verify Python version**:
 
 ```bash
-python --version  # Should be 3.9 or higher
+python --version  # Should be 3.13 or higher
 ```
 
 3. **Reset Python environment**:
@@ -283,6 +283,8 @@ curl -s https://api.dasch.swiss/admin/projects/shortcode/0856
 
 **Problem**: The site builds but no collection items appear
 
+Jekyll exits with code 0 when the exports are missing. It only logs `Error cb_page_gen: Data value 'sgb-metadata-csv' does not match any site data`.
+
 **Solutions**:
 
 1. **Check if metadata files exist**:
@@ -304,6 +306,8 @@ npm run clean
 npm run populate
 npm run dev
 ```
+
+Without access to DaSCH, restore the preserved data (see [ARCHIVE.md](ARCHIVE.md)). Or write a small sample export with `uv run tests/fixture_export.py`.
 
 4. **Check for errors in metadata CSV**:
 

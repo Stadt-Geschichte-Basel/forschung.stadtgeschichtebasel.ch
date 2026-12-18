@@ -14,11 +14,11 @@ layout: page
         class="btn-group btn-group-toggle d-flex justify-content-center"
         data-toggle="buttons"
         role="group"
+        aria-label="{{ site.data.translations['_layouts']['browse.html'].views[site.lang] | default: 'Views' }}"
       >
         <a
           href="{{ '/browse.html' | relative_url }}"
           class="btn btn-outline-primary btn-lg"
-          aria-pressed="true"
           aria-label="{{ site.data.translations['_layouts']['browse.html'].view-objects[site.lang] | default: 'Show object view' }}"
         >
           {{ site.data.translations._layouts['browse.html'].objects[site.lang] | default: 'Objects' }}
@@ -33,6 +33,7 @@ layout: page
         <a
           href="{{ '/eras.html' | relative_url }}"
           class="btn btn-primary btn-lg active"
+          aria-current="page"
           aria-label="{{ site.data.translations['_layouts']['browse.html'].view-eras[site.lang] | default: 'Show list of eras' }}"
         >
           {{ site.data.translations._layouts['browse.html'].eras[site.lang] | default: 'Eras' }}

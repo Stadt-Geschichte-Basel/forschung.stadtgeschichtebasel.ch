@@ -58,14 +58,14 @@
               <div class="modal-dialog modal-xxl">
                 <div class="modal-content text-start">
                   <div class="modal-header ">
-                    <div class="modal-title w-100" id="{{ child.objectid }}ModalLabel">
+                    <div class="modal-title w-100">
                       <div class="row d-flex align-items-center">
                         <div class="col-12 text-end mb-2">
                           <button
                             type="button"
                             class="btn-close"
                             data-bs-dismiss="modal"
-                            aria-label="Close"
+                            aria-label="{{ site.data.translations['_includes']['item']['child']['compound-item-modal-gallery.html']['close'][site.lang] | default: 'Close' }}"
                             onclick="stopMedia();history.pushState('', '', window.location.pathname)"
                           ></button>
                         </div>
@@ -82,12 +82,9 @@
                               data-bs-toggle="modal"
                               onclick="stopMedia();window.location.hash='{{ prev_item_id }}'"
                               class="btn btn-outline-dark btn-sm prev-child-button"
+                              aria-label="{{ site.data.translations['_includes']['item']['child']['compound-item-modal-gallery.html']['previous'][site.lang] | default: 'Previous Item' }}"
                             >
-                              <svg
-                                class="bi icon-sprite"
-                                role="img"
-                                aria-label="{{ site.data.translations['_includes']['item']['child']['compound-item-modal-gallery.html']['previous'][site.lang] | default: "Previous Item" }}"
-                              >
+                              <svg class="bi icon-sprite" aria-hidden="true">
                                 <use xlink:href="{{ '/assets/lib/cb-icons.svg' | relative_url }}#arrow-left"/>
                               </svg>
                               <span class="d-none d-md-inline">
@@ -100,11 +97,11 @@
                           </div>
                         {% endif %}
                         <div class="{% if children.size > 1 %}col-8 col-md-6{% else %}col-12{% endif %} align-items-center text-center">
-                          <h3 class="h5 mb-0">
+                          <h2 class="h5 mb-0" id="{{ child.objectid }}ModalLabel">
                             {{ page.title }}
                             <span class="d-none d-md-inline">–</span><span class="d-md-none"><br></span>
                             {{ forloop.index }} / {{ children | size }}
-                          </h3>
+                          </h2>
                         </div>
                         {% if children.size > 1 %}
                           <div class="col-2 col-md-3 d-flex justify-content-end">
@@ -113,6 +110,7 @@
                               data-bs-toggle="modal"
                               onclick="stopMedia();window.location.hash='{{ next_item_id }}'"
                               class="btn btn-outline-dark btn-sm next-child-button"
+                              aria-label="{{ site.data.translations['_includes']['item']['child']['compound-item-modal-gallery.html']['next'][site.lang] | default: 'Next Item' }}"
                             >
                               <span class="d-none d-md-inline">
                                 {{-
@@ -120,11 +118,7 @@
                                   | default: 'Next Item'
                                 -}}
                               </span>
-                              <svg
-                                class="bi icon-sprite"
-                                role="img"
-                                aria-label="{{ site.data.translations['_includes']['item']['child']['compound-item-modal-gallery.html']['next'][site.lang] | default: "Next Item" }}"
-                              >
+                              <svg class="bi icon-sprite" aria-hidden="true">
                                 <use xlink:href="{{ '/assets/lib/cb-icons.svg' | relative_url }}#arrow-right"/>
                               </svg>
                             </button>
@@ -224,4 +218,23 @@
       }
     });
   }
+
+  // Keep the address bar, media and keyboard focus in step with the dialogs.
+  // This also covers closing with Escape or a click on the backdrop.
+  document.addEventListener('hidden.bs.modal', (event) => {
+    const modal = event.target;
+    if (!modal.id) return;
+    stopMedia();
+    if (window.location.hash === '#' + modal.id) {
+      history.pushState('', '', window.location.pathname);
+    }
+    // When no dialog follows, return focus to the button that opens this dialog.
+    setTimeout(() => {
+      if (document.querySelector('.modal.show')) return;
+      const active = document.activeElement;
+      if (active && active !== document.body && !modal.contains(active)) return;
+      const opener = document.querySelector('#' + modal.id + 'Card a[data-bs-toggle="modal"]');
+      if (opener) opener.focus();
+    }, 50);
+  });
 </script>

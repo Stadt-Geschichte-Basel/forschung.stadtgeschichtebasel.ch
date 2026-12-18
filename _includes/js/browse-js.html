@@ -48,7 +48,7 @@ function makeCard(obj) {
             (srcset ? ' data-srcset="' + srcset + '" data-sizes="auto"' : '') + ' alt="' + imgAlt + '"></a>';
     }
     // title
-    card += '<div class="card-body text-center"> <h3 class="card-title h4"><a href="' + itemHref + '" class="text-dark">' + obj.title + '</a></h3>';
+    card += '<div class="card-body text-center"> <h2 class="card-title h4"><a href="' + itemHref + '" class="text-dark">' + obj.title + '</a></h2>';
     // icon thumb for item without image
     if(thumbIcon){
         card += '<p><a href="' + itemHref + '">' + thumbIcon + '</a></p>';

@@ -1,13 +1,18 @@
 {% comment %}
-  Copy button. Parameter: text (string to copy). Labels come from the citation-box translations.
+  Copy button. Parameters: text (string to copy), label (name of the copied value, for the accessible name).
+  Other labels come from the citation-box translations.
 {% endcomment %}
 {% assign copy_tr = site.data.translations._includes.item['citation-box.html'] %}
+{% assign copy_label = copy_tr.copy[site.lang] | default: 'Kopieren' %}
+{% if include.label and include.label != '' %}
+  {% assign copy_label = copy_label | append: ': ' | append: include.label %}
+{% endif %}
 <button
   type="button"
-  class="btn btn-sm btn-outline-primary ms-1 py-0"
+  class="btn btn-sm btn-outline-primary ms-1"
   data-copy="{{ include.text | escape }}"
   data-copied="{{ copy_tr.copied[site.lang] | default: 'Kopiert' | escape }}"
-  aria-label="{{ copy_tr.copy[site.lang] | default: 'Kopieren' | escape }}"
+  aria-label="{{ copy_label | escape }}"
 >
   <svg class="bi" width="1em" height="1em" fill="currentColor" aria-hidden="true">
     <use xlink:href="{{ '/assets/lib/icons/bootstrap-icons.svg' | relative_url }}#clipboard"/>

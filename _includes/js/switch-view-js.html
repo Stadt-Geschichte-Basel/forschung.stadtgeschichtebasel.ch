@@ -12,6 +12,9 @@
     buttons.forEach((button, index) => {
       button.style.display = index === buttons.length - 1 ? 'none' : 'block';
     });
+
+    // The toggle button is now hidden. Keep keyboard focus in the list of views.
+    if (buttons.length > 1) buttons[0].focus();
   }
 
   // Resizing with debounce

@@ -11,8 +11,9 @@ vendor/
 # Ignore mac files 
 .DS_Store
 
-# temporarily ignore gemfile.lock
-Gemfile.lock
+# Generated DaSCH exports (research data, not source code). Created by process_data.py.
+_data/sgb-metadata-csv.csv
+_data/sgb-metadata-json.json
 
 # Generated DaSCH exports (research data, not source code). Created by process_data.py.
 _data/sgb-metadata-csv.csv
@@ -42,3 +43,7 @@ __pycache__/
 .venv/
 venv/
 
+
+# Website archive built by .github/scripts/make_archive.sh
+sgb-research-archive/
+sgb-research-archive.tar.gz*
