@@ -4,7 +4,7 @@ All notable changes to this project are documented here.
 
 ## Unreleased (planned v1.0.0)
 
-<!-- Replace this heading with "## v1.0.0 (<release date>)" at release. Keep the ARK and IIIF entries only if PR #298 is merged before the release. -->
+<!-- Replace this heading with "## v1.0.0 (<release date>)" at release. -->
 
 This is the first release that reads its data from DaSCH. The platform no longer uses the Omeka S instance.
 The source archive contains source code only. It holds no research data. The data archive is a separate file attached to the release (see ARCHIVE.md). The build needs access to the public DaSCH DSP-API.
@@ -18,12 +18,19 @@ The source archive contains source code only. It holds no research data. The dat
 - Read collection from DaSCH DSP-API (#293)
 - Add DaSCH ARKs, version ARKs and IIIF manifests to the data export, the item pages and the public downloads (#297, #298)
 - Open PDF thumbnails in child modals in the browser (#298)
+- Attach the website archive to the final GitHub release (#299)
+
+### Bug Fixes
+
+- Improve keyboard focus, labels, target size, view switchers, modals and copy buttons (#299)
+- Escape CSV quotes and keep generated exports out of the source tree (#299)
 
 ### Documentation
 
 - Address open review comments from #293
 - Remove the test-phase notice from the home page
-- Describe archive and reuse, software and data citation, and the security status
+- Describe archive and reuse, software and data citation, and the security status (#299)
+- Add the archive and rebuild guide `ARCHIVE.md` and record the data state of the final export
 
 ## v0.9.0 (2026-12-09)
 
