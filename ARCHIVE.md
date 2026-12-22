@@ -278,7 +278,7 @@ The three website archives are `sgb-portal-archive.tar.gz` (portal), `sgb-docume
 
 ## Data state
 
-This section describes the export of 18 December 2026.
+This section describes the export of 22 December 2026.
 The source is the live `assets/data/metadata.csv` after the deploy of commit `1c3f6ae`.
 
 | Item                                                 | Count |
@@ -294,7 +294,6 @@ The source is the live `assets/data/metadata.csv` after the deploy of commit `1c
 Known exceptions:
 
 - 298 child records have an empty `object_location`. They show the placeholder image and have no file link. 296 of them have the rights statement `InC` or `InC-RUU`. Two have an open license but no public file: `m19640` (Public Domain Mark) and `m38098` (CC BY-SA 4.0).
-- The Figures references in `relation` are the values at the time of the export. Issue sgb-figures#33 updates them in DaSCH before the final release.
 - The counts describe the export only. This repository does not check the export for completeness against DaSCH.
 
 ARK check: on 18 December 2026, the project ARK and nine item ARKs (`ark` and `ark_version`) redirected to DaSCH (HTTP 302).
