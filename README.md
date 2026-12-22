@@ -161,7 +161,11 @@ The data model has no subject field. Stadt.Geschichte.Basel decided not to assig
             title
             description
             temporal
+            language lpar;ISO 639-1 code&rpar;
             [isPartOf;isPartOf] &lpar;Data DOIs&rpar;
+            ark
+            ark_version
+            iiif_manifest
         }
         class media {
             id
@@ -176,10 +180,12 @@ The data model has no subject field. Stadt.Geschichte.Basel decided not to assig
             format
             extent
             [source] &lpar;source and catalogue link&rpar;
-            language &lpar;ISO 639-2 code&rpar;
+            language &lpar;ISO 639-1 code&rpar;
             [relation] &lpar;internal links, link to GitHub&rpar;
             rights
             license
+            ark
+            ark_version
         }
     metadata "n" --> "m" media
     style metadata stroke:#3a1e3e,fill:#fff,color:#3a1e3e
