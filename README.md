@@ -24,9 +24,9 @@ This repository is the archive of the **source code** of the research data platf
 
 ### Versions
 
-| Version | Data source | Content                                                                                                    |
-| ------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
-| v0.9.0  | Omeka S     | The last Omeka-based version. Source code only. It cannot rebuild the site.                                |
+| Version | Data source | Content                                                                                            |
+| ------- | ----------- | -------------------------------------------------------------------------------------------------- |
+| v0.9.0  | Omeka S     | The last Omeka-based version. Source code only. It cannot rebuild the site.                        |
 | v1.0.0  | DaSCH       | The final version. It reads data from DaSCH project 0856 (see [Status](#-status-of-this-version)). |
 
 Check the [GitHub releases](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/releases) for the release state. The [CHANGELOG](CHANGELOG.md) lists the changes.
