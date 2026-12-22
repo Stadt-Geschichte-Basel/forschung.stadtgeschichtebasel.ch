@@ -161,7 +161,7 @@ The data model has no subject field. Stadt.Geschichte.Basel decided not to assig
             title
             description
             temporal
-            language lpar;ISO 639-1 code&rpar;
+            language &lpar;ISO 639-1 code&rpar;
             [isPartOf;isPartOf] &lpar;Data DOIs&rpar;
             ark
             ark_version
