@@ -2,9 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## Unreleased (planned v1.0.0)
-
-<!-- Replace this heading with "## v1.0.0 (<release date>)" at release. -->
+## v1.0.0 (2026-12-22)
 
 This is the first release that reads its data from DaSCH. The platform no longer uses the Omeka S instance.
 The source archive contains source code only. It holds no research data. The data archive is a separate file attached to the release (see ARCHIVE.md). The build needs access to the public DaSCH DSP-API.
