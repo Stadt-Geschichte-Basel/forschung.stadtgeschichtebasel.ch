@@ -24,10 +24,10 @@ This repository is the archive of the **source code** of the research data platf
 
 ### Versions
 
-| Version | Data source | Content                                                                                                    |
-| ------- | ----------- | ---------------------------------------------------------------------------------------------------------- |
-| v0.9.0  | Omeka S     | The last Omeka-based version. Source code only. It cannot rebuild the site.                                |
-| v1.0.0  | DaSCH       | The planned final version. It reads data from DaSCH project 0856 (see [Status](#-status-of-this-version)). |
+| Version | Data source | Content                                                                                            |
+| ------- | ----------- | -------------------------------------------------------------------------------------------------- |
+| v0.9.0  | Omeka S     | The last Omeka-based version. Source code only. It cannot rebuild the site.                        |
+| v1.0.0  | DaSCH       | The final version. It reads data from DaSCH project 0856 (see [Status](#-status-of-this-version)). |
 
 Check the [GitHub releases](https://github.com/Stadt-Geschichte-Basel/forschung.stadtgeschichtebasel.ch/releases) for the release state. The [CHANGELOG](CHANGELOG.md) lists the changes.
 
@@ -83,7 +83,7 @@ The build and the site depend on these external services:
 
 Cite the software and the research data separately.
 
-- **Software**: cite the Zenodo concept DOI [10.5281/zenodo.24995571](https://doi.org/10.5281/zenodo.24995571). It always points to the latest version. To cite one release, use its version DOI. The version DOI of v0.9.0 is [10.5281/zenodo.24995870](https://doi.org/10.5281/zenodo.24995870). [CITATION.cff](CITATION.cff) holds the metadata.
+- **Software**: cite the Zenodo concept DOI [10.5281/zenodo.24995571](https://doi.org/10.5281/zenodo.24995571). It always points to the latest version. To cite one release, use its version DOI. The version DOI of v0.9.0 is [10.5281/zenodo.24995870](https://doi.org/10.5281/zenodo.24995870). The Software Heritage ID (SWHID) of v0.9.0 is [`swh:1:rel:0cac03ac18cb3a573bdaa717306b4f1addf9a9a5`](https://archive.softwareheritage.org/swh:1:rel:0cac03ac18cb3a573bdaa717306b4f1addf9a9a5). [CITATION.cff](CITATION.cff) holds the metadata.
 - **Research data**: cite DaSCH project 0856 by its ARK [https://ark.dasch.swiss/ark:/72163/1/0856](https://ark.dasch.swiss/ark:/72163/1/0856). Cite one item by the value of its `ark` column. Cite a fixed version of an item by the value of its `ark_version` column.
 
 ### More documents
@@ -104,9 +104,9 @@ The collection data is maintained in the project [Stadt.Geschichte.Basel at DaSC
 
 ## 📌 Status of this version
 
-Version 1.0.0 is the planned final release of this software. The platform reads its data from [DaSCH](https://www.dasch.swiss/) (issue #240). Version 0.9.0 was the last Omeka-based version. This project gives no promise of future maintenance or support.
+Version 1.0.0 is the final release of this software. The platform reads its data from [DaSCH](https://www.dasch.swiss/) (issue #240). Version 0.9.0 was the last Omeka-based version. This project gives no promise of future maintenance or support.
 
-The source archive (Git tag and Zenodo) contains source code only. It holds no research data, collection media or credentials. The final website archive `sgb-research-archive.tar.gz` (exports, manifests, thumbnails, public PDFs and the rendered site) is a separate file attached to the GitHub release, with its `.sha256` file; see [ARCHIVE.md](ARCHIVE.md). At project closure, the project team deposits it by hand in one collective Zenodo record together with the website archives of the portal and the documentation. The website archive gets no DOI of its own. The source archive includes only site assets, such as logos and screenshots. The test fixtures in `tests/fixtures/` hold trimmed DaSCH responses, with a few collection titles and descriptions. The build needs access to the public DaSCH DSP-API. Visitors load images and files directly from DaSCH servers. The export renders PDF thumbnails into `objects/thumbs/`.
+The source archive (Git tag and Zenodo) contains source code only. It holds no research data, collection media or credentials. The final website archive `sgb-research-archive.tar.gz` (exports, manifests, thumbnails, public PDFs and the rendered site) will be a separate file attached to the GitHub release, with its `.sha256` file; see [ARCHIVE.md](ARCHIVE.md). At project closure, the project team deposits it by hand in one collective Zenodo record together with the website archives of the portal and the documentation. The website archive gets no DOI of its own. The source archive includes only site assets, such as logos and screenshots. The test fixtures in `tests/fixtures/` hold trimmed DaSCH responses, with a few collection titles and descriptions. The build needs access to the public DaSCH DSP-API. Visitors load images and files directly from DaSCH servers. The export renders PDF thumbnails into `objects/thumbs/`.
 
 ## ⚙️ Features
 
@@ -161,7 +161,11 @@ The data model has no subject field. Stadt.Geschichte.Basel decided not to assig
             title
             description
             temporal
+            language &lpar;ISO 639 code&rpar;
             [isPartOf;isPartOf] &lpar;Data DOIs&rpar;
+            ark
+            ark_version
+            iiif_manifest
         }
         class media {
             id
@@ -176,10 +180,12 @@ The data model has no subject field. Stadt.Geschichte.Basel decided not to assig
             format
             extent
             [source] &lpar;source and catalogue link&rpar;
-            language &lpar;ISO 639-2 code&rpar;
+            language &lpar;ISO 639 code&rpar;
             [relation] &lpar;internal links, link to GitHub&rpar;
             rights
             license
+            ark
+            ark_version
         }
     metadata "n" --> "m" media
     style metadata stroke:#3a1e3e,fill:#fff,color:#3a1e3e

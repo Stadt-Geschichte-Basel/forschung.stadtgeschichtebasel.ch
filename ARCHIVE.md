@@ -13,7 +13,7 @@ This repository holds the software only.
 - [Serve a preserved site](#serve-a-preserved-site)
 - [What still depends on DaSCH](#what-still-depends-on-dasch)
 - [Zenodo and long-term deposit](#zenodo-and-long-term-deposit)
-- [Final release](#final-release)
+- [Data state](#data-state)
 - [Deploy workflow and artifacts](#deploy-workflow-and-artifacts)
 - [What was tested](#what-was-tested)
 
@@ -275,19 +275,27 @@ The DOI of the collective record does not exist yet.
 The decision is in [issue 213](https://github.com/Stadt-Geschichte-Basel/stadtgeschichtebasel.ch/issues/213#issuecomment-7763428466).
 The three website archives are `sgb-portal-archive.tar.gz` (portal), `sgb-documentation-archive.tar.gz` (documentation) and `sgb-research-archive.tar.gz` (this repository).
 
-## Final release
+## Data state
 
-Rebuild the site after the DaSCH Figures references are updated.
-The exports hold the references as they were at the last export.
+This section describes the export of 22 December 2026.
+The source is the live `assets/data/metadata.csv` after the deploy of commit `1c3f6ae`.
 
-1. Update the Figures references in DaSCH (see the comment in issue #279 and sgb-figures#33).
-2. Start the deploy workflow on `main`. It runs the export and the production build.
-3. Wait for the deploy run to finish.
-4. Publish the final release for the tag (not as a pre-release). The release workflow builds the website archive and attaches it.
-5. Check the archive as described in [Verify the website archive](#verify-the-website-archive).
-6. At project closure, deposit the archive in the collective Zenodo record (see [Zenodo and long-term deposit](#zenodo-and-long-term-deposit)).
+| Item                                                 | Count |
+| ---------------------------------------------------- | ----- |
+| Records                                              | 2862  |
+| Parent records                                       | 1323  |
+| Child records                                        | 1539  |
+| Parent records with a IIIF manifest                  | 853   |
+| Child records with a public file (`object_location`) | 1241  |
+| Child records without a public file                  | 298   |
+| Records with `ark` and `ark_version`                 | 2862  |
 
-Do not build the website archive from an older export.
+Known exceptions:
+
+- 298 child records have an empty `object_location`. They show the placeholder image and have no file link. 296 of them have the rights statement `InC` or `InC-RUU`. Two have an open license but no public file: `m19640` (Public Domain Mark) and `m38098` (CC BY-SA 4.0).
+- The counts describe the export only. This repository does not check the export for completeness against DaSCH.
+
+ARK check: on 18 December 2026, the project ARK and nine item ARKs (`ark` and `ark_version`) redirected to DaSCH (HTTP 302).
 
 ## Deploy workflow and artifacts
 

@@ -32,7 +32,7 @@ abstract: >-
 version: 1.0.0
 # The DOI below is the Zenodo concept DOI. It always points to the latest version.
 # Zenodo creates a version DOI for each release. v0.9.0 is 10.5281/zenodo.24995870.
-# Add "date-released" when v1.0.0 is released.
+# Add "date-released" on the day of the v1.0.0 tag.
 doi: 10.5281/zenodo.24995571
 keywords:
   - Stadt.Geschichte.Basel

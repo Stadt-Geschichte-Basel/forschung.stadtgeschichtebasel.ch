@@ -508,7 +508,7 @@ See [README.md#data-model](README.md#data-model) for the complete data model wit
 | `license`         | String | License URL                               | `https://creativecom…`           |
 | `creator`         | String | Creator/author                            | `Staatsarchiv Basel`             |
 | `publisher`       | String | Publisher                                 | `Stadt.Geschichte…`              |
-| `language`        | String | ISO 639-2 language code                   | `ger`                            |
+| `language`        | String | ISO 639-1 or 639-3 language code          | `de`                             |
 | `isPartOf`        | String | Parent collection/series (DOI/identifier) | `10.5281/zenodo…`                |
 
 ### EDTF Date Support
