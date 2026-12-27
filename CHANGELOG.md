@@ -28,7 +28,7 @@ The source archive contains source code only. It holds no research data. The dat
 - Address open review comments from #293
 - Remove the test-phase notice from the home page
 - Describe archive and reuse, software and data citation, and the security status (#299)
-- Add the archive and rebuild guide `ARCHIVE.md` and record the data state of the final export
+- Add the archive and rebuild guide `ARCHIVE.md` and record the data state of the export of 22 December 2026
 
 ## v0.9.0 (2026-12-09)
 
