@@ -59,6 +59,7 @@ The [Data Model](#-data-model) section and [docs/metadata.md](docs/metadata.md) 
 - **Software**: [MIT License](LICENSE).
 - **Collection items**: each child record has its own license in the `license` column. The value is a license URI, for example Creative Commons or RightsStatements.org. Parent records have an empty `license`.
 - **Rights text**: the `rights` column holds the free text of the rights statement.
+- **Metadata exports**: the metadata downloads of the data page are under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). This does not cover media files or the rights of single items.
 - **Media**: media files are not part of this repository and not under the MIT License.
 
 ### Dependencies
