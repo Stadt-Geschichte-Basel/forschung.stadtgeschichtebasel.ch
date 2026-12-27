@@ -104,7 +104,7 @@ The collection data is maintained in the project [Stadt.Geschichte.Basel at DaSC
 
 ## 📌 Status of this version
 
-Version 1.0.0 is the planned final release of this software. The platform reads its data from [DaSCH](https://www.dasch.swiss/) (issue #240). Version 0.9.0 was the last Omeka-based version. This project gives no promise of future maintenance or support.
+Version 1.0.0 is the final release of this software. The platform reads its data from [DaSCH](https://www.dasch.swiss/) (issue #240). Version 0.9.0 was the last Omeka-based version. This project gives no promise of future maintenance or support.
 
 The source archive (Git tag and Zenodo) contains source code only. It holds no research data, collection media or credentials. The final website archive `sgb-research-archive.tar.gz` (exports, manifests, thumbnails, public PDFs and the rendered site) is a separate file attached to the GitHub release, with its `.sha256` file; see [ARCHIVE.md](ARCHIVE.md). At project closure, the project team deposits it by hand in one collective Zenodo record together with the website archives of the portal and the documentation. The website archive gets no DOI of its own. The source archive includes only site assets, such as logos and screenshots. The test fixtures in `tests/fixtures/` hold trimmed DaSCH responses, with a few collection titles and descriptions. The build needs access to the public DaSCH DSP-API. Visitors load images and files directly from DaSCH servers. The export renders PDF thumbnails into `objects/thumbs/`.
 
@@ -161,7 +161,7 @@ The data model has no subject field. Stadt.Geschichte.Basel decided not to assig
             title
             description
             temporal
-            language &lpar;ISO 639-1 code&rpar;
+            language &lpar;ISO 639-1 or 639-3 code&rpar;
             [isPartOf;isPartOf] &lpar;Data DOIs&rpar;
             ark
             ark_version
@@ -180,7 +180,7 @@ The data model has no subject field. Stadt.Geschichte.Basel decided not to assig
             format
             extent
             [source] &lpar;source and catalogue link&rpar;
-            language &lpar;ISO 639-1 code&rpar;
+            language &lpar;ISO 639-1 or 639-3 code&rpar;
             [relation] &lpar;internal links, link to GitHub&rpar;
             rights
             license

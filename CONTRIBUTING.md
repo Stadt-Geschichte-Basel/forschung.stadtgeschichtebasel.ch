@@ -166,7 +166,7 @@ This project follows these conventions to maintain code quality and readability:
 - **Collection data**: The collection data comes from [DaSCH project 0856](https://app.dasch.swiss/project/OVf9fHCnT5qRzQc0ZRW_TQ/data). Do not edit `_data/sgb-metadata-*` by hand. `npm run populate` generates these files and overwrites them. Report metadata errors in an issue.
 - **Multi-valued fields**: Use `;` as separator (e.g., `value1;value2`)
 - **Date formats**: Support EDTF (Extended Date/Time Format)
-- **Language codes**: Use ISO 639-2 codes
+- **Language codes**: Use ISO 639-1 codes. If a language has none, use its ISO 639-3 code
 
 ### Features
 

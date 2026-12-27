@@ -14,7 +14,6 @@ This repository holds the software only.
 - [What still depends on DaSCH](#what-still-depends-on-dasch)
 - [Zenodo and long-term deposit](#zenodo-and-long-term-deposit)
 - [Data state](#data-state)
-- [Final release](#final-release)
 - [Deploy workflow and artifacts](#deploy-workflow-and-artifacts)
 - [What was tested](#what-was-tested)
 
@@ -297,24 +296,6 @@ Known exceptions:
 - The counts describe the export only. This repository does not check the export for completeness against DaSCH.
 
 ARK check: on 18 December 2026, the project ARK and nine item ARKs (`ark` and `ark_version`) redirected to DaSCH (HTTP 302).
-
-## Final release
-
-Rebuild the site after the DaSCH Figures references are updated.
-The exports hold the references as they were at the last export.
-
-1. Update the Figures references in DaSCH (see the comment in issue #279 and sgb-figures#33).
-2. Start the deploy workflow on `main`. It runs the export and the production build.
-3. Wait for the deploy run to finish.
-4. Compare the counts in [Data state](#data-state) with the new `assets/data/metadata.csv`. Update the counts, the date and the commit.
-5. Set the release date in `date-released` of `CITATION.cff` and in the v1.0.0 heading of `CHANGELOG.md`. Merge these changes to `main`.
-6. Create the signed tag `v1.0.0` on the merge commit.
-7. Publish the release for the tag (not as a pre-release). The release workflow builds the website archive and attaches it.
-8. Check the archive as described in [Verify the website archive](#verify-the-website-archive).
-9. Record the Zenodo version DOI and the SWHID of the tag in `README.md` and in issue #284.
-10. At project closure, deposit the archive in the collective Zenodo record (see [Zenodo and long-term deposit](#zenodo-and-long-term-deposit)).
-
-Do not build the website archive from an older export.
 
 ## Deploy workflow and artifacts
 
